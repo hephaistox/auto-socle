@@ -84,6 +84,27 @@ requirements "Affichage" scoped-to Affichage {
     "L'application doit rester entièrement utilisable, sans perte de contenu ni de fonction, avec un texte
      agrandi jusqu'à 200 % par les réglages de l'appareil ou du navigateur."
     priority should
+
+  REQ-AFF-013 "Mise en page stable au chargement" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "Un contenu qui se déplace pendant le chargement fait perdre la ligne en cours de lecture et cliquer à côté,
+        surtout avec une attention ou une motricité réduites. Le cas le plus visible : un rechargement rend
+        la position de défilement, puis chaque image sans place réservée au-dessus repousse le texte.
+        Sur le web : attributs width et height des images et vidéos (ou aspect-ratio en CSS), hauteur donnée aux cadres ;
+        décalage cumulé de la mise en page (CLS) visé sous 0,1"
+    "L'application doit réserver, avant leur chargement, la place de chaque image, vidéo et cadre intégré
+     de ses écrans, de sorte que le contenu déjà affiché ne se déplace pas quand ils arrivent."
+    priority should
+
+  REQ-AFF-014 "Police stable à l'affichage" : unwanted
+    depends-on REQ-AFF-013
+    source "Constraint: Accessibilité"
+    :: "Une police qui arrive après le premier affichage change la forme et la longueur des lignes : le texte saute.
+        Le moyen sur le web : précharger les polices du premier affichage et les déclarer en font-display: optional ;
+        si la police manque au premier affichage, la police de secours reste jusqu'à la page suivante"
+    "Si une police n'est pas encore chargée quand un texte s'affiche, alors l'application ne doit pas remplacer
+     ensuite la police de ce texte tant qu'il reste affiché."
+    priority should
 }
 
 // -----------------------------------------------------------------------------
