@@ -27,19 +27,38 @@ Dans son propre `.sysreq`, l'application :
   une exigence ajoutée, durcie ou retirée peut la rendre non conforme.
 - Un identifiant n'est jamais réutilisé. Ceux d'`organisation.prd` commencent à 901.
 
-Une application intègre le socle dans son dossier `socle/`. La première fois :
+Une application intègre le socle en submodule dans son dossier `socle/` : elle pointe sur un commit précis du socle. La première fois :
 
 ```sh
-git subtree add --prefix=socle <adresse du dépôt du socle> main --squash
+git submodule add git@github.com:hephaistox/socle.git socle
 ```
 
-Ensuite, sans modification en cours :
+Pour cloner une application avec son socle :
 
 ```sh
-git subtree pull --prefix=socle <adresse du dépôt du socle> main --squash
+git clone --recurse-submodules <adresse de l'application>
+# ou, après un clone simple :
+git submodule update --init
 ```
 
-Ne pas utiliser `git subtree push` : il peut apporter ici l'historique de l'application.
+Pour récupérer le dernier `main` du socle, relire ce qui a changé, puis enregistrer le nouveau pointeur :
+
+```sh
+git submodule update --remote socle
+git diff --submodule=log socle
+git commit -am "Socle : mise à jour"
+```
+
+Pour modifier le socle depuis une application, travailler dans son dépôt, sur `main` (après une mise à jour, `socle/` est sur un commit détaché) :
+
+```sh
+cd socle
+git switch main
+# modifier, committer
+git push
+cd ..
+git commit -am "Socle : mise à jour"
+```
 
 ## Vérifier
 
