@@ -205,9 +205,11 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
   REQ-SWB-003 "Jeton anti-falsification" : unwanted
     source "Constraint: Sécurité"
     :: "Empêcher un autre site de faire agir le navigateur d'un utilisateur connecté à son insu (CSRF) ;
-        les liens d'action envoyés par e-mail portent leur propre jeton, à portée limitée"
-    "Si une requête qui modifie des données ne porte pas un jeton anti-falsification valide associé
-     à la session de l'utilisateur, alors l'application doit la rejeter sans la traiter."
+        les liens d'action envoyés par e-mail portent leur propre jeton, à portée limitée. Sans session,
+        il n'y a rien à quoi associer un jeton, et en créer une exigerait un traceur que REQ-TRC-001
+        interdit à un visiteur non connecté : REQ-SWB-016 protège alors seul ses requêtes"
+    "Si une requête d'un utilisateur connecté qui modifie des données ne porte pas un jeton anti-falsification
+     valide associé à sa session, alors l'application doit la rejeter sans la traiter."
     priority must
 
   REQ-SWB-004 "Attributs des cookies" : ubiquitous
@@ -303,6 +305,16 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
         une requête distincte de l'ouverture du lien, reste permis"
     "Quand un lien envoyé par e-mail qui porte un jeton est ouvert, l'application doit afficher une page qui propose
      l'action, sans exécuter cette action ni consommer le jeton avant la confirmation de l'utilisateur."
+    priority must
+
+  REQ-SWB-016 "Écritures venues d'un autre site refusées" : unwanted
+    source "Constraint: Sécurité"
+    :: "Un autre site peut faire envoyer un formulaire par le navigateur de ses visiteurs, connectés ou non :
+        chaque envoi part alors d'une adresse différente et échappe aux limites par source (REQ-SEC-007).
+        Le navigateur déclare lui-même d'où part la requête (Sec-Fetch-Site, Origin) : la vérifier ne demande
+        ni traceur ni JavaScript. Une requête qui ne vient pas d'une page de navigateur n'est pas concernée"
+    "Si une requête qui modifie des données est déclarée par le navigateur comme envoyée depuis un autre site,
+     alors l'application doit la rejeter sans la traiter."
     priority must
 }
 
