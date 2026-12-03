@@ -986,6 +986,24 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     "La chaîne de déploiement ne doit déployer en production que le livrable déjà déployé en recette,
      et seulement si son état de santé (REQ-TST-007) y est bon."
     priority must
+
+  REQ-CHD-008 "Une branche par environnement" : ubiquitous
+    depends-on REQ-CHD-001, REQ-TST-001
+    source "Constraint: Chaîne de déploiement vérifiée"
+    :: "Le même nom partout : savoir ce qui tourne dans un environnement, c'est lire une branche. La recette
+        s'appelle la (local acceptance)"
+    "La chaîne de déploiement doit déployer en production la branche main et en recette (la) la branche la,
+     et aucune autre branche dans ces deux environnements."
+    priority must
+
+  REQ-CHD-009 "main ne reçoit que ce qui est passé par la" : unwanted
+    depends-on REQ-CHD-007, REQ-CHD-008
+    source "Constraint: Chaîne de déploiement vérifiée"
+    :: "Traduit REQ-CHD-007 dans l'outil de gestion de versions : main n'avance qu'en avance rapide jusqu'à
+        un commit de la, jamais par un commit fait ou poussé directement sur main"
+    "Si un commit qui n'est pas déjà sur la branche la arrive sur la branche main, alors la chaîne de déploiement
+     doit le signaler comme une anomalie et ne pas le déployer en production."
+    priority must
 }
 
 // -----------------------------------------------------------------------------
