@@ -982,9 +982,11 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
   REQ-CHD-007 "Recette avant production" : ubiquitous
     depends-on REQ-CHD-001, REQ-TST-001, REQ-TST-007
     source "Constraint: Chaîne de déploiement vérifiée"
-    :: "La production reçoit exactement ce qui a été vérifié, et pas une version reconstruite entre-temps"
-    "La chaîne de déploiement ne doit déployer en production que le livrable déjà déployé en recette,
-     et seulement si son état de santé (REQ-TST-007) y est bon."
+    :: "La production reçoit exactement ce qui a été vérifié. L'hébergeur construit le livrable de chaque
+        application à partir de ses sources : la production reçoit alors le même commit, construit par la même chaîne
+        avec des dépendances épinglées, plutôt que le fichier même de la recette"
+    "La chaîne de déploiement ne doit déployer en production que le commit déjà déployé en recette, construit par
+     la même chaîne, et seulement si son état de santé (REQ-TST-007) y est bon."
     priority must
 
   REQ-CHD-008 "Une branche par environnement" : ubiquitous
