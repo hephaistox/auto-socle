@@ -1163,6 +1163,16 @@ requirements "Exploitation" scoped-to Exploitation {
      de l'organisation ni chez l'hébergeur de l'application surveillée."
     priority should
 
+  REQ-EXP-009 "Sonde de disponibilité" : event-driven
+    depends-on REQ-EXP-008
+    source "Constraint: Exploitation"
+    :: "Le service de surveillance de REQ-EXP-008 doit pouvoir vérifier que l'application répond, sans compte, sans
+        toucher aux données et sans que la sonde serve à la saturer"
+    "Quand un service de surveillance interroge la sonde de disponibilité de l'application, l'application doit
+     répondre par un contenu fixe, sans lire ni écrire aucune donnée, dans la limite de débit par adresse que
+     l'application fixe pour ce point d'entrée."
+    priority must
+
   REQ-EXP-004 "Sauvegarde" : ubiquitous
     source "Constraint: Exploitation"
     :: "Perdre ses données, c'est perdre toute la valeur accumulée par l'utilisateur"
