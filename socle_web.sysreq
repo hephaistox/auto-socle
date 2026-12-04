@@ -3,8 +3,8 @@
 // S'ajoute à socle_commun.sysreq, qui s'applique aussi au web : les traceurs y sont des cookies.
 // Une application l'adopte par une exigence de conformité dans son propre .sysreq, qui précise aussi ses paramètres
 // et ses dérogations (README.md). Le socle ne cite aucune application.
-// Contextes : Impression (IMP), Sobriété (SOB), Déploiement (DEP), Référencement (REF), Sécurité web (SWB),
-//             Accessibilité web (WAC), Journaux et mesure web (JRW).
+// Contextes : Impression (IMP), Sobriété (SOB), Déploiement (DEP), Référencement (REF), Langues, adresses et
+//             pages communes (LAN), Sécurité web (SWB), Accessibilité web (WAC), Journaux et mesure web (JRW).
 // Identifiants réservés, à ne pas attribuer : REQ-DEP-003 et 004.
 
 // -----------------------------------------------------------------------------
@@ -177,6 +177,95 @@ requirements "Référencement" scoped-to Referencement {
     "Là où l'application propose plusieurs langues, l'application doit donner à chaque version linguistique
      d'une page publique sa propre adresse et y signaler les adresses des autres versions."
     priority must
+}
+
+
+// -----------------------------------------------------------------------------
+// Langues, adresses et pages communes — quelle langue et quelle adresse servir, pages d'erreur, éléments communs
+// -----------------------------------------------------------------------------
+// Complète REQ-REF-001 et REQ-REF-006. L'application fixe ses langues et sa langue par défaut (README.md).
+
+requirements "Langues, adresses et pages communes" scoped-to LanguesEtAdresses {
+  prd-source "organisation.prd"
+
+  REQ-LAN-001 "Langue servie à l'arrivée" : optional
+    depends-on REQ-REF-006
+    source "Constraint: Pas de consentement aux cookies"
+    :: "Un visiteur lit l'application dans sa langue sans avoir à la choisir ; un choix explicite, gardé dans le
+        traceur de préférences (REQ-TRC-002), l'emporte ; sans traceur, rien n'est demandé au visiteur"
+    "Là où l'application propose plusieurs langues, l'application doit servir à un visiteur la langue de son
+     traceur de préférences s'il en a une, sinon la première de ses langues que demande son navigateur, sinon sa
+     langue par défaut."
+    priority must
+
+  REQ-LAN-002 "Adresse sans langue" : event-driven
+    depends-on REQ-LAN-001
+    source "Constraint: Indexabilité naturelle"
+    :: "Chaque version linguistique a sa propre adresse (REQ-REF-006) : une adresse sans langue, la racine
+        comprise, n'a pas de contenu propre"
+    "Quand un visiteur demande une page à une adresse qui ne nomme pas de langue, l'application doit le rediriger
+     vers la même page dans la langue de REQ-LAN-001."
+    priority must
+
+  REQ-LAN-003 "Anciennes adresses redirigées" : event-driven
+    depends-on REQ-REF-001
+    source "Constraint: Indexabilité naturelle"
+    :: "Des liens, des favoris et les moteurs de recherche gardent les anciennes adresses : les perdre, c'est
+        perdre leurs visiteurs et le référencement acquis"
+    "Quand l'adresse d'une page publique change, l'application doit rediriger définitivement l'ancienne adresse
+     vers la nouvelle."
+    priority must
+
+  REQ-LAN-004 "Une seule forme d'adresse" : event-driven
+    depends-on REQ-REF-001
+    source "Constraint: Indexabilité naturelle"
+    :: "Deux formes d'une même adresse (avec ou sans barre oblique finale) dispersent le référencement"
+    "Quand un navigateur lit une page à une autre forme de son adresse que celle de référence, l'application doit
+     le rediriger définitivement vers l'adresse de référence, paramètres conservés."
+    priority must
+
+  REQ-LAN-005 "Redirection sans injection" : unwanted
+    source "Constraint: Sécurité"
+    :: "Une partie de l'adresse recopiée telle quelle dans une redirection peut y glisser un retour à la ligne, donc
+        un en-tête de l'attaquant dans la réponse"
+    "Si une redirection devrait recopier une partie de l'adresse demandée qui contient un caractère hors d'une
+     liste fermée, alors l'application doit répondre « page introuvable » sans rediriger."
+    priority must
+
+  REQ-LAN-006 "Page introuvable dans sa langue" : unwanted
+    depends-on REQ-LAN-001
+    source "Constraint: Tous types d'écrans"
+    :: "Le visiteur égaré doit comprendre la réponse et retrouver l'application ; une adresse qui nomme une
+        langue dit déjà celle qu'il lit"
+    "Si un visiteur demande une adresse que l'application ne sert pas, alors l'application doit répondre avec le
+     statut 404 et une page « introuvable » dans la langue de l'adresse si elle en nomme une, sinon dans celle de
+     REQ-LAN-001."
+    priority must
+  REQ-LAN-007 "Erreur interne dans sa langue" : unwanted
+    depends-on REQ-LAN-001
+    source "Constraint: Sécurité"
+    :: "Le visiteur doit savoir que l'erreur vient de l'application et pouvoir y revenir ; le détail de l'erreur
+        renseignerait un attaquant sur la construction du serveur"
+    "Si le traitement d'une requête de page échoue, alors l'application doit journaliser l'erreur et répondre avec
+     le statut 500 et une page d'erreur dans la langue de REQ-LAN-001, sans aucun détail de l'erreur."
+    priority must
+
+  REQ-LAN-008 "Méthode ou format refusé" : unwanted
+    depends-on REQ-LAN-001
+    source "Constraint: Indexabilité naturelle"
+    :: "Un outil doit recevoir le bon statut, un humain une explication, et un moteur ne rien indexer"
+    "Si une adresse n'accepte pas la méthode demandée, ou qu'aucun format ne convient au client, alors
+     l'application doit répondre avec le statut 405 ou 406 et une courte page, exclue de l'indexation, qui
+     l'explique dans la langue de REQ-LAN-001."
+    priority should
+
+  REQ-LAN-009 "Éléments communs à toutes les pages" : ubiquitous
+    source "Constraint: Tous types d'écrans"
+    :: "Un en-tête, un pied de page ou un menu recopié page par page finit par diverger : un lien légal manque,
+        un libellé change sur une page et pas sur l'autre"
+    "L'application doit produire l'en-tête, le pied de page et le menu de toutes ses pages d'une même langue à
+     partir d'une source unique."
+    priority should
 }
 
 
