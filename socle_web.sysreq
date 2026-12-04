@@ -405,6 +405,25 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
     "Si une requête qui modifie des données est déclarée par le navigateur comme envoyée depuis un autre site,
      alors l'application doit la rejeter sans la traiter."
     priority must
+
+  REQ-SWB-017 "Piège à robots des formulaires publics" : unwanted
+    source "Constraint: Sécurité"
+    :: "Un robot remplit tous les champs qu'il trouve ; un humain ne voit pas un champ caché. Ce piège écarte les
+        envois automatiques les plus simples sans rien demander au visiteur, avant le ralentissement et la preuve
+        de calcul (REQ-SEC-017, REQ-SEC-018)"
+    "Si un formulaire accessible sans compte reçoit un envoi dont le champ piège, caché à l'utilisateur et aux
+     technologies d'assistance, est rempli, alors l'application doit refuser l'envoi sans l'enregistrer ni le
+     transmettre."
+    priority should
+
+  REQ-SWB-018 "Envoi d'un formulaire qui n'aboutit pas" : unwanted
+    source "Constraint: Tous types d'écrans"
+    :: "Un réseau mobile coupe des requêtes : l'utilisateur ne doit ni rester sans réponse ni perdre ce qu'il a
+        saisi. Ne vaut que pour un envoi sans effet s'il est répété (REQ-CMP-007, REQ-CMP-008)"
+    "Si l'envoi d'un formulaire n'aboutit pas dans le délai que l'application fixe, ou échoue côté serveur, alors
+     la page doit le retenter au plus le nombre de fois que l'application fixe, puis dire à l'utilisateur que
+     l'envoi a échoué, en gardant sa saisie et en indiquant un autre moyen de joindre l'organisation."
+    priority should
 }
 
 // -----------------------------------------------------------------------------
