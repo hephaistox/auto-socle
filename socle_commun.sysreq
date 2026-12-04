@@ -1153,6 +1153,16 @@ requirements "Exploitation" scoped-to Exploitation {
     "L'application doit être disponible pour ses utilisateurs au moins 99,5 % du temps, mesuré chaque mois."
     priority should
 
+  REQ-EXP-008 "Surveillance indépendante des applications" : ubiquitous
+    depends-on REQ-EXP-003
+    source "Constraint: Exploitation"
+    :: "Une surveillance hébergée par une application, ou chez le même hébergeur, tombe avec ce qu'elle surveille :
+        la panne passe inaperçue et la mesure de REQ-EXP-003 est fausse. Une application ne sert donc jamais à en
+        surveiller une autre ; un service de surveillance externe peut les surveiller toutes"
+    "La disponibilité de l'application doit être mesurée par un service qui ne s'exécute ni dans une application
+     de l'organisation ni chez l'hébergeur de l'application surveillée."
+    priority should
+
   REQ-EXP-004 "Sauvegarde" : ubiquitous
     source "Constraint: Exploitation"
     :: "Perdre ses données, c'est perdre toute la valeur accumulée par l'utilisateur"
