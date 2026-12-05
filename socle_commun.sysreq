@@ -1006,6 +1006,18 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     "Si un commit qui n'est pas déjà sur la branche la arrive sur la branche main, alors la chaîne de déploiement
      doit le signaler comme une anomalie et ne pas le déployer en production."
     priority must
+
+  REQ-CHD-010 "Liens sortants vérifiés" : unwanted
+    depends-on REQ-CHD-001
+    source "Constraint: Chaîne de déploiement vérifiée"
+    :: "Un site cité change d'adresse ou disparaît sans prévenir : le lien mort ne se voit qu'en le suivant.
+        Chaque adresse vers un autre site ou une autre application (liens, ressources, adresses des pages,
+        écrans et messages) est demandée au moment du déploiement ; une erreur passagère est réessayée avant
+        de conclure. Une redirection permanente est signalée pour que le lien soit mis à jour. Un site qui
+        refuse les vérifications automatiques est déclaré par l'application, avec sa raison, et vérifié à la main"
+    "Si une adresse vers un autre site ou une autre application que contient ce qui va être déployé ne répond
+     pas avec succès, alors la chaîne de déploiement ne doit pas déployer cette version."
+    priority must
 }
 
 // -----------------------------------------------------------------------------
