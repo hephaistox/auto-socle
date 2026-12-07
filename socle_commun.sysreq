@@ -871,6 +871,16 @@ requirements "Performances" scoped-to Performances {
     "L'application doit servir sa page « Performances » sans aucun composant ou service tiers, et en respectant
      les seuils qu'elle y publie."
     priority should
+
+  REQ-PRF-009 "Couverture d'une mesure" : unwanted
+    depends-on REQ-PRF-004, REQ-EXP-003
+    source "AC-910-03"
+    :: "Une disponibilité mesurée sur une partie du temps seulement n'est pas celle du mois : la valeur reste
+        affichée, qualifiée de la part mesurée. Le temps non mesuré est une absence de la mesure, jamais une
+        indisponibilité de l'application"
+    "Si une mesure publiée sur la page « Performances » ne couvre pas toute sa période, alors l'application doit
+     afficher la valeur avec la part de la période effectivement mesurée."
+    priority should
 }
 
 // -----------------------------------------------------------------------------
@@ -1131,6 +1141,16 @@ requirements "Journaux et mesure" scoped-to JournauxMesure {
      doit alerter l'équipe d'exploitation."
     priority must
 
+  REQ-JRN-013 "Contenu de l'alerte de sécurité" : event-driven
+    depends-on REQ-JRN-011, REQ-SEC-019
+    source "Constraint: Traçabilité et mesure"
+    :: "Une alerte qui ne dit que « seuil dépassé » oblige à fouiller le journal avant de savoir s'il faut agir :
+        quelle règle est visée, et une source qui insiste ou beaucoup de sources, change la réponse. Les sources
+        sont comptées par empreinte, jamais nommées, pas même par cette empreinte"
+    "Quand l'application envoie une alerte de sécurité, l'alerte doit donner le nombre d'événements et le seuil,
+     leur répartition par règle ou point d'entrée, et la part venue d'une même source, sans nommer aucune source."
+    priority should
+
   REQ-JRN-012 "Consultation de la mesure" : ubiquitous
     depends-on REQ-JRN-002, REQ-SEC-013
     source "Constraint: Traçabilité et mesure"
@@ -1186,6 +1206,27 @@ requirements "Exploitation" scoped-to Exploitation {
      répondre par un contenu fixe, sans lire ni écrire aucune donnée, dans la limite de débit par adresse que
      l'application fixe pour ce point d'entrée."
     priority must
+
+  REQ-EXP-010 "Surveillance surveillée" : unwanted
+    depends-on REQ-EXP-008
+    source "Constraint: Exploitation"
+    :: "Un service de surveillance arrêté ne prévient de rien : la panne suivante passe inaperçue et la disponibilité
+        publiée (REQ-EXP-003) n'est plus mesurée. Le service pousse un signal de vie ; l'application n'ouvre rien
+        chez lui et ne l'interroge pas. Une alerte quand il se tait, une quand il revient"
+    "Si l'application ne reçoit plus le signal de vie du service de surveillance pendant la durée qu'elle fixe,
+     alors elle doit alerter l'équipe d'exploitation, puis l'alerter de nouveau quand le signal revient."
+    priority should
+
+  REQ-EXP-011 "Service de surveillance reconnu par un secret" : ubiquitous
+    depends-on REQ-EXP-008, REQ-SEC-007
+    source "Constraint: Exploitation"
+    :: "La surveillance interroge souvent et de la même adresse : sous les limites d'une adresse, elle serait
+        refusée ; comptée comme visite ou robot, elle fausserait la fréquentation. Un User-Agent se copie : seul un
+        secret, comparé en temps constant, la reconnaît. Elle garde ses propres limites, pour rester bornée si
+        elle s'emballait"
+    "L'application doit reconnaître les requêtes du service de surveillance au seul secret qu'elles portent,
+     leur appliquer des limites de débit propres, et les compter à part des visites et des robots."
+    priority should
 
   REQ-EXP-004 "Sauvegarde" : ubiquitous
     source "Constraint: Exploitation"

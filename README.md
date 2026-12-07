@@ -16,7 +16,7 @@ Politiques et exigences communes à toutes les applications, sans référence à
 Dans son propre `.sysreq`, l'application :
 
 1. déclare une exigence de conformité à chaque socle qui la concerne ;
-2. fixe ses paramètres : pages ou écrans principaux (REQ-SOB-005, REQ-CHD-004, REQ-CHD-005), outils de sa chaîne de déploiement (REQ-CHD), dans sa liaison technique, limites de taille, de durée, de débit et capacité par point d'entrée (REQ-SEC-006 à 008, 015, 016), seuils d'alerte de sécurité (REQ-JRN-011), liste des exploitants (REQ-SEC-020), limites de reprise des appels (REQ-EXP-006) et des envois de formulaire (REQ-SWB-018), fournisseurs d'identité et types d'e-mails facultatifs (REQ-CPT-012, REQ-CPT-023), langues proposées et langue par défaut (REQ-LAN-001), valeurs des informations légales ;
+2. fixe ses paramètres : pages ou écrans principaux (REQ-SOB-005, REQ-CHD-004, REQ-CHD-005), outils de sa chaîne de déploiement (REQ-CHD), dans sa liaison technique, limites de taille, de durée, de débit et capacité par point d'entrée (REQ-SEC-006 à 008, 015, 016), seuils d'alerte de sécurité (REQ-JRN-011) et des erreurs dans le navigateur (REQ-JRW-005), silence toléré du service de surveillance et ses limites de débit (REQ-EXP-010, REQ-EXP-011), liste des exploitants (REQ-SEC-020), limites de reprise des appels (REQ-EXP-006) et des envois de formulaire (REQ-SWB-018), fournisseurs d'identité et types d'e-mails facultatifs (REQ-CPT-012, REQ-CPT-023), langues proposées et langue par défaut (REQ-LAN-001), valeurs des informations légales ;
 3. déclare chaque dérogation par une exigence qui nomme l'exigence du socle et en donne la raison.
 
 ## Évoluer

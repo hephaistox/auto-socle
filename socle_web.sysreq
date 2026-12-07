@@ -508,4 +508,16 @@ requirements "Journaux et mesure web" scoped-to JournauxMesureWeb {
     "Quand un script de l'application échoue dans un navigateur, l'application doit compter cette erreur par page,
      sans aucune donnée qui permette de reconnaître une personne."
     priority should
+
+  REQ-JRW-005 "Alerte des erreurs dans le navigateur" : event-driven
+    depends-on REQ-JRW-004
+    source "Constraint: Traçabilité et mesure"
+    :: "Une erreur comptée que personne ne regarde ne sert à rien. Une alerte par erreur nouvelle et par jour, en
+        nombre borné ; une alerte quand elles sont nombreuses, au plus une par fenêtre. Celles d'un robot ou du
+        service de surveillance (REQ-EXP-011 de socle_commun.sysreq) sont comptées sans alerte. La chaîne de
+        déploiement prouve que la remontée fonctionne en faisant échouer un script dans un vrai navigateur"
+    "Quand une page remonte une erreur de script jamais vue ce jour-là, ou plus d'erreurs que le seuil fixé par
+     l'application sur une fenêtre de temps, l'application doit alerter l'équipe d'exploitation avec la page,
+     le message et le nombre, sans aucune donnée qui permette de reconnaître une personne."
+    priority should
 }
