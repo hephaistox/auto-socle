@@ -283,9 +283,14 @@ requirements "Langues, adresses et pages communes" scoped-to LanguesEtAdresses {
     source "Constraint: Tous types d'écrans"
     :: "L'icône distingue l'application parmi les onglets, les favoris et les résultats de recherche, et sur
         l'écran d'accueil d'un téléphone où elle est ajoutée. Sans icône déclarée, le navigateur montre une icône
-        générique, et le téléphone une capture de la page, illisible à cette taille"
-    "L'application doit déclarer sur chacune de ses pages une icône vectorielle ou d'au moins 32 × 32 pixels pour
-     les onglets et les favoris, et une icône de 180 × 180 pixels pour l'écran d'accueil d'un téléphone."
+        générique, et le téléphone une capture de la page, illisible à cette taille. Chaque usage lit sa propre
+        variante : un navigateur demande /favicon.ico sans lire la page, un onglet choisit selon sa taille, iOS lit
+        l'icône 180 × 180 et Android celles du manifeste. Une icône d'écran d'accueil a un fond opaque : iOS
+        noircit la transparence. Le vectoriel suit tous les écrans quand le logo existe sous cette forme"
+    "L'application doit servir une icône à l'adresse /favicon.ico et déclarer sur chacune de ses pages une icône
+     de 16 × 16 et une de 32 × 32 pixels, une icône d'écran d'accueil de 180 × 180 pixels sur fond opaque, et un
+     manifeste qui donne des icônes de 192 × 192 et de 512 × 512 pixels ; et, quand son logo existe en
+     vectoriel, une icône vectorielle."
     priority should
 
   REQ-LAN-011 "État visible dans l'onglet" : optional
