@@ -278,6 +278,27 @@ requirements "Langues, adresses et pages communes" scoped-to LanguesEtAdresses {
     "L'application doit produire l'en-tête, le pied de page et le menu de toutes ses pages d'une même langue à
      partir d'une source unique."
     priority should
+
+  REQ-LAN-010 "Icône de l'application" : ubiquitous
+    source "Constraint: Tous types d'écrans"
+    :: "L'icône distingue l'application parmi les onglets, les favoris et les résultats de recherche, et sur
+        l'écran d'accueil d'un téléphone où elle est ajoutée. Sans icône déclarée, le navigateur montre une icône
+        générique, et le téléphone une capture de la page, illisible à cette taille"
+    "L'application doit déclarer sur chacune de ses pages une icône vectorielle ou d'au moins 32 × 32 pixels pour
+     les onglets et les favoris, et une icône de 180 × 180 pixels pour l'écran d'accueil d'un téléphone."
+    priority should
+
+  REQ-LAN-011 "État visible dans l'onglet" : optional
+    depends-on REQ-LAN-010
+    source "Constraint: Tous types d'écrans"
+    :: "Une page qui suit un état changeant (une surveillance, des messages en attente) reste ouverte dans un onglet
+        qu'on ne regarde pas : son icône et son titre disent l'essentiel d'un coup d'œil. Une page qui se
+        recharge entière perd ce qu'on y a ouvert, et devient une page d'erreur quand le serveur ne répond pas"
+    "Là où une page montre un état qui change, l'application doit mettre à jour cet état au moins chaque minute
+     sans recharger la page, en donner l'essentiel dans le titre de la page et dans son icône d'onglet, par un
+     signe et pas seulement par une couleur, et dire depuis quand la page n'est plus à jour quand elle ne peut
+     plus l'être."
+    priority should
 }
 
 
