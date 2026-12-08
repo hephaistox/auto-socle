@@ -177,6 +177,18 @@ requirements "Référencement" scoped-to Referencement {
     "Là où l'application propose plusieurs langues, l'application doit donner à chaque version linguistique
      d'une page publique sa propre adresse et y signaler les adresses des autres versions."
     priority must
+
+  REQ-REF-007 "Aperçu des liens partagés" : ubiquitous
+    depends-on REQ-REF-002
+    source "Constraint: Indexabilité naturelle"
+    :: "Un lien partagé dans une messagerie ou un réseau social s'affiche avec l'image que la page déclare
+        (Open Graph) : une image de l'ancien site donne d'emblée une impression d'abandon. 1200 × 630 pixels est le
+        format qu'attendent ces services, et certains n'affichent pas une image de plus de 300 Ko. L'image
+        reste à la même adresse : d'autres sites la détiennent"
+    "L'application doit déclarer pour chaque page publique une image d'aperçu de 1200 × 630 pixels et d'au plus
+     300 Ko, dans la langue de la page, qui montre l'application telle qu'elle est publiée, et la remettre à jour
+     au moins une fois par mois quand l'application a changé."
+    priority should
 }
 
 
