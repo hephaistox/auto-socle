@@ -1026,10 +1026,33 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     :: "Un site cité change d'adresse ou disparaît sans prévenir : le lien mort ne se voit qu'en le suivant.
         Chaque adresse vers un autre site ou une autre application (liens, ressources, adresses des pages,
         écrans et messages) est demandée au moment du déploiement ; une erreur passagère est réessayée avant
-        de conclure. Une redirection permanente est signalée pour que le lien soit mis à jour. Un site qui
+        de conclure, et une limite de débit (429) après le délai que le site demande : elle dit que le site
+        freine les robots, pas que le lien est mort. Une redirection permanente est signalée pour que le lien soit mis à jour. Un site qui
         refuse les vérifications automatiques est déclaré par l'application, avec sa raison, et vérifié à la main"
     "Si une adresse vers un autre site ou une autre application que contient ce qui va être déployé ne répond
      pas avec succès, alors la chaîne de déploiement ne doit pas déployer cette version."
+    priority must
+
+  REQ-CHD-011 "Téléchargements qui résistent aux refus passagers" : unwanted
+    depends-on REQ-CHD-001
+    source "Constraint: Chaîne de déploiement vérifiée"
+    :: "Les dépôts publics de dépendances et d'outils freinent les robots (429) ou tombent un moment : un seul refus
+        ne doit ni faire échouer un contrôle ni empêcher un déploiement. Exemples : passer par un miroir du dépôt
+        public, qui freine moins, en gardant le dépôt d'origine en secours ; garder les dépendances en cache entre
+        deux exécutions ; déployer le livrable déjà construit plutôt que de le reconstruire"
+    "Si la source d'une dépendance ou d'un outil refuse un téléchargement ou ne répond pas, alors la chaîne
+     de déploiement doit réessayer, après un délai croissant, et passer par une autre source de la même dépendance
+     quand elle en a une, avant de conclure à un échec."
+    priority must
+
+  REQ-CHD-012 "Outils de la chaîne à version fixée" : ubiquitous
+    depends-on REQ-CHD-001, REQ-CHD-007
+    source "Constraint: Chaîne de déploiement vérifiée"
+    :: "Une « dernière version » téléchargée à chaque exécution peut changer entre la recette et la production,
+        ou casser la chaîne sans qu'aucun commit ne l'explique. Les versions fixées suivent les mises à jour
+        des dépendances (REQ-MAJ-001)"
+    "La chaîne de déploiement doit installer chacun de ses outils (compilateur, gestionnaire de dépendances,
+     outils de contrôle) à une version fixée dans l'outil de gestion de versions de l'application."
     priority must
 }
 
