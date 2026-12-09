@@ -299,6 +299,13 @@ product "Politiques de l'organisation" {
     source organizational
   }
 
+  constraint "Dépendances à jour" {
+    statement "Chaque application tient ses dépendances à jour, par petites mises à jour régulières plutôt que par rattrapage :
+               chaque semaine, et aussitôt pour un correctif de sécurité. Une mise à jour n'est fusionnée qu'après avoir
+               passé les contrôles de la chaîne de déploiement, et passe par la recette comme tout autre changement"
+    source technical
+  }
+
   constraint "Code sans historique" {
     statement "Le code et ses commentaires décrivent ce qui est, pas ce qui a changé : l'historique appartient
                à l'outil de gestion de versions"

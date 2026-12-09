@@ -9,7 +9,7 @@
 // Contextes : Affichage (AFF), Traceurs et services tiers (TRC), Sécurité du serveur (SEC), Testabilité (TST),
 //             Informations légales (LEG), Compatibilité entre versions (CMP), Accessibilité (ACC),
 //             Livraison (LIV), Code (COD), Journaux et mesure (JRN), Exploitation (EXP), Performances (PRF),
-//             Chaîne de déploiement (CHD).
+//             Chaîne de déploiement (CHD), Mises à jour des dépendances (MAJ).
 // Identifiants réservés, à ne pas attribuer : REQ-AFF-004 à 006.
 
 // -----------------------------------------------------------------------------
@@ -946,8 +946,11 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
   REQ-CHD-002 "Tests réussis" : unwanted
     depends-on REQ-CHD-001
     source "Constraint: Chaîne de déploiement vérifiée"
-    :: "La stratégie de test relève des règles de développement ; la chaîne garantit qu'elle est appliquée"
-    "Si un test automatisé de l'application échoue, alors sa chaîne de déploiement ne doit pas déployer cette version."
+    :: "La stratégie de test relève des règles de développement ; la chaîne garantit qu'elle est appliquée.
+        Vaut pour la recette autant que pour la production : un hébergeur qui déploie chaque commit dès qu'il est
+        poussé, sans attendre la fin des tests, ne respecte pas cette exigence"
+    "Si un test automatisé de l'application échoue, ou n'est pas encore terminé, alors sa chaîne de déploiement
+     ne doit déployer cette version ni en recette ni en production."
     priority must
 
   REQ-CHD-003 "Contenu livré contrôlé" : unwanted
@@ -1027,6 +1030,66 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
         refuse les vérifications automatiques est déclaré par l'application, avec sa raison, et vérifié à la main"
     "Si une adresse vers un autre site ou une autre application que contient ce qui va être déployé ne répond
      pas avec succès, alors la chaîne de déploiement ne doit pas déployer cette version."
+    priority must
+}
+
+// -----------------------------------------------------------------------------
+// Mises à jour des dépendances — petites, régulières, vérifiées, par la recette
+// -----------------------------------------------------------------------------
+// Fixe ce que la chaîne fait, pas avec quoi : l'outil qui propose les mises à jour et celui qui cherche les failles
+// se choisissent dans la liaison technique de chaque application.
+
+requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances {
+  prd-source "organisation.prd"
+
+  REQ-MAJ-001 "Mise à jour des dépendances" : event-driven
+    source "Constraint: Dépendances à jour"
+    :: "Toutes les dépendances, bibliothèques comme outils de la chaîne. Une dépendance interne, qui suit la branche
+        principale de son dépôt plutôt qu'une version publiée, est épinglée sur le dernier commit de cette branche"
+    "Quand les dépendances de l'application sont mises à jour, sa chaîne de déploiement doit passer chaque dépendance
+     à sa dernière version publiée, ou, pour une dépendance interne, au dernier commit de la branche principale
+     de son dépôt."
+    priority must
+
+  REQ-MAJ-002 "Mises à jour proposées chaque semaine" : event-driven
+    depends-on REQ-MAJ-001
+    source "Constraint: Dépendances à jour"
+    :: "De petites mises à jour régulières coûtent moins qu'un rattrapage"
+    "Quand une semaine s'est écoulée, la chaîne de déploiement de l'application doit lancer la mise à jour
+     de ses dépendances et la proposer comme un changement, si quelque chose change."
+    priority must
+
+  REQ-MAJ-003 "Correctifs de sécurité proposés automatiquement" : event-driven
+    source "Constraint: Dépendances à jour ; Constraint: Sécurité"
+    :: "Ne pas attendre qu'une personne lise l'alerte, ni la mise à jour de la semaine"
+    "Quand une vulnérabilité est publiée sur une dépendance de l'application, sa chaîne de déploiement doit proposer
+     un changement qui la passe à une version corrigée."
+    priority must
+
+  REQ-MAJ-004 "Failles cherchées à chaque changement" : event-driven
+    source "Constraint: Sécurité"
+    :: "Une dépendance vulnérable se voit dès qu'elle entre, pas seulement au déploiement : REQ-CHD-003 refait
+        la recherche sur ce qui va être déployé, avec les vulnérabilités publiées ce jour-là"
+    "Quand un changement est poussé, la chaîne de déploiement de l'application doit chercher les vulnérabilités publiées
+     de gravité critique ou haute de chacune de ses dépendances, et échouer si elle en trouve une."
+    priority must
+
+  REQ-MAJ-005 "Mise à jour vérifiée avant d'être fusionnée" : unwanted
+    depends-on REQ-MAJ-002, REQ-MAJ-003
+    source "Constraint: Dépendances à jour"
+    :: "Une mise à jour automatique ne doit pas casser l'application en silence"
+    "Si un contrôle de la chaîne de déploiement (tests, contenu livré, failles, mesures) échoue sur une mise à jour
+     proposée, alors cette mise à jour ne doit pas être fusionnée."
+    priority must
+
+  REQ-MAJ-006 "Mise à jour validée fusionnée en recette" : event-driven
+    depends-on REQ-MAJ-005, REQ-CHD-008, REQ-CHD-009
+    source "Constraint: Dépendances à jour"
+    :: "Trop de mises à jour pour les relire chacune ; les dépendances épinglées gardent chaque mise à jour visible
+        et réversible. Elle n'atteint la production que comme tout autre changement : essayée en recette, puis
+        promue (REQ-CHD-007)"
+    "Quand tous les contrôles de la chaîne de déploiement réussissent sur une mise à jour proposée automatiquement,
+     la chaîne doit la fusionner sans intervention sur la branche la, et jamais directement sur la branche main."
     priority must
 }
 
