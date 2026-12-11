@@ -305,6 +305,17 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
      ni dans une application distribuée."
     priority must
 
+  REQ-SEC-021 "Valeurs de production hors d'un dépôt public" : unwanted
+    depends-on REQ-SEC-012
+    source "Constraint: Sécurité"
+    :: "Sans être des secrets, ces valeurs renseignent un attaquant : il règle son débit juste sous la limite en
+        vigueur, ou vise directement une ressource de l'hébergeur. Le dépôt donne des valeurs par défaut,
+        la configuration de l'hébergeur celles qui s'appliquent"
+    "Si le dépôt du code de l'application est public, alors l'application ne doit y inscrire ni les limites et
+     seuils de sécurité en vigueur en production, ni les identifiants de ses ressources chez son hébergeur,
+     ni l'adresse de son environnement la."
+    priority should
+
   REQ-SEC-013 "Journal des événements de sécurité" : ubiquitous
     source "Constraint: Sécurité"
     :: "Détecter une attaque et en comprendre le déroulé : réponses 401, 403, 429, jeton anti-falsification ou lien
@@ -317,7 +328,9 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
 
   REQ-SEC-014 "Pas de dépendance vulnérable" : ubiquitous
     source "Constraint: Sécurité"
-    :: "La plupart des failles exploitées viennent de bibliothèques connues et non mises à jour"
+    :: "La plupart des failles exploitées viennent de bibliothèques connues et non mises à jour. Une alerte
+        écartée après examen (elle ne s'applique pas, ou n'a pas encore de correctif) est déclarée par
+        l'application avec sa raison, et retirée dès que la dépendance est mise à jour"
     "L'application ne doit être déployée avec aucune dépendance présentant une vulnérabilité publiée
      de gravité critique ou haute."
     priority should
@@ -391,25 +404,28 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
 requirements "Testabilité" scoped-to Testabilite {
   prd-source "organisation.prd"
 
-  REQ-TST-001 "Environnement de recette séparé" : ubiquitous
+  REQ-TST-001 "Environnement la séparé de la production" : ubiquitous
     source "Constraint: Testabilité"
-    :: "Tester sans risque pour les utilisateurs réels ni pour les données de production"
-    "L'application doit disposer d'un environnement de recette qui ne partage avec la production
+    :: "Tester sans risque pour les utilisateurs réels ni pour les données de production. L'environnement où
+        une version est essayée avant la production s'appelle la (local acceptance) dans chaque application,
+        comme sa branche (REQ-CHD-008), et ne porte aucun autre nom. C'est une copie complète de la production,
+        base comprise. Il peut être éteint quand il ne sert pas ; un déploiement le rallume"
+    "L'application doit disposer d'un environnement la, où chaque version est essayée avant la production, qui ne partage avec la production
      ni données, ni secrets, ni comptes."
     priority must
 
-  REQ-TST-002 "Pas de données personnelles réelles en recette" : ubiquitous
+  REQ-TST-002 "Pas de données personnelles réelles sur la" : ubiquitous
     depends-on REQ-TST-001
     source "Constraint: Testabilité"
-    :: "RGPD : copier la production en recette multiplie les accès aux données personnelles"
-    "L'application doit n'utiliser en recette que des données synthétiques ou anonymisées de façon irréversible."
+    :: "RGPD : copier la production sur la multiplie les accès aux données personnelles"
+    "L'application doit n'utiliser sur la que des données synthétiques ou anonymisées de façon irréversible."
     priority must
 
-  REQ-TST-003 "Aucun envoi réel depuis la recette" : state-driven
+  REQ-TST-003 "Aucun envoi réel depuis la" : state-driven
     depends-on REQ-TST-001
     source "Constraint: Testabilité"
     :: "Un test ne doit jamais envoyer d'e-mail ou de notification à une vraie personne"
-    "Tant qu'elle fonctionne en recette, l'application ne doit envoyer aucun e-mail ni aucune notification
+    "Tant qu'elle fonctionne sur la, l'application ne doit envoyer aucun e-mail ni aucune notification
      à un destinataire absent de la liste des destinataires de test."
     priority must
 
@@ -418,16 +434,16 @@ requirements "Testabilité" scoped-to Testabilite {
     source "Constraint: Testabilité"
     :: "Tester les cas de panne et les cas rares (source de données indisponible, réponse inattendue) sans dépendre
         des fournisseurs : sources de données, envoi d'e-mails ou de notifications, fournisseurs d'identité, paiement…"
-    "L'application doit permettre de remplacer en recette chacun des services externes qu'elle appelle
+    "L'application doit permettre de remplacer sur la chacun des services externes qu'elle appelle
      par un service simulé, sans modifier son code."
     priority should
 
-  REQ-TST-005 "Horloge réglable en recette" : ubiquitous
+  REQ-TST-005 "Horloge réglable sur la" : ubiquitous
     depends-on REQ-TST-001
     source "Constraint: Testabilité"
     :: "Beaucoup d'exigences dépendent du temps (expiration d'un lien ou d'un traceur, délai d'effacement, échéance,
         inactivité prolongée, fenêtres de débit) : sans horloge réglable, elles ne se testent pas en un temps raisonnable"
-    "L'application doit permettre de fixer et d'avancer en recette la date et l'heure qu'elle prend pour référence."
+    "L'application doit permettre de fixer et d'avancer, sur la, la date et l'heure qu'elle prend pour référence."
     priority should
 
   REQ-TST-006 "Valeurs chiffrées réglables" : ubiquitous
@@ -920,7 +936,7 @@ requirements "Livraison" scoped-to Livraison {
     source "Constraint: Livraison minimale"
     :: "Horloge réglable (REQ-TST-005), services simulés (REQ-TST-004), comptes de test, pages de débogage"
     "L'application ne doit offrir en production aucune fonction, aucun compte ni aucun accès réservé
-     au développement ou à la recette."
+     au développement ou à l'environnement la."
     priority must
 }
 
@@ -939,7 +955,7 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     source "Constraint: Chaîne de déploiement vérifiée"
     :: "Aucun déploiement à la main : chaque version qui tourne est passée par tous les contrôles,
         et se retrouve dans l'outil de gestion de versions"
-    "L'application ne doit être déployée, en recette comme en production, que par sa chaîne de déploiement
+    "L'application ne doit être déployée, sur la comme en production, que par sa chaîne de déploiement
      automatisée, à partir d'une version enregistrée dans son outil de gestion de versions."
     priority must
 
@@ -947,10 +963,10 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     depends-on REQ-CHD-001
     source "Constraint: Chaîne de déploiement vérifiée"
     :: "La stratégie de test relève des règles de développement ; la chaîne garantit qu'elle est appliquée.
-        Vaut pour la recette autant que pour la production : un hébergeur qui déploie chaque commit dès qu'il est
+        Vaut pour la autant que pour la production : un hébergeur qui déploie chaque commit dès qu'il est
         poussé, sans attendre la fin des tests, ne respecte pas cette exigence"
     "Si un test automatisé de l'application échoue, ou n'est pas encore terminé, alors sa chaîne de déploiement
-     ne doit déployer cette version ni en recette ni en production."
+     ne doit déployer cette version ni sur la ni en production."
     priority must
 
   REQ-CHD-003 "Contenu livré contrôlé" : unwanted
@@ -992,22 +1008,22 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
      et de ses mesures, avec le seuil visé et la date de chacun."
     priority should
 
-  REQ-CHD-007 "Recette avant production" : ubiquitous
+  REQ-CHD-007 "La avant la production" : ubiquitous
     depends-on REQ-CHD-001, REQ-TST-001, REQ-TST-007
     source "Constraint: Chaîne de déploiement vérifiée"
     :: "La production reçoit exactement ce qui a été vérifié. L'hébergeur construit le livrable de chaque
         application à partir de ses sources : la production reçoit alors le même commit, construit par la même chaîne
-        avec des dépendances épinglées, plutôt que le fichier même de la recette"
-    "La chaîne de déploiement ne doit déployer en production que le commit déjà déployé en recette, construit par
+        avec des dépendances épinglées, plutôt que le fichier même de la"
+    "La chaîne de déploiement ne doit déployer en production que le commit déjà déployé sur la, construit par
      la même chaîne, et seulement si son état de santé (REQ-TST-007) y est bon."
     priority must
 
   REQ-CHD-008 "Une branche par environnement" : ubiquitous
     depends-on REQ-CHD-001, REQ-TST-001
     source "Constraint: Chaîne de déploiement vérifiée"
-    :: "Le même nom partout : savoir ce qui tourne dans un environnement, c'est lire une branche. La recette
-        s'appelle la (local acceptance)"
-    "La chaîne de déploiement doit déployer en production la branche main et en recette (la) la branche la,
+    :: "Le même nom partout : savoir ce qui tourne dans un environnement, c'est lire une branche. L'environnement
+        d'essai porte le nom de sa branche : la (local acceptance)"
+    "La chaîne de déploiement doit déployer en production la branche main et, sur la, la branche la,
      et aucune autre branche dans ces deux environnements."
     priority must
 
@@ -1019,6 +1035,17 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     "Si un commit qui n'est pas déjà sur la branche la arrive sur la branche main, alors la chaîne de déploiement
      doit le signaler comme une anomalie et ne pas le déployer en production."
     priority must
+
+  REQ-CHD-013 "Réglages tenus hors du dépôt vérifiés" : unwanted
+    depends-on REQ-CHD-007
+    source "Constraint: Chaîne de déploiement vérifiée"
+    :: "Un réglage fait dans la console de l'hébergeur (HTTPS imposé, par exemple) n'est pas dans l'outil de
+        gestion de versions : il peut être défait sans qu'aucun commit ne le montre, et aucun test du dépôt
+        ne le voit. La chaîne le constate sur l'application qui tourne"
+    "Si une exigence de priorité « must » dépend d'un réglage tenu hors de l'outil de gestion de versions et que
+     l'application en service ne le respecte plus, alors la chaîne de déploiement ne doit pas déployer en
+     production."
+    priority should
 
   REQ-CHD-010 "Liens sortants vérifiés" : unwanted
     depends-on REQ-CHD-001
@@ -1048,7 +1075,7 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
   REQ-CHD-012 "Outils de la chaîne à version fixée" : ubiquitous
     depends-on REQ-CHD-001, REQ-CHD-007
     source "Constraint: Chaîne de déploiement vérifiée"
-    :: "Une « dernière version » téléchargée à chaque exécution peut changer entre la recette et la production,
+    :: "Une « dernière version » téléchargée à chaque exécution peut changer entre la et la production,
         ou casser la chaîne sans qu'aucun commit ne l'explique. Les versions fixées suivent les mises à jour
         des dépendances (REQ-MAJ-001)"
     "La chaîne de déploiement doit installer chacun de ses outils (compilateur, gestionnaire de dépendances,
@@ -1057,7 +1084,7 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
 }
 
 // -----------------------------------------------------------------------------
-// Mises à jour des dépendances — petites, régulières, vérifiées, par la recette
+// Mises à jour des dépendances — petites, régulières, vérifiées, par la
 // -----------------------------------------------------------------------------
 // Fixe ce que la chaîne fait, pas avec quoi : l'outil qui propose les mises à jour et celui qui cherche les failles
 // se choisissent dans la liaison technique de chaque application.
@@ -1105,11 +1132,11 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
      proposée, alors cette mise à jour ne doit pas être fusionnée."
     priority must
 
-  REQ-MAJ-006 "Mise à jour validée fusionnée en recette" : event-driven
+  REQ-MAJ-006 "Mise à jour validée fusionnée sur la" : event-driven
     depends-on REQ-MAJ-005, REQ-CHD-008, REQ-CHD-009
     source "Constraint: Dépendances à jour"
     :: "Trop de mises à jour pour les relire chacune ; les dépendances épinglées gardent chaque mise à jour visible
-        et réversible. Elle n'atteint la production que comme tout autre changement : essayée en recette, puis
+        et réversible. Elle n'atteint la production que comme tout autre changement : essayée sur la, puis
         promue (REQ-CHD-007)"
     "Quand tous les contrôles de la chaîne de déploiement réussissent sur une mise à jour proposée automatiquement,
      la chaîne doit la fusionner sans intervention sur la branche la, et jamais directement sur la branche main."
@@ -1155,7 +1182,9 @@ requirements "Journaux et mesure" scoped-to JournauxMesure {
   REQ-JRN-002 "Fréquentation anonyme" : ubiquitous
     source "Constraint: Traçabilité et mesure"
     :: "Savoir ce que chaque page ou API attire, et où elle échoue. Compteurs tenus côté serveur, sans traceur
-        (REQ-TRC-001) ni adresse : on compte des consultations, pas des visiteurs uniques"
+        (REQ-TRC-001) ni adresse : on compte des consultations, pas des visiteurs uniques. Les noms comptés
+        sont ceux que l'application publie, le reste va dans quelques groupes : les adresses que demande un
+        scanner ne doivent pas remplir les compteurs"
     "L'application doit compter par jour, pour chaque page et chaque point d'entrée, les consultations,
      les réponses par code et les temps de réponse, sans aucune donnée qui permette de reconnaître une personne."
     priority must
@@ -1222,9 +1251,10 @@ requirements "Journaux et mesure" scoped-to JournauxMesure {
   REQ-JRN-011 "Alerte de sécurité" : unwanted
     depends-on REQ-SEC-013
     source "Constraint: Traçabilité et mesure"
-    :: "Un journal que personne ne lit ne protège pas ; seuil réglable (REQ-TST-006)"
+    :: "Un journal que personne ne lit ne protège pas ; seuil réglable (REQ-TST-006). Une attaque qui dure ne
+        doit pas envoyer des centaines d'alertes : une par type d'événement sur la durée que fixe l'application"
     "Si le nombre d'événements de sécurité d'un même type dépasse son seuil sur une fenêtre de temps, alors l'application
-     doit alerter l'équipe d'exploitation."
+     doit alerter l'équipe d'exploitation, au plus une fois par type d'événement sur la durée qu'elle fixe."
     priority must
 
   REQ-JRN-013 "Contenu de l'alerte de sécurité" : event-driven
@@ -1260,11 +1290,14 @@ requirements "Exploitation" scoped-to Exploitation {
     "L'application doit héberger les données personnelles de ses utilisateurs dans l'Union européenne."
     priority should
 
-  REQ-EXP-002 "Licence des données" : ubiquitous
+  REQ-EXP-002 "Licence des données et des ressources livrées" : ubiquitous
     source "Constraint: Exploitation"
-    :: "Une source sans licence adaptée peut être coupée du jour au lendemain"
-    "L'application doit n'utiliser que des sources de données dont la licence autorise l'usage qu'elle en fait,
-     y compris commercial."
+    :: "Une source sans licence adaptée peut être coupée du jour au lendemain ; une police, une image ou une icône
+        reprise sans droit expose l'éditeur. La liste se tient dans le dépôt : une ressource qu'on ajoute s'y
+        ajoute, une ressource qui ne sert plus en sort (REQ-LIV-002)"
+    "L'application doit n'utiliser que des sources de données et ne livrer que des polices, images et icônes dont
+     la licence autorise l'usage qu'elle en fait, y compris commercial, et tenir la liste de ces ressources avec
+     leur provenance et leur licence."
     priority must
 
   REQ-EXP-003 "Disponibilité" : ubiquitous

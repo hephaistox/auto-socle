@@ -231,7 +231,8 @@ requirements "Langues, adresses et pages communes" scoped-to LanguesEtAdresses {
   REQ-LAN-004 "Une seule forme d'adresse" : event-driven
     depends-on REQ-REF-001
     source "Constraint: Indexabilité naturelle"
-    :: "Deux formes d'une même adresse (avec ou sans barre oblique finale) dispersent le référencement"
+    :: "Deux formes d'une même adresse (avec ou sans barre oblique finale, sous un autre nom de domaine de
+        l'application) dispersent le référencement : un moteur verrait plusieurs copies du même site"
     "Quand un navigateur lit une page à une autre forme de son adresse que celle de référence, l'application doit
      le rediriger définitivement vers l'adresse de référence, paramètres conservés."
     priority must
@@ -457,11 +458,24 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
   REQ-SWB-018 "Envoi d'un formulaire qui n'aboutit pas" : unwanted
     source "Constraint: Tous types d'écrans"
     :: "Un réseau mobile coupe des requêtes : l'utilisateur ne doit ni rester sans réponse ni perdre ce qu'il a
-        saisi. Ne vaut que pour un envoi sans effet s'il est répété (REQ-CMP-007, REQ-CMP-008)"
+        saisi. Ne vaut que pour un envoi sans effet s'il est répété (REQ-CMP-007, REQ-CMP-008). Le délai de la
+        page dépasse la durée maximale de traitement du serveur (REQ-SEC-008 de socle_commun.sysreq) : le
+        serveur a répondu, ou abandonné, avant que la page ne retente"
     "Si l'envoi d'un formulaire n'aboutit pas dans le délai que l'application fixe, ou échoue côté serveur, alors
      la page doit le retenter au plus le nombre de fois que l'application fixe, puis dire à l'utilisateur que
      l'envoi a échoué, en gardant sa saisie et en indiquant un autre moyen de joindre l'organisation."
     priority should
+
+  REQ-SWB-019 "Accusé de réception d'un formulaire public" : unwanted
+    depends-on REQ-SWB-017
+    source "Constraint: Sécurité"
+    :: "Un formulaire qui écrit à l'adresse qu'on lui donne peut servir à écrire à quelqu'un d'autre : un texte
+        choisi par l'attaquant, ou des dizaines de messages vers la même boîte. Le texte fixe ne transporte rien
+        de l'envoi, le plafond par adresse empêche l'inondation"
+    "Si un formulaire accessible sans compte envoie un e-mail à une adresse saisie par son utilisateur, alors
+     l'application doit n'y mettre qu'un texte fixe, sans rien recopier de l'envoi, et ne pas écrire à une même
+     adresse plus d'une fois sur la durée qu'elle fixe."
+    priority must
 }
 
 // -----------------------------------------------------------------------------
