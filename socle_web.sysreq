@@ -352,10 +352,15 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
   REQ-SWB-005 "Politique de sécurité du contenu" : ubiquitous
     source "Constraint: Sécurité"
     :: "Deuxième barrière contre l'exécution de code injecté (CSP) ; les fournisseurs tiers ne sont autorisés
-        qu'une fois activés par un clic (REQ-TRC-007 de socle_commun.sysreq)"
+        qu'une fois activés par un clic (REQ-TRC-007 de socle_commun.sysreq). Les styles aussi : du CSS injecté peut
+        défigurer une page, recouvrir un bouton ou faire fuiter des données par les images de fond qu'il appelle.
+        Est écrit dans la page ce que le navigateur lit comme du HTML : une balise <script> ou <style>, un attribut
+        style ou on…, y compris quand un script les crée. Un script peut toujours régler un style par le DOM
+        (element.style, element.animate), que la politique ne régit pas : c'est ainsi qu'un composant anime ou
+        colore ce qu'il dessine"
     "L'application doit servir chaque page avec une politique de sécurité du contenu qui n'autorise
      que les scripts, styles et ressources de ses propres origines et des fournisseurs tiers activés,
-     et qui interdit les scripts écrits dans la page sans signature."
+     et qui interdit les scripts écrits dans la page sans signature et tout style écrit dans la page."
     priority must
 
   REQ-SWB-006 "Données affichées comme du texte" : ubiquitous
@@ -475,6 +480,21 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
     "Si un formulaire accessible sans compte envoie un e-mail à une adresse saisie par son utilisateur, alors
      l'application doit n'y mettre qu'un texte fixe, sans rien recopier de l'envoi, et ne pas écrire à une même
      adresse plus d'une fois sur la durée qu'elle fixe."
+    priority must
+
+  REQ-SWB-020 "Composant intégré venu d'un autre projet" : ubiquitous
+    depends-on REQ-SWB-005
+    source "Constraint: Sécurité"
+    :: "Un composant que l'application monte dans ses pages sans le construire (un démonstrateur, un widget d'une
+        bibliothèque) devient une partie de ses pages : ses défauts sont ceux de l'application. Son projet le livre
+        en fichiers prêts à servir, publiés à une version téléchargeable sans jeton ; il s'impose les règles de
+        l'application qui l'accueille (sécurité du contenu, accessibilité, affichage clair et sombre et à toute
+        largeur, traceurs, sobriété) et les vérifie par ses propres tests, en chargeant ses fichiers sous la
+        politique de sécurité du contenu de cette application : une violation se découvre chez lui, pas après
+        l'intégration. L'application, elle, n'élargit pas sa politique pour lui"
+    "L'application doit n'intégrer un composant construit par un autre projet que sous la forme de fichiers servis
+     depuis ses propres origines, copiés à une version nommée, et dont ce projet vérifie par ses tests le respect
+     de sa politique de sécurité du contenu et de ses exigences d'accessibilité et d'affichage."
     priority must
 }
 
