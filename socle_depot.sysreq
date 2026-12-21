@@ -286,7 +286,7 @@ requirements "Code et dépôt" scoped-to Code {
         d'auto-build (bb deps-check, bb socle)"
     "Le projet doit tenir un registre de conformité au socle, specs/socle.edn, qui nomme les fichiers du socle qu'il
      adopte, et classe chaque exigence du socle qui s'applique à lui : tenue, en écart avec l'issue qui le suit, ou
-     en dérogation avec l'exigence du projet qui la pose, avec son titre, la date de son classement et l'empreinte du
+     en dérogation avec sa raison et l'exigence du projet qui la pose, avec son titre, la date de son classement et l'empreinte du
      texte lu."
     priority must
 }

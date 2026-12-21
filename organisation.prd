@@ -224,8 +224,8 @@ product "Politiques de l'organisation" {
       US-911 "En tant que mainteneur, je veux voir chaque exigence du socle qui s'applique à mon projet, et ce que
               j'en ai décidé, afin que ni une nouveauté ni un écart ne passent inaperçus." {
         acceptance-criteria {
-          AC-911-01 "Je vois les exigences du socle tenues, en écart (avec date et issue) et en dérogation (avec date
-                     et exigence du projet)"
+          AC-911-01 "Je vois les exigences du socle tenues, en écart (avec date et issue) et en dérogation (avec date,
+                     raison et exigence du projet)"
           AC-911-02 "Une exigence à classer, modifiée depuis son classement, déplacée ou qui ne s'applique plus m'est
                      signalée avec ses dates, sans bloquer le projet"
           AC-911-03 "Une entrée mal formée du registre, un fichier inconnu du socle ou sans sa ligne d'inclusion bloque l'arrivée sur
