@@ -105,11 +105,12 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
     "Une version publiée de la bibliothèque ne doit jamais désigner un autre commit que celui de sa publication."
     priority must
 
-  REQ-BIB-012 "Documentation de chaque version" : event-driven
+  REQ-BIB-012 "Documentation de l'API de chaque version" : event-driven
+    depends-on REQ-LIV-005
     source "Constraint: Bibliothèques réutilisables"
-    :: "Un consommateur lit l'API de la version qu'il épingle, pas celle de la branche main. Les spécifications de la
-        bibliothèque en font partie : elles disent ce qu'elle promet"
+    :: "Un consommateur lit l'API de la version qu'il épingle, pas celle de la branche main. Ses spécifications sont
+        publiées avec elle (REQ-LIV-005)"
     "Quand une version de la bibliothèque est publiée, sa chaîne doit publier la documentation de son API pour cette
-     version, avec ses spécifications."
+     version."
     priority must
 }
