@@ -1,0 +1,150 @@
+// Socle des dépôts — exigences communes à tout projet de l'organisation, application ou bibliothèque, quelle que
+// soit la technologie.
+// « Le projet » désigne le projet qui adopte ce socle ; « sa chaîne d'intégration », la chaîne automatisée qui vérifie
+// chacun de ses changements (pour une application, la partie de sa chaîne de déploiement qui précède le déploiement).
+// Une application l'adopte avec socle_commun.sysreq, une bibliothèque avec socle_bibliotheque.sysreq (README.md).
+// Le socle ne cite aucun projet.
+// Contextes : Chaîne d'intégration (DPT, CHD), Mises à jour des dépendances (MAJ), Code et dépôt (COD, DPT).
+
+// -----------------------------------------------------------------------------
+// Chaîne d'intégration — chaque changement vérifié, avec des outils fixés
+// -----------------------------------------------------------------------------
+// Fixe ce que la chaîne fait, pas avec quoi : les outils se choisissent dans la liaison technique de chaque projet.
+
+requirements "Chaîne d'intégration" scoped-to ChaineIntegration {
+  prd-source "organisation.prd"
+
+  REQ-DPT-001 "Chaque changement vérifié" : event-driven
+    source "Constraint: Chaîne d'intégration reproductible"
+    :: "Un changement non vérifié casse le projet, et ceux qui en dépendent, sans que personne ne le voie"
+    "Quand un changement est poussé sur le dépôt du projet, sa chaîne d'intégration doit en vérifier le formatage,
+     le lint et tous les tests automatisés."
+    priority must
+
+  REQ-CHD-011 "Téléchargements qui résistent aux refus passagers" : unwanted
+    depends-on REQ-DPT-001
+    source "Constraint: Chaîne d'intégration reproductible"
+    :: "Les dépôts publics de dépendances et d'outils freinent les robots (429) ou tombent un moment : un seul refus
+        ne doit ni faire échouer un contrôle ni empêcher un déploiement. Exemples : passer par un miroir du dépôt
+        public, qui freine moins, en gardant le dépôt d'origine en secours ; garder les dépendances en cache entre
+        deux exécutions ; déployer le livrable déjà construit plutôt que de le reconstruire"
+    "Si la source d'une dépendance ou d'un outil refuse un téléchargement ou ne répond pas, alors la chaîne
+     d'intégration du projet doit réessayer, après un délai croissant, et passer par une autre source de la même
+     dépendance quand elle en a une, avant de conclure à un échec."
+    priority must
+
+  REQ-CHD-012 "Outils de la chaîne à version fixée" : ubiquitous
+    depends-on REQ-DPT-001
+    source "Constraint: Chaîne d'intégration reproductible"
+    :: "Une « dernière version » téléchargée à chaque exécution peut changer d'une exécution à l'autre, ou casser la
+        chaîne sans qu'aucun commit ne l'explique. Les versions fixées suivent les mises à jour des dépendances
+        (REQ-MAJ-001), dans un fichier que la chaîne lit (REQ-MAJ-008)"
+    "La chaîne d'intégration du projet doit installer chacun de ses outils (compilateur, gestionnaire de dépendances,
+     outils de contrôle) à une version fixée dans le dépôt du projet."
+    priority must
+}
+
+// -----------------------------------------------------------------------------
+// Mises à jour des dépendances — petites, régulières, vérifiées
+// -----------------------------------------------------------------------------
+// Fixe ce que la chaîne fait, pas avec quoi : l'outil qui propose les mises à jour et celui qui cherche les failles
+// se choisissent dans la liaison technique de chaque projet. Où une mise à jour validée est fusionnée : REQ-MAJ-006
+// (application), REQ-BIB-007 (bibliothèque).
+
+requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances {
+  prd-source "organisation.prd"
+
+  REQ-MAJ-001 "Mise à jour des dépendances" : event-driven
+    source "Constraint: Dépendances à jour"
+    :: "Toutes les dépendances, bibliothèques comme outils de la chaîne. Une dépendance interne, qui suit la branche
+        principale de son dépôt plutôt qu'une version publiée, est épinglée sur le dernier commit de cette branche"
+    "Quand les dépendances du projet sont mises à jour, sa chaîne d'intégration doit passer chaque dépendance à sa
+     dernière version admise (REQ-MAJ-007), ou, pour une dépendance interne, au dernier commit de la branche
+     principale de son dépôt."
+    priority must
+
+  REQ-MAJ-002 "Mises à jour proposées chaque semaine" : event-driven
+    depends-on REQ-MAJ-001
+    source "Constraint: Dépendances à jour"
+    :: "De petites mises à jour régulières coûtent moins qu'un rattrapage"
+    "Quand une semaine s'est écoulée, la chaîne d'intégration du projet doit lancer la mise à jour de ses dépendances
+     et la proposer comme un changement, si quelque chose change."
+    priority must
+
+  REQ-MAJ-003 "Correctifs de sécurité proposés automatiquement" : event-driven
+    source "Constraint: Dépendances à jour ; Constraint: Sécurité"
+    :: "Ne pas attendre qu'une personne lise l'alerte, ni la mise à jour de la semaine"
+    "Quand une vulnérabilité est publiée sur une dépendance du projet, sa chaîne d'intégration doit proposer un
+     changement qui la passe à une version corrigée."
+    priority must
+
+  REQ-MAJ-004 "Failles cherchées à chaque changement" : event-driven
+    source "Constraint: Sécurité"
+    :: "Une dépendance vulnérable se voit dès qu'elle entre, pas seulement au déploiement : pour une application,
+        REQ-CHD-003 refait la recherche sur ce qui va être déployé, avec les vulnérabilités publiées ce jour-là"
+    "Quand un changement est poussé, la chaîne d'intégration du projet doit chercher les vulnérabilités publiées de
+     gravité critique ou haute de chacune de ses dépendances, et échouer si elle en trouve une."
+    priority must
+
+  REQ-MAJ-005 "Mise à jour vérifiée avant d'être fusionnée" : unwanted
+    depends-on REQ-MAJ-002, REQ-MAJ-003
+    source "Constraint: Dépendances à jour"
+    :: "Une mise à jour automatique ne doit pas casser le projet en silence"
+    "Si un contrôle de la chaîne d'intégration du projet échoue sur une mise à jour proposée, alors cette mise à jour
+     ne doit pas être fusionnée."
+    priority must
+
+  REQ-MAJ-007 "Délai avant d'adopter une version externe" : ubiquitous
+    depends-on REQ-MAJ-001
+    source "Constraint: Dépendances à jour ; Constraint: Sécurité"
+    :: "Contre les attaques par la chaîne d'approvisionnement : une version piégée est presque toujours repérée et
+        retirée dans les jours qui suivent sa publication. Une dépendance interne est le code de l'organisation ; un
+        correctif de sécurité n'attend pas (REQ-MAJ-003)"
+    "La chaîne d'intégration du projet ne doit adopter une version d'une dépendance externe, bibliothèque ou outil,
+     que publiée depuis au moins 7 jours, sauf pour un correctif de sécurité ; les dépendances internes en sont
+     exemptées."
+    priority must
+
+  REQ-MAJ-008 "Chaîne d'intégration hors de portée des mises à jour automatiques" : ubiquitous
+    depends-on REQ-MAJ-002, REQ-CHD-012
+    source "Constraint: Dépendances à jour ; Constraint: Chaîne d'intégration reproductible"
+    :: "La chaîne d'intégration est la vérification elle-même : un robot qui pourrait la modifier pourrait retirer
+        les contrôles qui le détecteraient. Les versions des outils sont donc rangées hors des fichiers qui définissent
+        la chaîne, dans un fichier que la chaîne lit. Seul le service de la forge qui tient à jour les étapes tierces
+        (Dependabot sur GitHub) change, dans ces fichiers, la version fixée d'une étape"
+    "Une mise à jour automatique ne doit modifier aucun fichier qui définit la chaîne d'intégration du projet, et
+     aucun accès qui le permettrait ne doit lui être donné, sauf pour changer la version fixée d'une étape tierce
+     que la chaîne appelle."
+    priority must
+}
+
+// -----------------------------------------------------------------------------
+// Code et dépôt — ce que le dépôt contient et ne contient pas
+// -----------------------------------------------------------------------------
+
+requirements "Code et dépôt" scoped-to Code {
+  prd-source "organisation.prd"
+
+  REQ-COD-001 "Code sans historique des modifications" : ubiquitous
+    source "Constraint: Code sans historique"
+    :: "Exemples visés : « ajouté le… », « avant, on… », « remplace l'ancienne fonction », journal en tête de fichier,
+        code mis en commentaire, noms comme « nouveauCalcul » ou « calculV2 ». Ne sont pas visés : le numéro de version
+        d'une interface ou d'un format que le projet doit encore accepter (REQ-CMP-003, REQ-CMP-004), ni les scripts de
+        migration d'une base. Vaut aussi pour les modèles (.prd, .sysreq, .domain, .arch)"
+    "Le projet ne doit contenir, dans son code source et dans ses commentaires, aucun élément qui décrit l'historique
+     de ses modifications."
+    priority must
+
+  REQ-DPT-002 "Licence déclarée" : ubiquitous
+    source "Constraint: Licence déclarée"
+    :: "Sans licence, personne ne peut réutiliser le projet ; une bibliothèque doit dire sous quelles conditions ses
+        consommateurs l'utilisent"
+    "Le dépôt du projet doit contenir, à sa racine, la licence sous laquelle le projet est distribué."
+    priority must
+
+  REQ-DPT-003 "Dépendances utilisées seulement" : ubiquitous
+    source "Constraint: Dépendances à jour ; Constraint: Sécurité"
+    :: "Une dépendance inutile coûte des mises à jour, des alertes et de la surface d'attaque sans rien apporter"
+    "Le projet ne doit déclarer aucune dépendance qu'il n'utilise pas."
+    priority must
+}

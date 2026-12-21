@@ -1,0 +1,96 @@
+// Socle des bibliothèques — exigences communes à toute bibliothèque de l'organisation, quelle que soit la
+// technologie.
+// « La bibliothèque » désigne la bibliothèque qui adopte ce socle ; « ses consommateurs internes », les projets de
+// l'organisation qui en dépendent ; « ses consommateurs externes », les autres.
+// S'ajoute à socle_depot.sysreq. Une bibliothèque qui livre un composant monté par des applications web reprend
+// aussi pour lui REQ-SWB-020 (socle_web.sysreq). Le socle ne cite aucun projet.
+// Contextes : Conception d'une bibliothèque (BIB-001 à 005), Consommateurs et versions (BIB-006 à 009).
+
+// -----------------------------------------------------------------------------
+// Conception d'une bibliothèque — réutilisable sur chaque plateforme, par chaque projet
+// -----------------------------------------------------------------------------
+
+requirements "Conception d'une bibliothèque" scoped-to ConceptionBibliotheque {
+  prd-source "organisation.prd"
+
+  REQ-BIB-001 "Code indépendant de la technologie" : ubiquitous
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Le code de domaine n'existe qu'une fois et sert sur chaque plateforme ; une technologie se remplace sans
+        toucher à ce code. En Clojure : le code de domaine en cljc, chaque technologie dans son espace de noms"
+    "La bibliothèque doit écrire une seule fois, pour toutes les plateformes qu'elle cible, le code qui ne dépend
+     d'aucune technologie, et envelopper chaque technologie dans un module qui lui est propre."
+    priority must
+
+  REQ-BIB-002 "Même comportement sur chaque plateforme" : ubiquitous
+    depends-on REQ-BIB-001
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Un code partagé qui ne se teste que sur une plateforme peut diverger en silence sur les autres"
+    "La bibliothèque doit avoir le même comportement sur chacune des plateformes qu'elle cible, et ses tests doivent
+     s'exécuter sur chacune."
+    priority must
+
+  REQ-BIB-003 "Appelée, jamais appelante" : ubiquitous
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Une bibliothèque, pas un framework : le projet garde la main sur sa structure, et peut n'en prendre qu'une
+        partie"
+    "La bibliothèque doit fournir des fonctions que le projet qui l'utilise appelle, sans lui imposer sa structure ni
+     l'ordre de ses traitements."
+    priority should
+
+  REQ-BIB-004 "Sans état propre" : ubiquitous
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Un état caché dans la bibliothèque se partage à l'insu des projets et rend les tests dépendants de leur ordre"
+    "La bibliothèque ne doit garder aucun état propre : tout état est fourni et conservé par le projet qui l'utilise."
+    priority should
+
+  REQ-BIB-005 "Validation à la construction" : ubiquitous
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Une erreur de paramètre se voit là où elle est faite, une seule fois, et l'usage reste rapide"
+    "La bibliothèque doit valider les paramètres d'un objet quand elle le construit, et non à chacun de ses usages."
+    priority should
+}
+
+// -----------------------------------------------------------------------------
+// Consommateurs et versions — un changement éprouvé par toute la chaîne avant d'être publié
+// -----------------------------------------------------------------------------
+// Les consommateurs internes suivent la branche main de la bibliothèque (REQ-MAJ-001), les consommateurs externes
+// ses versions publiées.
+
+requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
+  prd-source "organisation.prd"
+
+  REQ-BIB-006 "Changement éprouvé par les consommateurs internes" : ubiquitous
+    depends-on REQ-MAJ-001
+    source "Constraint: Versions éprouvées par les consommateurs"
+    :: "Un commit sur la branche main de la bibliothèque est sans effet sur ses consommateurs tant que leurs tests,
+        qui éprouvent son usage réel au-delà de ses propres tests, ne l'ont pas validé"
+    "Un consommateur interne de la bibliothèque doit garder son épinglage précédent tant que ses propres contrôles
+     n'ont pas réussi sur le nouveau commit de la bibliothèque."
+    priority must
+
+  REQ-BIB-007 "Mise à jour validée fusionnée sur main" : event-driven
+    depends-on REQ-MAJ-005, REQ-BIB-006
+    source "Constraint: Dépendances à jour ; Constraint: Versions éprouvées par les consommateurs"
+    :: "Pas de relecture, même pour une version majeure : un changelog ne dit pas l'impact sur une bibliothèque, les
+        tests de ses consommateurs le disent (REQ-BIB-006). L'alerte est l'échec d'un contrôle. Les épinglages gardent
+        chaque fusion visible et réversible"
+    "Quand tous les contrôles de la chaîne d'intégration réussissent sur une mise à jour proposée automatiquement, la
+     chaîne doit la fusionner sans intervention sur la branche main de la bibliothèque."
+    priority must
+
+  REQ-BIB-008 "Version candidate après les consommateurs internes" : unwanted
+    depends-on REQ-BIB-006
+    source "Constraint: Versions éprouvées par les consommateurs"
+    :: "Suite de REQ-BIB-006 : un commit validé par tous les consommateurs internes peut devenir version candidate"
+    "Si un consommateur interne de la bibliothèque n'épingle pas sur sa branche main, avec des contrôles réussis, le
+     commit à publier, alors la version candidate de la bibliothèque ne doit pas être publiée."
+    priority should
+
+  REQ-BIB-009 "Version issue d'une version candidate" : unwanted
+    depends-on REQ-BIB-008
+    source "Constraint: Versions éprouvées par les consommateurs"
+    :: "Les consommateurs externes suivent les versions publiées, pas main"
+    "Si le commit à publier comme version n'est pas celui d'une version candidate publiée, alors la version de la
+     bibliothèque ne doit pas être publiée."
+    priority should
+}

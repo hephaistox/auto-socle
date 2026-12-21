@@ -1,15 +1,17 @@
 // Socle commun — exigences système communes à toutes les applications, quelle que soit la technologie
 // (web, application mobile ou de bureau).
 // Réutilisable tel quel : « l'application » désigne l'application qui adopte ce socle.
-// Complété selon la technologie par socle_web.sysreq et socle_app_installee.sysreq.
+// S'ajoute à socle_depot.sysreq, commun à tout projet ; complété selon la technologie par socle_web.sysreq et
+// socle_app_installee.sysreq.
 // Une application l'adopte par une exigence de conformité dans son propre .sysreq, qui précise aussi ses paramètres
 // et ses dérogations (README.md). Le socle ne cite aucune application.
 // Vocabulaire : « traceur » désigne toute donnée lue ou déposée sur l'appareil — un cookie sur le web,
 //               une donnée locale ou un identifiant d'appareil dans une application installée.
 // Contextes : Affichage (AFF), Traceurs et services tiers (TRC), Sécurité du serveur (SEC), Testabilité (TST),
 //             Informations légales (LEG), Compatibilité entre versions (CMP), Accessibilité (ACC),
-//             Livraison (LIV), Code (COD), Journaux et mesure (JRN), Exploitation (EXP), Performances (PRF),
-//             Chaîne de déploiement (CHD), Mises à jour des dépendances (MAJ).
+//             Livraison (LIV), Journaux et mesure (JRN), Exploitation (EXP), Performances (PRF),
+//             Chaîne de déploiement (CHD), Mises à jour des dépendances (MAJ). Dans socle_depot.sysreq :
+//             REQ-CHD-011 et 012, REQ-MAJ-001 à 005, 007 et 008, REQ-COD-001.
 // Identifiants réservés, à ne pas attribuer : REQ-AFF-004 à 006.
 
 // -----------------------------------------------------------------------------
@@ -1060,77 +1062,20 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
      pas avec succès, alors la chaîne de déploiement ne doit pas déployer cette version."
     priority must
 
-  REQ-CHD-011 "Téléchargements qui résistent aux refus passagers" : unwanted
-    depends-on REQ-CHD-001
-    source "Constraint: Chaîne de déploiement vérifiée"
-    :: "Les dépôts publics de dépendances et d'outils freinent les robots (429) ou tombent un moment : un seul refus
-        ne doit ni faire échouer un contrôle ni empêcher un déploiement. Exemples : passer par un miroir du dépôt
-        public, qui freine moins, en gardant le dépôt d'origine en secours ; garder les dépendances en cache entre
-        deux exécutions ; déployer le livrable déjà construit plutôt que de le reconstruire"
-    "Si la source d'une dépendance ou d'un outil refuse un téléchargement ou ne répond pas, alors la chaîne
-     de déploiement doit réessayer, après un délai croissant, et passer par une autre source de la même dépendance
-     quand elle en a une, avant de conclure à un échec."
-    priority must
-
-  REQ-CHD-012 "Outils de la chaîne à version fixée" : ubiquitous
-    depends-on REQ-CHD-001, REQ-CHD-007
-    source "Constraint: Chaîne de déploiement vérifiée"
-    :: "Une « dernière version » téléchargée à chaque exécution peut changer entre la et la production,
-        ou casser la chaîne sans qu'aucun commit ne l'explique. Les versions fixées suivent les mises à jour
-        des dépendances (REQ-MAJ-001)"
-    "La chaîne de déploiement doit installer chacun de ses outils (compilateur, gestionnaire de dépendances,
-     outils de contrôle) à une version fixée dans l'outil de gestion de versions de l'application."
-    priority must
 }
 
 // -----------------------------------------------------------------------------
-// Mises à jour des dépendances — petites, régulières, vérifiées, par la
+// Mises à jour des dépendances — par la
 // -----------------------------------------------------------------------------
-// Fixe ce que la chaîne fait, pas avec quoi : l'outil qui propose les mises à jour et celui qui cherche les failles
-// se choisissent dans la liaison technique de chaque application.
+// Les mises à jour elles-mêmes (proposées, vérifiées, sans relecture) : socle_depot.sysreq, REQ-MAJ-001 à 005,
+// 007 et 008.
 
 requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances {
   prd-source "organisation.prd"
 
-  REQ-MAJ-001 "Mise à jour des dépendances" : event-driven
-    source "Constraint: Dépendances à jour"
-    :: "Toutes les dépendances, bibliothèques comme outils de la chaîne. Une dépendance interne, qui suit la branche
-        principale de son dépôt plutôt qu'une version publiée, est épinglée sur le dernier commit de cette branche"
-    "Quand les dépendances de l'application sont mises à jour, sa chaîne de déploiement doit passer chaque dépendance
-     à sa dernière version publiée, ou, pour une dépendance interne, au dernier commit de la branche principale
-     de son dépôt."
-    priority must
 
-  REQ-MAJ-002 "Mises à jour proposées chaque semaine" : event-driven
-    depends-on REQ-MAJ-001
-    source "Constraint: Dépendances à jour"
-    :: "De petites mises à jour régulières coûtent moins qu'un rattrapage"
-    "Quand une semaine s'est écoulée, la chaîne de déploiement de l'application doit lancer la mise à jour
-     de ses dépendances et la proposer comme un changement, si quelque chose change."
-    priority must
 
-  REQ-MAJ-003 "Correctifs de sécurité proposés automatiquement" : event-driven
-    source "Constraint: Dépendances à jour ; Constraint: Sécurité"
-    :: "Ne pas attendre qu'une personne lise l'alerte, ni la mise à jour de la semaine"
-    "Quand une vulnérabilité est publiée sur une dépendance de l'application, sa chaîne de déploiement doit proposer
-     un changement qui la passe à une version corrigée."
-    priority must
 
-  REQ-MAJ-004 "Failles cherchées à chaque changement" : event-driven
-    source "Constraint: Sécurité"
-    :: "Une dépendance vulnérable se voit dès qu'elle entre, pas seulement au déploiement : REQ-CHD-003 refait
-        la recherche sur ce qui va être déployé, avec les vulnérabilités publiées ce jour-là"
-    "Quand un changement est poussé, la chaîne de déploiement de l'application doit chercher les vulnérabilités publiées
-     de gravité critique ou haute de chacune de ses dépendances, et échouer si elle en trouve une."
-    priority must
-
-  REQ-MAJ-005 "Mise à jour vérifiée avant d'être fusionnée" : unwanted
-    depends-on REQ-MAJ-002, REQ-MAJ-003
-    source "Constraint: Dépendances à jour"
-    :: "Une mise à jour automatique ne doit pas casser l'application en silence"
-    "Si un contrôle de la chaîne de déploiement (tests, contenu livré, failles, mesures) échoue sur une mise à jour
-     proposée, alors cette mise à jour ne doit pas être fusionnée."
-    priority must
 
   REQ-MAJ-006 "Mise à jour validée fusionnée sur la" : event-driven
     depends-on REQ-MAJ-005, REQ-CHD-008, REQ-CHD-009
@@ -1140,24 +1085,6 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
         promue (REQ-CHD-007)"
     "Quand tous les contrôles de la chaîne de déploiement réussissent sur une mise à jour proposée automatiquement,
      la chaîne doit la fusionner sans intervention sur la branche la, et jamais directement sur la branche main."
-    priority must
-}
-
-// -----------------------------------------------------------------------------
-// Code — ce que le code source ne contient pas
-// -----------------------------------------------------------------------------
-
-requirements "Code" scoped-to Code {
-  prd-source "organisation.prd"
-
-  REQ-COD-001 "Code sans historique des modifications" : ubiquitous
-    source "Constraint: Code sans historique"
-    :: "Exemples visés : « ajouté le… », « avant, on… », « remplace l'ancienne fonction », journal en tête de fichier,
-        code mis en commentaire, noms comme « nouveauCalcul » ou « calculV2 ». Ne sont pas visés : le numéro de version
-        d'une interface ou d'un format que l'application doit encore accepter (REQ-CMP-003, REQ-CMP-004),
-        ni les scripts de migration de la base. Vaut aussi pour les modèles (.prd, .sysreq, .domain, .arch)"
-    "L'application ne doit contenir, dans son code source et dans ses commentaires, aucun élément qui décrit
-     l'historique de ses modifications."
     priority must
 }
 

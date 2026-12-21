@@ -1,8 +1,8 @@
 // Politiques de l'organisation — PRD
-// Règles communes à toutes les applications de l'organisation, quelle que soit leur technologie.
-// Elles sont formalisées en exigences dans socle_commun.sysreq, socle_compte.sysreq, socle_web.sysreq
-// et socle_app_installee.sysreq
-// (prd-source "organisation.prd"). Chaque application les adopte dans son propre PRD et son propre .sysreq.
+// Règles communes à tous les projets de l'organisation, applications et bibliothèques, quelle que soit leur
+// technologie. Elles sont formalisées en exigences dans socle_depot.sysreq (tout projet), socle_bibliotheque.sysreq,
+// socle_commun.sysreq, socle_compte.sysreq, socle_web.sysreq et socle_app_installee.sysreq
+// (prd-source "organisation.prd"). Chaque projet les adopte dans son propre PRD et son propre .sysreq.
 // Ce document ne cite aucune application.
 // Identifiants : numérotés à partir de 901, pour ne pas se confondre avec ceux des applications.
 
@@ -300,10 +300,38 @@ product "Politiques de l'organisation" {
   }
 
   constraint "Dépendances à jour" {
-    statement "Chaque application tient ses dépendances à jour, par petites mises à jour régulières plutôt que par rattrapage :
-               chaque semaine, et aussitôt pour un correctif de sécurité. Une mise à jour n'est fusionnée qu'après avoir
-               passé les contrôles de la chaîne de déploiement, et passe par l'environnement la comme tout autre changement"
+    statement "Chaque projet tient ses dépendances à jour, par petites mises à jour régulières plutôt que par rattrapage :
+               chaque semaine, et aussitôt pour un correctif de sécurité ; une version externe n'est adoptée que quelques
+               jours après sa publication. Une mise à jour n'est fusionnée, sans relecture, qu'après avoir passé les
+               contrôles de la chaîne, qu'elle ne peut pas modifier ; dans une application, elle passe par
+               l'environnement la comme tout autre changement. Le projet ne déclare que les dépendances qu'il utilise"
     source technical
+  }
+
+  constraint "Chaîne d'intégration reproductible" {
+    statement "Chaque changement poussé sur le dépôt d'un projet est vérifié par une chaîne automatisée (formatage, lint,
+               tests), dont les outils sont à version fixée dans le dépôt et dont les téléchargements résistent aux
+               refus passagers. Les outils relèvent de la liaison technique de chaque projet"
+    source technical
+  }
+
+  constraint "Licence déclarée" {
+    statement "Chaque projet déclare à la racine de son dépôt la licence sous laquelle il est distribué"
+    source contractual
+  }
+
+  constraint "Bibliothèques réutilisables" {
+    statement "Une bibliothèque écrit une fois son code indépendant de la technologie, se comporte de même et se teste
+               sur chaque plateforme qu'elle cible, est appelée par le projet sans lui imposer sa structure, ne garde
+               aucun état propre et valide ses paramètres à la construction"
+    source organizational
+  }
+
+  constraint "Versions éprouvées par les consommateurs" {
+    statement "Les projets de l'organisation suivent la branche main de leurs bibliothèques, et ne la reprennent qu'une
+               fois leurs propres contrôles réussis : un commit de bibliothèque n'a d'effet qu'éprouvé par eux. Il ne
+               devient version candidate, puis version, la seule que suivent les autres utilisateurs, qu'ensuite"
+    source organizational
   }
 
   constraint "Code sans historique" {
