@@ -1,8 +1,10 @@
-// Socle commun — exigences système communes à toutes les applications, quelle que soit la technologie
+// Inclut : socle_depot.sysreq
+// Socle des applications — exigences système de toutes les applications, quelle que soit la technologie
 // (web, application mobile ou de bureau).
 // Réutilisable tel quel : « l'application » désigne l'application qui adopte ce socle.
-// S'ajoute à socle_depot.sysreq, commun à tout projet ; complété selon la technologie par socle_web.sysreq et
-// socle_app_installee.sysreq.
+// S'ajoute à socle_depot.sysreq, commun à tout projet. Son interface relève de socle_interface.sysreq, puis selon la
+// technologie de socle_web.sysreq et socle_application_web.sysreq, ou de socle_installee.sysreq et
+// socle_application_installee.sysreq.
 // Une application l'adopte par une exigence de conformité dans son propre .sysreq, qui précise aussi ses paramètres
 // et ses dérogations (README.md). Le socle ne cite aucune application.
 // Vocabulaire : « traceur » désigne toute donnée lue ou déposée sur l'appareil — un cookie sur le web,
@@ -10,13 +12,16 @@
 // Contextes : Affichage (AFF), Traceurs et services tiers (TRC), Sécurité du serveur (SEC), Testabilité (TST),
 //             Informations légales (LEG), Compatibilité entre versions (CMP), Accessibilité (ACC),
 //             Livraison (LIV), Journaux et mesure (JRN), Exploitation (EXP), Performances (PRF),
-//             Chaîne de déploiement (CHD), Mises à jour des dépendances (MAJ). Dans socle_depot.sysreq :
-//             REQ-CHD-011 et 012, REQ-MAJ-001 à 005, 007 et 008, REQ-COD-001.
+//             Chaîne de déploiement (CHD). Dans socle_depot.sysreq, pour tout projet : REQ-CHD-001 à 003, 011,
+//             012 et 015, REQ-MAJ-001 à 008, REQ-SEC-012 et 014, REQ-LIV-003, REQ-EXP-002, REQ-COD-001.
+// Pour une application, « livrer » (socle_depot.sysreq) c'est déployer en production ; sa branche d'intégration est
+// la branche la ; son étape d'essai, l'environnement la (REQ-CHD-007).
 // Identifiants réservés, à ne pas attribuer : REQ-AFF-004 à 006.
 
 // -----------------------------------------------------------------------------
-// Affichage — modes clair et sombre, tous types d'écrans et de pointeurs
+// Affichage — choix du mode clair, sombre ou automatique
 // -----------------------------------------------------------------------------
+// Le reste de l'affichage (contraste, largeurs, clavier, cibles…) vaut pour toute interface : socle_interface.sysreq.
 
 requirements "Affichage" scoped-to Affichage {
   prd-source "organisation.prd"
@@ -33,79 +38,6 @@ requirements "Affichage" scoped-to Affichage {
     :: "Mode par défaut : respecter le réglage déjà fait sur l'appareil, sans rien demander ni rien stocker"
     "Tant que le mode d'affichage d'un utilisateur est automatique, l'application doit afficher le mode
      clair ou sombre correspondant au réglage d'apparence de son appareil."
-    priority should
-
-  REQ-AFF-003 "Lisibilité des modes clair et sombre" : ubiquitous
-    source "AC-901-04"
-    :: "Accessibilité : un mode sombre mal contrasté est illisible (WCAG 2.2, critère 1.4.3, niveau AA)"
-    "L'application doit garantir dans les modes clair et sombre un rapport de contraste d'au moins 4,5:1
-     entre le texte courant et son fond."
-    priority should
-
-  REQ-AFF-007 "Toutes largeurs d'écran" : ubiquitous
-    source "Constraint: Tous types d'écrans"
-    :: "Du petit téléphone à l'écran de télévision, sans version séparée ; 320 pixels indépendants
-        de la densité (pixels CSS sur le web) est la largeur de référence de WCAG 2.2, critère 1.4.10"
-    "L'application doit rester entièrement utilisable, sans défilement horizontal, sur toute largeur
-     d'affichage à partir de 320 pixels indépendants de la densité."
-    priority must
-
-  REQ-AFF-008 "Portrait et paysage" : ubiquitous
-    source "Constraint: Tous types d'écrans"
-    :: "Téléphone tenu en main, tablette posée, écran fixé au mur : aucune orientation n'est imposée
-        (WCAG 2.2, critère 1.3.4)"
-    "L'application doit rester entièrement utilisable en orientation portrait comme en orientation paysage."
-    priority must
-
-  REQ-AFF-009 "Utilisation sans pointeur" : ubiquitous
-    source "Constraint: Tous types d'écrans"
-    :: "Clavier, lecteur d'écran, touches directionnelles d'une télécommande ou d'une manette :
-        pas de souris ni d'écran tactile (WCAG 2.2, critères 2.1.1 et 2.4.7)"
-    "L'application doit rendre toutes ses fonctions utilisables au clavier seul ou aux touches directionnelles,
-     en signalant visiblement l'élément actif."
-    priority must
-
-  REQ-AFF-010 "Pas de fonction réservée au survol" : ubiquitous
-    source "Constraint: Tous types d'écrans"
-    :: "Un écran tactile ou une télécommande ne savent pas « survoler » : ce qui n'apparaît qu'au survol
-        de la souris leur est inaccessible"
-    "L'application ne doit réserver aucune fonction ni aucune information au survol d'un élément par un pointeur."
-    priority must
-
-  REQ-AFF-011 "Taille des cibles" : ubiquitous
-    source "Constraint: Tous types d'écrans"
-    :: "Un doigt est moins précis qu'une souris (WCAG 2.2, critère 2.5.8, niveau AA)"
-    "L'application doit donner à chaque élément activable une zone d'au moins 24 × 24 pixels
-     indépendants de la densité."
-    priority should
-
-  REQ-AFF-012 "Agrandissement du texte" : ubiquitous
-    source "Constraint: Tous types d'écrans"
-    :: "Vue faible, écran lu de loin (télévision) : le réglage de taille du texte de l'appareil
-        doit être respecté (WCAG 2.2, critère 1.4.4)"
-    "L'application doit rester entièrement utilisable, sans perte de contenu ni de fonction, avec un texte
-     agrandi jusqu'à 200 % par les réglages de l'appareil ou du navigateur."
-    priority should
-
-  REQ-AFF-013 "Mise en page stable au chargement" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "Un contenu qui se déplace pendant le chargement fait perdre la ligne en cours de lecture et cliquer à côté,
-        surtout avec une attention ou une motricité réduites. Le cas le plus visible : un rechargement rend
-        la position de défilement, puis chaque image sans place réservée au-dessus repousse le texte.
-        Sur le web : attributs width et height des images et vidéos (ou aspect-ratio en CSS), hauteur donnée aux cadres ;
-        décalage cumulé de la mise en page (CLS) visé sous 0,1"
-    "L'application doit réserver, avant leur chargement, la place de chaque image, vidéo et cadre intégré
-     de ses écrans, de sorte que le contenu déjà affiché ne se déplace pas quand ils arrivent."
-    priority should
-
-  REQ-AFF-014 "Police stable à l'affichage" : unwanted
-    depends-on REQ-AFF-013
-    source "Constraint: Accessibilité"
-    :: "Une police qui arrive après le premier affichage change la forme et la longueur des lignes : le texte saute.
-        Le moyen sur le web : précharger les polices du premier affichage et les déclarer en font-display: optional ;
-        si la police manque au premier affichage, la police de secours reste jusqu'à la page suivante"
-    "Si une police n'est pas encore chargée quand un texte s'affiche, alors l'application ne doit pas remplacer
-     ensuite la police de ce texte tant qu'il reste affiché."
     priority should
 }
 
@@ -197,7 +129,8 @@ requirements "Traceurs et services tiers" scoped-to Traceurs {
 // -----------------------------------------------------------------------------
 // Le serveur ne fait confiance à aucun client (navigateur, application installée, script) : les contrôles
 // faits dans l'interface ne servent que le confort et sont toujours refaits ici. Protections propres
-// aux navigateurs : socle_web.sysreq (REQ-SWB) ; aux applications installées : socle_app_installee.sysreq.
+// aux navigateurs : socle_web.sysreq et socle_application_web.sysreq (REQ-SWB) ; aux applications installées :
+// socle_application_installee.sysreq.
 // Valeurs chiffrées : valeurs de départ, à ajuster selon la charge réelle.
 
 requirements "Sécurité du serveur" scoped-to SecuriteServeur {
@@ -299,14 +232,6 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
      requête, chemin, version de logiciel)."
     priority must
 
-  REQ-SEC-012 "Aucun secret exposé" : ubiquitous
-    source "Constraint: Sécurité"
-    :: "Clés d'API, mots de passe de base de données, clés de signature : un secret dans le code source,
-        une page web ou une application distribuée est public"
-    "L'application ne doit placer aucun secret dans son code source, dans ce qu'elle envoie à un client
-     ni dans une application distribuée."
-    priority must
-
   REQ-SEC-021 "Valeurs de production hors d'un dépôt public" : unwanted
     depends-on REQ-SEC-012
     source "Constraint: Sécurité"
@@ -327,15 +252,6 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
      et dépassement de limite, avec la date, la source, le point d'entrée, la raison et, si l'utilisateur
      est connecté, son identifiant interne."
     priority must
-
-  REQ-SEC-014 "Pas de dépendance vulnérable" : ubiquitous
-    source "Constraint: Sécurité"
-    :: "La plupart des failles exploitées viennent de bibliothèques connues et non mises à jour. Une alerte
-        écartée après examen (elle ne s'applique pas, ou n'a pas encore de correctif) est déclarée par
-        l'application avec sa raison, et retirée dès que la dépendance est mise à jour"
-    "L'application ne doit être déployée avec aucune dépendance présentant une vulnérabilité publiée
-     de gravité critique ou haute."
-    priority should
 
   REQ-SEC-015 "Limites par cible" : unwanted
     depends-on REQ-SEC-007
@@ -400,8 +316,8 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
 // Testabilité — ce que l'application doit offrir pour être vérifiée
 // -----------------------------------------------------------------------------
 // Ce bloc ne contient pas les tests eux-mêmes : chaque exigence est écrite pour être testable, et les tests
-// la référencent par son identifiant. La stratégie de test (niveaux, outils, couverture, seuils bloquants
-// avant déploiement) relève des règles de développement ; les données de test, de scénarios .synth.
+// la référencent par son identifiant. La stratégie de test est celle de socle_depot.sysreq (bloc
+// « Stratégie de test ») ; les données de test, de scénarios .synth.
 
 requirements "Testabilité" scoped-to Testabilite {
   prd-source "organisation.prd"
@@ -544,7 +460,7 @@ requirements "Informations légales" scoped-to InformationsLegales {
     source "Constraint: Informations légales"
     :: "Rappeler la propriété du contenu (non obligatoire en France, mais d'usage). L'année est calculée au moment
         de l'affichage, jamais écrite en dur : côté serveur sur le web (une page doit marcher sans JavaScript,
-        REQ-SOB-001 de socle_web.sysreq), et une page gardée en cache ne doit pas montrer l'année précédente.
+        REQ-SOB-001 de socle_application_web.sysreq), et une page gardée en cache ne doit pas montrer l'année précédente.
         Se teste avec l'horloge réglable (REQ-TST-005)"
     "L'application doit afficher sur chacune de ses pages, ou dans son écran « À propos », la mention
      « © <année en cours> <titulaire des droits> », où l'année en cours est celle de la date d'affichage."
@@ -632,166 +548,10 @@ requirements "Compatibilité entre versions" scoped-to CompatibiliteVersions {
 // -----------------------------------------------------------------------------
 // Accessibilité — perceptible et utilisable par tous
 // -----------------------------------------------------------------------------
-// Référence : WCAG 2.2. Contraste du texte, largeurs, clavier, cibles et agrandissement : REQ-AFF-003 et 007 à 012.
-// Spécificités : socle_web.sysreq (REQ-WAC) et socle_app_installee.sysreq (REQ-INS-006 à 008).
-
+// Ce qui est propre à une application ; l'accessibilité de son interface : socle_interface.sysreq.
 
 requirements "Accessibilité" scoped-to Accessibilite {
   prd-source "organisation.prd"
-
-  REQ-ACC-001 "Niveau d'accessibilité" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "Référence commune ; le RGAA français s'appuie sur WCAG. Les exigences dérivées précisent les points
-        les plus sensibles, un audit vérifie l'ensemble"
-    "L'application doit satisfaire tous les critères de niveaux A et AA de WCAG 2.2 qui s'appliquent à elle."
-    priority must
-    decomposed-into {
-      REQ-AFF-003
-      REQ-AFF-007
-      REQ-AFF-008
-      REQ-AFF-009
-      REQ-AFF-010
-      REQ-AFF-011
-      REQ-AFF-012
-      REQ-ACC-002
-      REQ-ACC-003
-      REQ-ACC-004
-      REQ-ACC-005
-      REQ-ACC-006
-      REQ-ACC-007
-      REQ-ACC-008
-      REQ-ACC-009
-      REQ-ACC-010
-      REQ-ACC-011
-      REQ-ACC-012
-      REQ-ACC-013
-      REQ-ACC-014
-      REQ-ACC-015
-      REQ-ACC-016
-      REQ-ACC-017
-    }
-
-  REQ-ACC-002 "Contraste des éléments non textuels" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 1.4.11 ; complète REQ-AFF-003, qui porte sur le texte"
-    "L'application doit garantir un rapport de contraste d'au moins 3:1 entre les éléments graphiques utiles
-     (icônes, bords de champs, indicateur de l'élément actif) et ce qui les entoure."
-    priority must
-
-  REQ-ACC-003 "Pas d'information par la couleur seule" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 1.4.1 ; daltonisme, impression en noir et blanc"
-    "L'application ne doit transmettre aucune information par la couleur seule."
-    priority must
-
-  REQ-ACC-004 "Alternative textuelle" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 1.1.1 ; un liseur d'écran lit l'alternative de l'image utile et ignore l'image décorative"
-    "L'application doit fournir une alternative textuelle à chaque image ou icône porteuse d'information
-     et faire ignorer les autres par les liseurs d'écran."
-    priority must
-
-  REQ-ACC-005 "Nom, rôle et état des éléments" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 4.1.2 ; un liseur d'écran doit annoncer « bouton, envie, activé » et pas seulement « bouton »"
-    "L'application doit exposer aux technologies d'assistance le nom, le rôle et l'état de chaque élément interactif."
-    priority must
-
-  REQ-ACC-006 "Annonce des changements" : event-driven
-    source "Constraint: Accessibilité"
-    :: "WCAG 4.1.3 ; confirmation, erreur ou mise à jour d'une liste, invisibles à qui ne voit pas l'écran"
-    "Quand un message d'état apparaît sans changement d'écran, l'application doit l'annoncer aux technologies
-     d'assistance sans déplacer l'élément actif."
-    priority must
-
-  REQ-ACC-007 "Ordre de lecture et de parcours" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 1.3.2 et 2.4.3"
-    "L'application doit présenter son contenu aux technologies d'assistance et au clavier dans un ordre
-     qui en préserve le sens."
-    priority must
-
-  REQ-ACC-008 "Structure exposée" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 1.3.1 ; permet de se déplacer de titre en titre ou de zone en zone"
-    "L'application doit exposer aux technologies d'assistance les titres, listes, tableaux et zones
-     de chacun de ses écrans."
-    priority must
-
-  REQ-ACC-009 "Étiquette des champs" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 3.3.2 ; un texte qui disparaît à la saisie ne suffit pas"
-    "L'application doit associer à chaque champ de saisie une étiquette visible en permanence."
-    priority must
-
-  REQ-ACC-010 "Erreurs de saisie" : unwanted
-    source "Constraint: Accessibilité"
-    :: "WCAG 3.3.1 et 3.3.3"
-    "Si une saisie est refusée, alors l'application doit indiquer par un texte le champ concerné, la raison
-     et, si elle est connue, la correction attendue."
-    priority must
-
-  REQ-ACC-011 "Langue déclarée" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 3.1.1 et 3.1.2 ; un liseur d'écran choisit sa prononciation d'après la langue"
-    "L'application doit déclarer la langue de chaque écran et celle de chaque passage écrit dans une autre langue."
-    priority must
-
-  REQ-ACC-012 "Pas de clignotement dangereux" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 2.3.1 ; risque de crise d'épilepsie"
-    "L'application ne doit afficher aucun contenu qui clignote plus de trois fois par seconde."
-    priority must
-
-  REQ-ACC-013 "Espacement du texte" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 1.4.12 ; utile aux personnes dyslexiques. Interligne 1,5, paragraphes 2, lettres 0,12 et mots 0,16 fois
-        la taille du texte. Ne vaut que là où l'utilisateur peut régler ces espacements"
-    "L'application doit rester utilisable sans perte de contenu quand l'utilisateur augmente les espacements
-     du texte jusqu'aux valeurs de WCAG 1.4.12."
-    priority must
-
-  REQ-ACC-014 "Gestes simples" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 2.5.1 et 2.5.7 ; tremblements, commande par contacteur"
-    "L'application doit offrir, pour toute fonction qui utilise un glisser ou un geste à plusieurs doigts,
-     une solution par simple appui."
-    priority must
-
-  REQ-ACC-015 "Authentification accessible" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "WCAG 3.3.8 ; une preuve calculée automatiquement par l'appareil (REQ-SEC-018) n'est pas un test"
-    "L'application ne doit exiger pour se connecter aucune épreuve de mémoire, de transcription ou d'énigme
-     sans solution de remplacement."
-    priority must
-
-  REQ-ACC-016 "Temps limité" : unwanted
-    source "Constraint: Accessibilité"
-    :: "WCAG 2.2.1 ; hors limites de sécurité indispensables, comme l'expiration d'un lien de connexion"
-    "Si une action de l'utilisateur est limitée dans le temps, alors l'application doit lui permettre
-     de prolonger ce délai avant son expiration."
-    priority must
-
-  REQ-ACC-017 "Médias" : optional
-    source "Constraint: Accessibilité"
-    :: "WCAG 1.2.2 et 1.2.5 ; les médias des services tiers relèvent de leur fournisseur"
-    "Là où l'application diffuse ses propres vidéos, l'application doit fournir des sous-titres
-     et une audiodescription."
-    priority must
-
-  REQ-ACC-018 "Animations réduites" : state-driven
-    source "Constraint: Accessibilité"
-    :: "Vertiges, troubles de l'attention ; va au-delà du niveau AA (WCAG 2.3.3, AAA)"
-    "Tant que l'appareil demande de réduire les animations, l'application ne doit afficher aucune animation
-     de mouvement non essentielle."
-    priority should
-
-  REQ-ACC-019 "Mise en forme lisible" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "Lignes longues et texte justifié gênent la lecture ; va au-delà du niveau AA (WCAG 1.4.8, AAA)"
-    "L'application doit afficher ses textes longs non justifiés, sur 80 caractères par ligne au plus
-     et avec un interligne d'au moins 1,5."
-    priority should
 
   REQ-ACC-020 "E-mails accessibles" : ubiquitous
     source "Constraint: Accessibilité"
@@ -849,7 +609,7 @@ requirements "Performances" scoped-to Performances {
     depends-on REQ-PRF-002, REQ-CHD-006
     source "AC-910-03"
     :: "Des faits plutôt que des promesses : poids d'une page et du JavaScript, score d'écoconception
-        (REQ-SOB-002, 003, 005 de socle_web.sysreq), taille d'une application installée, résultat du dernier
+        (REQ-SOB-002, 003, 005 de socle_application_web.sysreq), taille d'une application installée, résultat du dernier
         contrôle d'accessibilité automatique. Mesurées à chaque déploiement, elles ne peuvent pas dériver
         de la réalité"
     "L'application doit afficher sur sa page « Performances », pour chaque engagement mesurable, la dernière valeur
@@ -904,7 +664,8 @@ requirements "Performances" scoped-to Performances {
 // -----------------------------------------------------------------------------
 // Livraison — ne déployer que le strict nécessaire
 // -----------------------------------------------------------------------------
-// Vaut pour tout ce qui est livré : serveur, pages et assets web, application installée. Se vérifie en inspectant
+// Vaut pour tout ce qui est livré : serveur, pages et assets web, application installée. Les dépendances et outils
+// livrés : REQ-LIV-003 de socle_depot.sysreq. Se vérifie en inspectant
 // le contenu livré avant chaque déploiement. Les moyens (compilation, image minimale) relèvent de l'architecture.
 
 requirements "Livraison" scoped-to Livraison {
@@ -926,14 +687,6 @@ requirements "Livraison" scoped-to Livraison {
     "L'application ne doit inclure dans ce qui est déployé aucun asset qu'aucune de ses fonctions n'utilise."
     priority must
 
-  REQ-LIV-003 "Pas de dépendance de développement" : ubiquitous
-    source "Constraint: Livraison minimale"
-    :: "Outils de compilation et de test, bibliothèques non utilisées à l'exécution : autant de failles
-        possibles en moins (REQ-SEC-014)"
-    "L'application ne doit inclure dans ce qui est déployé aucune dépendance ni aucun outil
-     qui n'est pas nécessaire à son exécution."
-    priority must
-
   REQ-LIV-004 "Pas de fonction de test en production" : ubiquitous
     source "Constraint: Livraison minimale"
     :: "Horloge réglable (REQ-TST-005), services simulés (REQ-TST-004), comptes de test, pages de débogage"
@@ -945,6 +698,9 @@ requirements "Livraison" scoped-to Livraison {
 // -----------------------------------------------------------------------------
 // Chaîne de déploiement — ce qui est vérifié et mesuré à chaque version
 // -----------------------------------------------------------------------------
+// Ce qui vaut pour la livraison de tout projet (par la chaîne seulement, tests réussis, contenu contrôlé, essai
+// avant la livraison) est dans socle_depot.sysreq, REQ-CHD-001 à 003 et REQ-CHD-015 : pour une application, livrer
+// c'est déployer en production, et son étape d'essai est l'environnement la. Ici, ce qui est propre à une application.
 // Fixe ce que la chaîne fait, pas avec quoi : les outils (intégration continue, contrôle d'accessibilité,
 // mesure EcoIndex…) se choisissent dans la liaison technique de chaque application. Les contrôles qui portent
 // sur une exigence « must » bloquent le déploiement ; les mesures des exigences « should » sont publiées,
@@ -953,36 +709,17 @@ requirements "Livraison" scoped-to Livraison {
 requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
   prd-source "organisation.prd"
 
-  REQ-CHD-001 "Déploiement par la chaîne seulement" : ubiquitous
-    source "Constraint: Chaîne de déploiement vérifiée"
-    :: "Aucun déploiement à la main : chaque version qui tourne est passée par tous les contrôles,
-        et se retrouve dans l'outil de gestion de versions"
-    "L'application ne doit être déployée, sur la comme en production, que par sa chaîne de déploiement
-     automatisée, à partir d'une version enregistrée dans son outil de gestion de versions."
-    priority must
-
-  REQ-CHD-002 "Tests réussis" : unwanted
-    depends-on REQ-CHD-001
-    source "Constraint: Chaîne de déploiement vérifiée"
-    :: "La stratégie de test relève des règles de développement ; la chaîne garantit qu'elle est appliquée.
-        Vaut pour la autant que pour la production : un hébergeur qui déploie chaque commit dès qu'il est
-        poussé, sans attendre la fin des tests, ne respecte pas cette exigence"
-    "Si un test automatisé de l'application échoue, ou n'est pas encore terminé, alors sa chaîne de déploiement
-     ne doit déployer cette version ni sur la ni en production."
-    priority must
-
-  REQ-CHD-003 "Contenu livré contrôlé" : unwanted
-    depends-on REQ-CHD-001
-    source "Constraint: Chaîne de déploiement vérifiée"
-    :: "Vérifie mécaniquement la livraison minimale (REQ-LIV-001 à 003) et l'absence de dépendance vulnérable
-        (REQ-SEC-014) sur ce qui va réellement être déployé, pas sur les sources"
-    "Si ce qui va être déployé contient un fichier source ou de développement, un outil ou une dépendance
-     inutiles à l'exécution, ou une dépendance présentant une vulnérabilité publiée de gravité critique ou haute,
-     alors la chaîne de déploiement ne doit pas déployer cette version."
+  REQ-CHD-014 "Fichiers déployés contrôlés" : unwanted
+    depends-on REQ-CHD-003, REQ-LIV-001
+    source "Constraint: Chaîne de déploiement vérifiée ; Constraint: Livraison minimale"
+    :: "Vérifie mécaniquement REQ-LIV-001 sur ce qui va réellement être déployé, pas sur les sources. Les outils et
+        dépendances livrés : REQ-CHD-003 de socle_depot.sysreq"
+    "Si ce qui va être déployé contient un fichier source ou de développement inutile à l'exécution, alors la chaîne
+     de déploiement ne doit pas déployer cette version."
     priority must
 
   REQ-CHD-004 "Contrôle d'accessibilité automatique" : event-driven
-    depends-on REQ-CHD-001
+    depends-on REQ-CHD-002
     source "Constraint: Chaîne de déploiement vérifiée"
     :: "Un outil automatique ne trouve qu'une partie des défauts WCAG (REQ-ACC-001) ; il empêche au moins
         les régressions les plus visibles. Un audit humain reste nécessaire pour se dire conforme (REQ-PRF-007)"
@@ -992,10 +729,10 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     priority should
 
   REQ-CHD-005 "Mesure de la sobriété" : event-driven
-    depends-on REQ-CHD-001
+    depends-on REQ-CHD-002
     source "Constraint: Chaîne de déploiement vérifiée"
     :: "Pour une application web : poids d'une page et de son JavaScript, part de code utile, score EcoIndex
-        (REQ-SOB-002 à 005 de socle_web.sysreq), sur les pages principales que l'application déclare.
+        (REQ-SOB-002, 003 et 005 de socle_application_web.sysreq, REQ-SOB-004 de socle_web.sysreq), sur les pages principales que l'application déclare.
         Pour une application installée : taille du paquet téléchargé"
     "Quand une version est construite, la chaîne de déploiement doit mesurer, sur chacune des pages ou écrans
      principaux de l'application, chacun des seuils chiffrés de sobriété qui s'appliquent à elle."
@@ -1011,9 +748,9 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     priority should
 
   REQ-CHD-007 "La avant la production" : ubiquitous
-    depends-on REQ-CHD-001, REQ-TST-001, REQ-TST-007
+    depends-on REQ-CHD-015, REQ-TST-001, REQ-TST-007
     source "Constraint: Chaîne de déploiement vérifiée"
-    :: "La production reçoit exactement ce qui a été vérifié. L'hébergeur construit le livrable de chaque
+    :: "L'étape d'essai d'une application (REQ-CHD-015). La production reçoit exactement ce qui a été vérifié. L'hébergeur construit le livrable de chaque
         application à partir de ses sources : la production reçoit alors le même commit, construit par la même chaîne
         avec des dépendances épinglées, plutôt que le fichier même de la"
     "La chaîne de déploiement ne doit déployer en production que le commit déjà déployé sur la, construit par
@@ -1024,7 +761,8 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     depends-on REQ-CHD-001, REQ-TST-001
     source "Constraint: Chaîne de déploiement vérifiée"
     :: "Le même nom partout : savoir ce qui tourne dans un environnement, c'est lire une branche. L'environnement
-        d'essai porte le nom de sa branche : la (local acceptance)"
+        d'essai porte le nom de sa branche : la (local acceptance). La est la branche d'intégration de l'application
+        (socle_depot.sysreq) : les mises à jour validées y sont fusionnées (REQ-MAJ-006)"
     "La chaîne de déploiement doit déployer en production la branche main et, sur la, la branche la,
      et aucune autre branche dans ces deux environnements."
     priority must
@@ -1050,49 +788,26 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
     priority should
 
   REQ-CHD-010 "Liens sortants vérifiés" : unwanted
-    depends-on REQ-CHD-001
+    depends-on REQ-CHD-002
     source "Constraint: Chaîne de déploiement vérifiée"
     :: "Un site cité change d'adresse ou disparaît sans prévenir : le lien mort ne se voit qu'en le suivant.
         Chaque adresse vers un autre site ou une autre application (liens, ressources, adresses des pages,
         écrans et messages) est demandée au moment du déploiement ; une erreur passagère est réessayée avant
         de conclure, et une limite de débit (429) après le délai que le site demande : elle dit que le site
         freine les robots, pas que le lien est mort. Une redirection permanente est signalée pour que le lien soit mis à jour. Un site qui
-        refuse les vérifications automatiques est déclaré par l'application, avec sa raison, et vérifié à la main"
-    "Si une adresse vers un autre site ou une autre application que contient ce qui va être déployé ne répond
-     pas avec succès, alors la chaîne de déploiement ne doit pas déployer cette version."
+        refuse les vérifications automatiques est déclaré par l'application, avec sa raison, et vérifié à la main.
+        Ne vise que la production : la sert à essayer (REQ-CHD-002 de socle_depot.sysreq)"
+    "Si une adresse vers un autre site ou une autre application que contient ce qui va être déployé en production ne
+     répond pas avec succès, alors la chaîne de déploiement ne doit pas déployer cette version en production."
     priority must
 
-}
-
-// -----------------------------------------------------------------------------
-// Mises à jour des dépendances — par la
-// -----------------------------------------------------------------------------
-// Les mises à jour elles-mêmes (proposées, vérifiées, sans relecture) : socle_depot.sysreq, REQ-MAJ-001 à 005,
-// 007 et 008.
-
-requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances {
-  prd-source "organisation.prd"
-
-
-
-
-
-  REQ-MAJ-006 "Mise à jour validée fusionnée sur la" : event-driven
-    depends-on REQ-MAJ-005, REQ-CHD-008, REQ-CHD-009
-    source "Constraint: Dépendances à jour"
-    :: "Trop de mises à jour pour les relire chacune ; les dépendances épinglées gardent chaque mise à jour visible
-        et réversible. Elle n'atteint la production que comme tout autre changement : essayée sur la, puis
-        promue (REQ-CHD-007)"
-    "Quand tous les contrôles de la chaîne de déploiement réussissent sur une mise à jour proposée automatiquement,
-     la chaîne doit la fusionner sans intervention sur la branche la, et jamais directement sur la branche main."
-    priority must
 }
 
 // -----------------------------------------------------------------------------
 // Journaux et mesure — tracer la sécurité et les actions, mesurer la fréquentation
 // -----------------------------------------------------------------------------
 // Trois traces distinctes : journal de sécurité (REQ-SEC-013), journal des actions (REQ-JRN-001),
-// compteurs anonymes (REQ-JRN-002). Spécificités web : socle_web.sysreq (REQ-JRW).
+// compteurs anonymes (REQ-JRN-002). Spécificités web : socle_application_web.sysreq (REQ-JRW).
 
 requirements "Journaux et mesure" scoped-to JournauxMesure {
   prd-source "organisation.prd"
@@ -1217,14 +932,12 @@ requirements "Exploitation" scoped-to Exploitation {
     "L'application doit héberger les données personnelles de ses utilisateurs dans l'Union européenne."
     priority should
 
-  REQ-EXP-002 "Licence des données et des ressources livrées" : ubiquitous
+  REQ-EXP-012 "Licence des sources de données" : ubiquitous
     source "Constraint: Exploitation"
-    :: "Une source sans licence adaptée peut être coupée du jour au lendemain ; une police, une image ou une icône
-        reprise sans droit expose l'éditeur. La liste se tient dans le dépôt : une ressource qu'on ajoute s'y
-        ajoute, une ressource qui ne sert plus en sort (REQ-LIV-002)"
-    "L'application doit n'utiliser que des sources de données et ne livrer que des polices, images et icônes dont
-     la licence autorise l'usage qu'elle en fait, y compris commercial, et tenir la liste de ces ressources avec
-     leur provenance et leur licence."
+    :: "Une source sans licence adaptée peut être coupée du jour au lendemain. Les polices, images et icônes livrées :
+        REQ-EXP-002 de socle_depot.sysreq"
+    "L'application ne doit utiliser que des sources de données dont la licence autorise l'usage qu'elle en fait, y
+     compris commercial, et doit tenir la liste de ces sources avec leur provenance et leur licence."
     priority must
 
   REQ-EXP-003 "Disponibilité" : ubiquitous

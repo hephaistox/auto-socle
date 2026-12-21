@@ -1,10 +1,19 @@
+// Inclut : aucun autre fichier
 // Socle des dépôts — exigences communes à tout projet de l'organisation, application ou bibliothèque, quelle que
 // soit la technologie.
 // « Le projet » désigne le projet qui adopte ce socle ; « sa chaîne d'intégration », la chaîne automatisée qui vérifie
 // chacun de ses changements (pour une application, la partie de sa chaîne de déploiement qui précède le déploiement).
-// Une application l'adopte avec socle_commun.sysreq, une bibliothèque avec socle_bibliotheque.sysreq (README.md).
+// Une application l'adopte avec socle_application.sysreq, une bibliothèque avec socle_bibliotheque.sysreq (README.md),
+// qui précisent chacun les trois termes suivants :
+//   « livrer » : mettre une version à disposition de ceux qui l'utilisent — déployer en production une application,
+//                publier une version, candidate ou non, d'une bibliothèque ;
+//   « sa branche d'intégration » : la branche où arrivent les changements validés — la pour une application, main
+//                pour une bibliothèque ;
+//   « son étape d'essai » : là où une version sert avant d'être livrée — l'environnement la d'une application, les
+//                consommateurs internes puis la version candidate d'une bibliothèque.
 // Le socle ne cite aucun projet.
-// Contextes : Chaîne d'intégration (DPT, CHD), Mises à jour des dépendances (MAJ), Code et dépôt (COD, DPT).
+// Contextes : Chaîne d'intégration (DPT, CHD), Chaîne de livraison (CHD, LIV, SEC, EXP), Mises à jour des
+// dépendances (MAJ), Code et dépôt (COD, DPT, SEC), Stratégie de test (STR).
 
 // -----------------------------------------------------------------------------
 // Chaîne d'intégration — chaque changement vérifié, avec des outils fixés
@@ -45,11 +54,90 @@ requirements "Chaîne d'intégration" scoped-to ChaineIntegration {
 }
 
 // -----------------------------------------------------------------------------
+// Chaîne de livraison — ne livrer que ce qui est testé, essayé et sain
+// -----------------------------------------------------------------------------
+// Ce qui est propre au déploiement d'une application (la avant la production, une branche par environnement,
+// contrôles d'accessibilité, de sobriété et des liens) : socle_application.sysreq ; aux versions d'une bibliothèque :
+// socle_bibliotheque.sysreq.
+
+requirements "Chaîne de livraison" scoped-to ChaineLivraison {
+  prd-source "organisation.prd"
+
+  REQ-CHD-001 "Livraison par la chaîne seulement" : ubiquitous
+    depends-on REQ-DPT-001
+    source "Constraint: Chaîne de livraison vérifiée"
+    :: "Aucune livraison à la main : chaque version livrée est passée par tous les contrôles, et se retrouve dans
+        l'outil de gestion de versions. Vaut aussi pour l'étape d'essai : une application n'est déployée sur la que
+        par sa chaîne"
+    "Le projet ne doit être livré que par sa chaîne automatisée, à partir d'une version enregistrée dans son outil de
+     gestion de versions."
+    priority must
+
+  REQ-CHD-002 "Tests réussis avant de livrer" : unwanted
+    depends-on REQ-CHD-001
+    source "Constraint: Chaîne de livraison vérifiée"
+    :: "La stratégie de test est celle du bloc « Stratégie de test » ; la chaîne garantit qu'elle est appliquée. Ne vise
+        que la livraison : l'étape d'essai, qui sert à essayer, peut recevoir une version dont les tests ne sont pas
+        terminés (un hébergeur qui déploie la dès qu'elle est poussée, un commit sur la branche main d'une
+        bibliothèque) ; elle n'en livre que ce qui les a réussis"
+    "Si un test automatisé du projet échoue, ou n'est pas encore terminé, sur une version, alors sa chaîne ne doit pas
+     livrer cette version."
+    priority must
+
+  REQ-CHD-003 "Contenu livré contrôlé" : unwanted
+    depends-on REQ-CHD-001, REQ-LIV-003, REQ-SEC-014
+    source "Constraint: Chaîne de livraison vérifiée"
+    :: "Vérifie mécaniquement REQ-LIV-003 et REQ-SEC-014 sur ce qui va réellement être livré, pas sur les sources,
+        avec les vulnérabilités publiées ce jour-là. Une application contrôle aussi ses fichiers déployés (REQ-CHD-014
+        de socle_application.sysreq)"
+    "Si ce qui va être livré contient un outil ou une dépendance inutiles à l'exécution, ou une dépendance présentant
+     une vulnérabilité publiée de gravité critique ou haute, alors la chaîne du projet ne doit pas livrer cette
+     version."
+    priority must
+
+  REQ-CHD-015 "Essai avant la livraison" : ubiquitous
+    depends-on REQ-CHD-002
+    source "Constraint: Chaîne de livraison vérifiée ; Constraint: Versions éprouvées par les consommateurs"
+    :: "On n'expose à tous que ce qui a déjà servi quelque part. L'étape d'essai d'une application est son
+        environnement la (REQ-CHD-007) ; celle d'une bibliothèque, ses consommateurs internes puis sa version
+        candidate (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009)"
+    "La chaîne du projet ne doit livrer qu'une version déjà éprouvée par son étape d'essai, sans modification depuis."
+    priority should
+
+  REQ-LIV-003 "Pas de dépendance inutile livrée" : ubiquitous
+    source "Constraint: Chaîne de livraison vérifiée ; Constraint: Livraison minimale"
+    :: "Outils de compilation et de test, bibliothèques non utilisées à l'exécution : autant de failles possibles en
+        moins (REQ-SEC-014). Une bibliothèque livre aussi les dépendances qu'elle impose à ses consommateurs : un outil
+        de développement ou de test n'en fait pas partie"
+    "Le projet ne doit inclure dans ce qu'il livre aucune dépendance ni aucun outil qui n'est pas nécessaire à son
+     exécution."
+    priority must
+
+  REQ-SEC-014 "Pas de dépendance vulnérable livrée" : ubiquitous
+    source "Constraint: Chaîne de livraison vérifiée ; Constraint: Sécurité"
+    :: "La plupart des failles exploitées viennent de bibliothèques connues et non mises à jour ; une bibliothèque
+        vulnérable les transmet à tous ses consommateurs. Une alerte écartée après examen (elle ne s'applique pas, ou
+        n'a pas encore de correctif) est déclarée par le projet avec sa raison, et retirée dès que la dépendance est
+        mise à jour"
+    "Le projet ne doit être livré avec aucune dépendance présentant une vulnérabilité publiée de gravité critique ou
+     haute."
+    priority should
+
+  REQ-EXP-002 "Licence des ressources livrées" : ubiquitous
+    source "Constraint: Chaîne de livraison vérifiée ; Constraint: Licence déclarée"
+    :: "Une police, une image ou une icône reprise sans droit expose l'éditeur, et chaque projet qui la reprend. La
+        liste se tient dans le dépôt : une ressource qu'on ajoute s'y ajoute, une ressource qui ne sert plus en sort.
+        Les sources de données d'une application : REQ-EXP-012 de socle_application.sysreq"
+    "Le projet ne doit livrer que des polices, images et icônes dont la licence autorise l'usage qu'il en fait, y
+     compris commercial, et doit tenir la liste de ces ressources avec leur provenance et leur licence."
+    priority must
+}
+
+// -----------------------------------------------------------------------------
 // Mises à jour des dépendances — petites, régulières, vérifiées
 // -----------------------------------------------------------------------------
 // Fixe ce que la chaîne fait, pas avec quoi : l'outil qui propose les mises à jour et celui qui cherche les failles
-// se choisissent dans la liaison technique de chaque projet. Où une mise à jour validée est fusionnée : REQ-MAJ-006
-// (application), REQ-BIB-007 (bibliothèque).
+// se choisissent dans la liaison technique de chaque projet.
 
 requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances {
   prd-source "organisation.prd"
@@ -80,8 +168,8 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
 
   REQ-MAJ-004 "Failles cherchées à chaque changement" : event-driven
     source "Constraint: Sécurité"
-    :: "Une dépendance vulnérable se voit dès qu'elle entre, pas seulement au déploiement : pour une application,
-        REQ-CHD-003 refait la recherche sur ce qui va être déployé, avec les vulnérabilités publiées ce jour-là"
+    :: "Une dépendance vulnérable se voit dès qu'elle entre, pas seulement à la livraison : REQ-CHD-003 refait la
+        recherche sur ce qui va être livré, avec les vulnérabilités publiées ce jour-là"
     "Quand un changement est poussé, la chaîne d'intégration du projet doit chercher les vulnérabilités publiées de
      gravité critique ou haute de chacune de ses dépendances, et échouer si elle en trouve une."
     priority must
@@ -92,6 +180,17 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
     :: "Une mise à jour automatique ne doit pas casser le projet en silence"
     "Si un contrôle de la chaîne d'intégration du projet échoue sur une mise à jour proposée, alors cette mise à jour
      ne doit pas être fusionnée."
+    priority must
+
+  REQ-MAJ-006 "Mise à jour validée fusionnée sur la branche d'intégration" : event-driven
+    depends-on REQ-MAJ-005
+    source "Constraint: Dépendances à jour ; Constraint: Versions éprouvées par les consommateurs"
+    :: "Pas de relecture, même pour une version majeure : il y a trop de mises à jour pour les relire, et un changelog
+        ne dit pas leur impact, les tests le disent (pour une bibliothèque, ceux de ses consommateurs, REQ-BIB-006).
+        L'alerte est l'échec d'un contrôle ; les dépendances épinglées gardent chaque fusion visible et réversible.
+        Elle n'est livrée que comme tout autre changement, après l'étape d'essai (REQ-CHD-015)"
+    "Quand tous les contrôles de la chaîne du projet réussissent sur une mise à jour proposée automatiquement, la
+     chaîne doit la fusionner sans intervention sur sa branche d'intégration."
     priority must
 
   REQ-MAJ-007 "Délai avant d'adopter une version externe" : ubiquitous
@@ -115,6 +214,16 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
     "Une mise à jour automatique ne doit modifier aucun fichier qui définit la chaîne d'intégration du projet, et
      aucun accès qui le permettrait ne doit lui être donné, sauf pour changer la version fixée d'une étape tierce
      que la chaîne appelle."
+    priority must
+
+  REQ-MAJ-009 "Dépendances internes à jour exigées sur la branche d'intégration" : state-driven
+    depends-on REQ-MAJ-001
+    source "Constraint: Dépendances à jour ; Constraint: Versions éprouvées par les consommateurs"
+    :: "On travaille sur une branche à soi sans être bloqué, une dépendance interne épinglée sur un commit donné ou
+        prise en local ; c'est l'arrivée sur la branche d'intégration qui exige des dépendances internes à jour"
+    "Tant que la branche visée par un changement n'est pas la branche d'intégration du projet, sa chaîne doit signaler
+     sans échouer une dépendance interne en retard ou prise en local ; vers la branche d'intégration, elle doit
+     échouer."
     priority must
 }
 
@@ -142,9 +251,53 @@ requirements "Code et dépôt" scoped-to Code {
     "Le dépôt du projet doit contenir, à sa racine, la licence sous laquelle le projet est distribué."
     priority must
 
+  REQ-SEC-012 "Aucun secret exposé" : ubiquitous
+    source "Constraint: Chaîne de livraison vérifiée ; Constraint: Sécurité"
+    :: "Clés d'API, mots de passe, clés de signature, jetons de la chaîne : un secret dans un dépôt, une page web, une
+        application distribuée ou une bibliothèque publiée est public. La chaîne lit les siens dans les secrets de la
+        forge"
+    "Le projet ne doit placer aucun secret dans son dépôt, dans ce qu'il livre ni dans ce qu'il envoie à un client."
+    priority must
+
   REQ-DPT-003 "Dépendances utilisées seulement" : ubiquitous
     source "Constraint: Dépendances à jour ; Constraint: Sécurité"
     :: "Une dépendance inutile coûte des mises à jour, des alertes et de la surface d'attaque sans rien apporter"
     "Le projet ne doit déclarer aucune dépendance qu'il n'utilise pas."
+    priority must
+
+  REQ-DPT-004 "Conformité au socle tenue à jour" : ubiquitous
+    source "AC-911-01 à AC-911-05 ; Constraint: Conformité au socle"
+    :: "Chaque exigence du socle qui s'applique au projet s'applique par défaut, dès son arrivée sur la branche main du
+        socle, sans que le projet la cite. Le registre rend explicite ce qui est tenu, ce qui ne l'est pas encore et ce
+        qui est écarté, avec ses dates ; une exigence nouvelle ou modifiée se voit et se classe une à une. Chaque fichier
+        du socle dit en tête ceux qu'il inclut, et le contrôle affiche la chaîne complète : rien ne s'applique en
+        silence. Outil : le contrôle des dépendances
+        d'auto-build (bb deps-check, bb socle)"
+    "Le projet doit tenir un registre de conformité au socle, specs/socle.edn, qui nomme les fichiers du socle qu'il
+     adopte, et classe chaque exigence du socle qui s'applique à lui : tenue, en écart avec l'issue qui le suit, ou
+     en dérogation avec l'exigence du projet qui la pose, avec son titre, la date de son classement et l'empreinte du
+     texte lu."
+    priority must
+}
+
+// -----------------------------------------------------------------------------
+// Stratégie de test — quel test pour quelle exigence
+// -----------------------------------------------------------------------------
+// Chaque test cite dans son nom l'exigence ou l'invariant qu'il vérifie. La bibliothèque de test (test.check en
+// Clojure…) se choisit dans la liaison technique de chaque projet.
+
+requirements "Stratégie de test" scoped-to StrategieTest {
+  prd-source "organisation.prd"
+
+  REQ-STR-001 "Tests par propriété pour ce qui vaut pour toute entrée" : ubiquitous
+    source "Constraint: Stratégie de test"
+    :: "Un exemple ne vérifie qu'un cas ; ce qui vaut pour toute entrée se vérifie sur des entrées générées, qui
+        trouvent les cas limites qu'on n'aurait pas écrits. Le choix ne se fait pas au cas par cas : il se lit dans
+        les specs. Relèvent d'un test par propriété chaque invariant d'un modèle de domaine, chaque exigence dont
+        l'énoncé vaut quelle que soit l'entrée (« chaque », « pour toute », « quel que soit ») et chaque aller-retour
+        (lire puis écrire, encoder puis décoder), dont la propriété est l'égalité ; une exigence qui décrit un cas
+        précis (« quand… alors… ») se vérifie par un exemple"
+    "Le projet doit vérifier par un test par propriété, sur des entrées générées, chaque invariant de son modèle de
+     domaine, chaque exigence dont l'énoncé vaut pour toute entrée et chaque aller-retour de son code."
     priority must
 }

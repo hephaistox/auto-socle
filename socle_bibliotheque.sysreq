@@ -1,10 +1,15 @@
+// Inclut : socle_depot.sysreq
 // Socle des bibliothèques — exigences communes à toute bibliothèque de l'organisation, quelle que soit la
 // technologie.
 // « La bibliothèque » désigne la bibliothèque qui adopte ce socle ; « ses consommateurs internes », les projets de
 // l'organisation qui en dépendent ; « ses consommateurs externes », les autres.
-// S'ajoute à socle_depot.sysreq. Une bibliothèque qui livre un composant monté par des applications web reprend
-// aussi pour lui REQ-SWB-020 (socle_web.sysreq). Le socle ne cite aucun projet.
-// Contextes : Conception d'une bibliothèque (BIB-001 à 005), Consommateurs et versions (BIB-006 à 009).
+// S'ajoute à socle_depot.sysreq. Une bibliothèque qui livre du code web adopte socle_bibliotheque_web.sysreq ;
+// une autre interface, socle_installee.sysreq ou socle_interface.sysreq (README.md). Le socle ne cite aucun projet.
+// Contextes : Conception d'une bibliothèque (BIB-001 à 005), Consommateurs et versions (BIB-006, 008 à 012).
+// Pour une bibliothèque, « livrer » (socle_depot.sysreq) c'est publier une version, candidate ou non ; sa branche
+// d'intégration est la branche main ; son étape d'essai, ses consommateurs internes puis sa version candidate
+// (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009).
+// Identifiant retiré, à ne pas réutiliser : REQ-BIB-007, devenue REQ-MAJ-006 de socle_depot.sysreq.
 
 // -----------------------------------------------------------------------------
 // Conception d'une bibliothèque — réutilisable sur chaque plateforme, par chaque projet
@@ -68,18 +73,8 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
      n'ont pas réussi sur le nouveau commit de la bibliothèque."
     priority must
 
-  REQ-BIB-007 "Mise à jour validée fusionnée sur main" : event-driven
-    depends-on REQ-MAJ-005, REQ-BIB-006
-    source "Constraint: Dépendances à jour ; Constraint: Versions éprouvées par les consommateurs"
-    :: "Pas de relecture, même pour une version majeure : un changelog ne dit pas l'impact sur une bibliothèque, les
-        tests de ses consommateurs le disent (REQ-BIB-006). L'alerte est l'échec d'un contrôle. Les épinglages gardent
-        chaque fusion visible et réversible"
-    "Quand tous les contrôles de la chaîne d'intégration réussissent sur une mise à jour proposée automatiquement, la
-     chaîne doit la fusionner sans intervention sur la branche main de la bibliothèque."
-    priority must
-
   REQ-BIB-008 "Version candidate après les consommateurs internes" : unwanted
-    depends-on REQ-BIB-006
+    depends-on REQ-BIB-006, REQ-CHD-015
     source "Constraint: Versions éprouvées par les consommateurs"
     :: "Suite de REQ-BIB-006 : un commit validé par tous les consommateurs internes peut devenir version candidate"
     "Si un consommateur interne de la bibliothèque n'épingle pas sur sa branche main, avec des contrôles réussis, le
@@ -93,4 +88,28 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
     "Si le commit à publier comme version n'est pas celui d'une version candidate publiée, alors la version de la
      bibliothèque ne doit pas être publiée."
     priority should
+
+  REQ-BIB-010 "Version égale à un commit validé" : unwanted
+    depends-on REQ-CHD-001, REQ-CHD-002
+    source "Constraint: Versions éprouvées par les consommateurs"
+    :: "Ce qu'une version contient doit se retrouver exactement dans le dépôt, et avoir été vérifié : rien qui n'existe
+        que sur un poste, rien qui n'ait pas réussi la chaîne"
+    "Si le commit à publier comme version n'est pas sur la branche d'intégration du dépôt distant de la bibliothèque,
+     ou si la chaîne d'intégration n'a pas réussi sur lui, alors la version ne doit pas être publiée."
+    priority must
+
+  REQ-BIB-011 "Version publiée immuable" : ubiquitous
+    source "Constraint: Versions éprouvées par les consommateurs"
+    :: "Un consommateur qui épingle une version doit toujours obtenir le même code : une version déplacée change sous
+        lui sans qu'il le sache. Une version ratée est corrigée par une nouvelle"
+    "Une version publiée de la bibliothèque ne doit jamais désigner un autre commit que celui de sa publication."
+    priority must
+
+  REQ-BIB-012 "Documentation de chaque version" : event-driven
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Un consommateur lit l'API de la version qu'il épingle, pas celle de la branche main. Les spécifications de la
+        bibliothèque en font partie : elles disent ce qu'elle promet"
+    "Quand une version de la bibliothèque est publiée, sa chaîne doit publier la documentation de son API pour cette
+     version, avec ses spécifications."
+    priority must
 }

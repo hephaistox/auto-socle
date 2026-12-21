@@ -1,0 +1,38 @@
+// Inclut : socle_interface.sysreq
+// Socle des interfaces installées — exigences de toute interface qu'un projet livre pour une application installée
+// sur l'appareil (mobile ou de bureau), bibliothèque ou application.
+// « L'interface installée du projet » désigne les écrans et composants qu'il livre pour une telle application.
+// S'ajoute à socle_interface.sysreq. Ce qui ne vaut que pour une application installée (mise à jour, sécurité) :
+// socle_application_installee.sysreq. Le socle ne cite aucun projet.
+// Contextes : accessibilité (INS-006 à 008).
+
+// -----------------------------------------------------------------------------
+// Accessibilité des interfaces installées
+// -----------------------------------------------------------------------------
+// S'ajoute à l'accessibilité de toute interface (socle_interface.sysreq, REQ-ACC).
+
+
+requirements "Accessibilité" scoped-to AccessibiliteInstallee {
+  prd-source "organisation.prd"
+
+  REQ-INS-006 "Liseur d'écran du système" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "VoiceOver, TalkBack, Narrateur ou Orca selon le système"
+    "L'interface installée du projet doit être entièrement utilisable avec le liseur d'écran fourni par chaque
+     système sur lequel elle est distribuée."
+    priority must
+
+  REQ-INS-007 "Réglages d'accessibilité du système" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "La taille du texte (REQ-AFF-012), le mode clair ou sombre (REQ-AFF-002) et les animations (REQ-ACC-018)
+        sont traités dans socle_interface.sysreq et socle_application.sysreq"
+    "L'interface installée du projet doit appliquer les réglages de contraste renforcé et de texte en gras du système."
+    priority should
+
+  REQ-INS-008 "Commandes alternatives du système" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "Commande vocale, contacteur"
+    "L'interface installée du projet doit rendre toutes ses fonctions utilisables avec la commande vocale et la commande
+     par contacteur du système, quand il les propose."
+    priority should
+}

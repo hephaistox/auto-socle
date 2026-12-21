@@ -1,34 +1,88 @@
-# Socle commun des projets
+# Socle des projets
 
-Politiques et exigences communes à tous les projets de l'organisation, applications et bibliothèques, sans
-référence à aucun d'eux.
+Politiques et exigences communes aux projets de l'organisation, applications et bibliothèques, sans référence à aucun
+d'eux. Les exigences sont rangées par niveau, du plus général au plus particulier :
 
-| Fichier                      | Contenu                                                                                                                                                                                                    | S'applique à              |
-|------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------|
-| `organisation.prd`           | politiques et fonctionnalités communes                                                                                                                                                                     | tout projet               |
-| `socle_depot.sysreq`         | chaîne d'intégration, mises à jour des dépendances, code et dépôt | tout projet |
-| `socle_commun.sysreq`        | affichage, traceurs, sécurité du serveur, testabilité, informations légales, compatibilité, accessibilité, livraison, journaux et mesure, exploitation, page « Performances », chaîne de déploiement, fusion des mises à jour sur la | toute application         |
-| `socle_compte.sysreq`        | connexion sans mot de passe, données personnelles, consentement aux e-mails                                                                                                                                | applications avec comptes |
-| `compte.domain`              | modèle de domaine des comptes : `socle_compte.sysreq` et REQ-LEG-007                                                                                                                                       | applications avec comptes |
-| `socle_web.sysreq`           | impression, sobriété, déploiement, référencement, langues et adresses, sécurité, accessibilité et mesure web                                                                                                                    | applications web          |
-| `socle_app_installee.sysreq` | mise à jour, sécurité et accessibilité                                                                                                                                                                     | applications installées   |
-| `socle_bibliotheque.sysreq`  | conception, consommateurs et versions | bibliothèques |
+| Niveau                                        | Fichier                              | Contenu                                                                                                                                                                                                                                       |
+|-----------------------------------------------|--------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| tout projet                                   | `socle_depot.sysreq`                 | chaîne d'intégration, chaîne de livraison, mises à jour des dépendances, code et dépôt, stratégie de test                                                                                                                                     |
+| toute bibliothèque                            | `socle_bibliotheque.sysreq`          | conception, consommateurs et versions                                                                                                                                                                                                         |
+| toute application                             | `socle_application.sysreq`           | choix du mode d'affichage, traceurs, sécurité du serveur, testabilité, informations légales, compatibilité, e-mails et déclaration d'accessibilité, livraison, journaux et mesure, exploitation, page « Performances », chaîne de déploiement |
+| tout projet qui livre une interface           | `socle_interface.sysreq`             | affichage (contraste, écrans, clavier, cibles, stabilité), accessibilité                                                                                                                                                                      |
+| tout projet qui livre du code web             | `socle_web.sysreq`                   | données affichées comme du texte, scripts et styles servis par l'application, jetons, code utile, accessibilité web                                                                                                                           |
+| toute bibliothèque web                        | `socle_bibliotheque_web.sysreq`      | composants livrés à des applications, catalogue des composants                                                                                                                                                                                |
+| toute application web                         | `socle_application_web.sysreq`       | impression, sobriété des pages, déploiement, référencement, langues et adresses, en-têtes et formulaires, accessibilité et mesure web                                                                                                         |
+| tout projet qui livre une interface installée | `socle_installee.sysreq`             | accessibilité des interfaces installées                                                                                                                                                                                                       |
+| toute application installée                   | `socle_application_installee.sysreq` | mise à jour, sécurité                                                                                                                                                                                                                         |
+| applications avec comptes                     | `socle_comptes.sysreq`               | connexion sans mot de passe, données personnelles, consentement aux e-mails                                                                                                                                                                   |
+
+Deux fichiers accompagnent ces exigences sans s'appliquer par eux-mêmes :
+
+- `organisation.prd` dit pourquoi : les politiques de l'organisation (contraintes) et les fonctionnalités communes,
+  d'où découle chaque exigence du socle. Un projet n'en applique rien directement ; il y renvoie en texte, comme à
+  toute justification ;
+- `compte.domain` est le modèle de domaine des comptes, que décrivent `socle_comptes.sysreq` et REQ-LEG-007.
+
+Chaque fichier commence par la liste de ceux qu'il inclut directement (`// Inclut : …`) : un projet n'adopte que les
+fichiers les plus précis qui le concernent, les autres en découlent. Ce qu'adopter un fichier applique en tout :
+
+| Fichier                              | Applique aussi                                                                                       |
+|--------------------------------------|------------------------------------------------------------------------------------------------------|
+| `socle_depot.sysreq`                 | —                                                                                                    |
+| `socle_bibliotheque.sysreq`          | `socle_depot.sysreq`                                                                                 |
+| `socle_application.sysreq`           | `socle_depot.sysreq`                                                                                 |
+| `socle_interface.sysreq`             | `socle_depot.sysreq`                                                                                 |
+| `socle_web.sysreq`                   | `socle_depot.sysreq`, `socle_interface.sysreq`                                                       |
+| `socle_installee.sysreq`             | `socle_depot.sysreq`, `socle_interface.sysreq`                                                       |
+| `socle_bibliotheque_web.sysreq`      | `socle_depot.sysreq`, `socle_bibliotheque.sysreq`, `socle_interface.sysreq`, `socle_web.sysreq`      |
+| `socle_application_web.sysreq`       | `socle_depot.sysreq`, `socle_interface.sysreq`, `socle_web.sysreq`, `socle_application.sysreq`       |
+| `socle_application_installee.sysreq` | `socle_depot.sysreq`, `socle_interface.sysreq`, `socle_installee.sysreq`, `socle_application.sysreq` |
+| `socle_comptes.sysreq`               | `socle_depot.sysreq`, `socle_application.sysreq`                                                     |
+
+Par exemple :
+
+- une bibliothèque sans interface adopte `socle_bibliotheque.sysreq` ;
+- une bibliothèque qui livre des composants web adopte `socle_bibliotheque_web.sysreq` ;
+- une application web avec comptes adopte `socle_application_web.sysreq` et `socle_comptes.sysreq`.
+
+`socle_depot.sysreq` emploie trois termes que chaque nature de projet précise :
+
+| Terme                    | Application                      | Bibliothèque                                                                                  |
+|--------------------------|----------------------------------|-----------------------------------------------------------------------------------------------|
+| livrer                   | déployer en production           | publier une version, candidate ou non                                                         |
+| sa branche d'intégration | `la`                             | `main`                                                                                        |
+| son étape d'essai        | l'environnement la (REQ-CHD-007) | ses consommateurs internes, puis sa version candidate (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009) |
 
 ## Adopter le socle
 
-Une application adopte `socle_depot.sysreq` et `socle_commun.sysreq`, puis ceux de sa technologie et, si elle a des
-comptes, `socle_compte.sysreq`. Une bibliothèque adopte `socle_depot.sysreq` et `socle_bibliotheque.sysreq`.
+Un projet n'adopte que les fichiers du socle qui le concernent, et ceux qu'ils incluent. Chaque
+exigence de ces fichiers, présente ou à venir, s'applique à lui dès qu'elle arrive sur `main`, sans qu'il la cite.
 
-Dans son propre `.sysreq`, le projet :
+Il tient un registre de conformité, `specs/socle.edn` (REQ-DPT-004) : les fichiers qu'il adopte (`:adopte`), puis chaque
+exigence qui s'applique à lui, classée `:tenue`, `:ecart` (avec l'issue qui le suit) ou `:derogation` (avec l'exigence
+du projet qui la pose). Une exigence qu'il ne tient pas encore est un écart, pas une dérogation. Le contrôle des
+dépendances d'auto-build signale, une par une, chaque exigence nouvelle, modifiée ou déplacée jusqu'à ce qu'elle soit
+classée.
 
-1. déclare une exigence de conformité à chaque socle qui le concerne ;
-2. fixe ses paramètres : pages ou écrans principaux (REQ-SOB-005, REQ-CHD-004, REQ-CHD-005), outils de sa chaîne de déploiement (REQ-CHD), dans sa liaison technique, limites de taille, de durée, de débit et capacité par point d'entrée (REQ-SEC-006 à 008, 015, 016), seuils d'alerte de sécurité et durée entre deux alertes d'un même type (REQ-JRN-011) et des erreurs dans le navigateur (REQ-JRW-005), silence toléré du service de surveillance et ses limites de débit (REQ-EXP-010, REQ-EXP-011), liste des exploitants (REQ-SEC-020), limites de reprise des appels (REQ-EXP-006) et des envois de formulaire (REQ-SWB-018), durée entre deux accusés de réception à une même adresse (REQ-SWB-019), liste des ressources livrées avec leur licence (REQ-EXP-002), alertes de vulnérabilité écartées avec leur raison (REQ-SEC-014), fournisseurs d'identité et types d'e-mails facultatifs (REQ-CPT-012, REQ-CPT-023), langues proposées et langue par défaut (REQ-LAN-001), valeurs des informations légales ;
-3. déclare chaque dérogation par une exigence qui nomme l'exigence du socle et en donne la raison.
+Dans son propre `.sysreq`, le projet n'écrit que :
 
-Une bibliothèque fixe ses paramètres de la même façon : outils de sa chaîne d'intégration (REQ-CHD-012), plateformes
-qu'elle cible (REQ-BIB-001). Si elle livre un composant que des applications web montent dans leurs pages, elle
-reprend pour lui les exigences que REQ-SWB-020 lui impose, et les vérifie par ses tests sous la politique de sécurité
-du contenu de ces applications.
+1. ses paramètres :
+   - tout projet : outils de sa chaîne, dans sa liaison technique (REQ-CHD-012), ressources livrées avec leur licence
+     (REQ-EXP-002), alertes de vulnérabilité écartées avec leur raison (REQ-SEC-014) ;
+   - bibliothèque : plateformes qu'elle cible (REQ-BIB-001) ;
+   - application : pages ou écrans principaux (REQ-CHD-004, REQ-CHD-005), sources de données avec leur licence
+     (REQ-EXP-012), limites de taille, de durée, de débit et capacité par point d'entrée (REQ-SEC-006 à 008, 015,
+     016), seuils d'alerte de sécurité et durée entre deux alertes d'un même type (REQ-JRN-011), silence toléré du
+     service de surveillance et ses limites de débit (REQ-EXP-010, REQ-EXP-011), liste des exploitants
+     (REQ-SEC-020), limites de reprise des appels (REQ-EXP-006), valeurs des informations légales ;
+   - application web : pages principales (REQ-SOB-005), seuils des erreurs dans le navigateur (REQ-JRW-005), limites
+     des envois de formulaire (REQ-SWB-018), durée entre deux accusés de réception à une même adresse (REQ-SWB-019),
+     langues proposées et langue par défaut (REQ-LAN-001) ;
+   - application avec comptes : fournisseurs d'identité et types d'e-mails facultatifs (REQ-CPT-012, REQ-CPT-023) ;
+2. ses dérogations, chacune par une exigence qui nomme l'exigence du socle et en donne la raison.
+
+Une bibliothèque qui livre du code web adopte `socle_bibliotheque_web.sysreq` : elle reçoit ainsi les exigences des
+bibliothèques, de toute interface et de tout code web, et REQ-SWB-021 pour un composant monté par une application.
 
 ## Évoluer
 
@@ -37,9 +91,11 @@ du contenu de ces applications.
 - Aucun projet n'embarque le socle, ni en sous-module ni en copie : ses specs citent les exigences sous la forme
   `socle:REQ-…`, et le contrôle des dépendances de chaque projet vérifie que chacune
   est définie dans le `main` du socle.
-- Une exigence ajoutée, durcie ou retirée s'applique donc à chaque projet dès qu'elle arrive sur `main`. Un changement
-  qui rend un projet non conforme s'accompagne d'une issue dans ce projet.
-- Un identifiant n'est jamais réutilisé, même quand une exigence change de fichier. Ceux d'`organisation.prd`
+- Une exigence ajoutée, durcie ou retirée s'applique donc à chaque projet dès qu'elle arrive sur `main`.  Le contrôle des
+  dépendances de chaque projet la signale jusqu'à ce que son registre la classe, et en tient une issue à jour.
+- Une exigence se range au niveau le plus général où elle est vraie. Quand seul un paramètre diffère d'une nature de
+  projet à l'autre, elle monte quand même, et le niveau inférieur précise ce paramètre (les trois termes ci-dessus).
+- Un identifiant n'est jamais réutilisé, et une exigence qui change de fichier garde le sien. Ceux d'`organisation.prd`
   commencent à 901.
 
 ## Vérifier

@@ -1,6 +1,7 @@
+// Inclut : socle_application.sysreq
 // Socle compte — exigences système propres aux applications qui proposent des comptes utilisateurs.
 // Réutilisable tel quel : « l'application » désigne l'application qui adopte ce socle.
-// S'ajoute à socle_commun.sysreq (sécurité, traceurs, journaux).
+// S'ajoute à socle_application.sysreq (sécurité, traceurs, journaux).
 // Une application l'adopte par une exigence de conformité dans son propre .sysreq, qui précise aussi ses paramètres
 // et ses dérogations (README.md). Le socle ne cite aucune application.
 // Contexte : Compte (CPT).
@@ -32,7 +33,7 @@ requirements "Connexion" scoped-to Compte {
     depends-on REQ-CPT-007, REQ-CPT-020
     source "AC-906-03, AC-906-06"
     :: "Inscription et connexion sont un seul et même geste ; ouvrir le lien ne suffit pas
-        (sur le web : REQ-SWB-015 de socle_web.sysreq)"
+        (sur le web : REQ-SWB-015 de socle_application_web.sysreq)"
     "Quand un utilisateur confirme sa connexion depuis un lien de connexion valide, l'application doit le connecter
      au compte associé à l'adresse e-mail du lien, en le créant s'il n'existe pas."
     priority must
@@ -47,7 +48,7 @@ requirements "Connexion" scoped-to Compte {
     depends-on REQ-CPT-007
     source "Risk: Lien de connexion non reçu"
     :: "Éviter que l'application serve à inonder une boîte e-mail, ce qui dégraderait aussi la délivrabilité ;
-        limite par cible propre à ce point d'entrée (REQ-SEC-015 de socle_commun.sysreq)"
+        limite par cible propre à ce point d'entrée (REQ-SEC-015 de socle_application.sysreq)"
     "Si plus de 5 liens de connexion ont été demandés pour une même adresse e-mail dans l'heure, alors l'application
      doit refuser les nouvelles demandes pour cette adresse jusqu'à la fin de cette heure."
     priority should
@@ -62,7 +63,7 @@ requirements "Connexion" scoped-to Compte {
     depends-on REQ-CPT-020
     source "AC-907-01"
     :: "Inscription en un geste ; l'application déclare les fournisseurs qu'elle propose. Le bouton est un service tiers :
-        il annonce l'acceptation des conditions du fournisseur (REQ-TRC-007 de socle_commun.sysreq, AC-907-04)"
+        il annonce l'acceptation des conditions du fournisseur (REQ-TRC-007 de socle_application.sysreq, AC-907-04)"
     "Là où l'application propose un fournisseur d'identité externe, l'application doit connecter l'utilisateur authentifié
      par ce fournisseur au compte associé à l'adresse e-mail que celui-ci a vérifiée, en le créant s'il n'existe pas."
     priority should
@@ -104,7 +105,7 @@ requirements "Données personnelles du compte" scoped-to Compte {
 
   REQ-CPT-001 "Données personnelles réservées à leur titulaire" : ubiquitous
     source "Constraint: RGPD"
-    :: "La vérification à chaque requête relève de REQ-SEC-003 de socle_commun.sysreq ; l'accès de l'exploitation
+    :: "La vérification à chaque requête relève de REQ-SEC-003 de socle_application.sysreq ; l'accès de l'exploitation
         aux journaux, de REQ-JRN-007. Un lien d'action n'ouvre que l'action qu'il porte"
     "L'application ne doit laisser un utilisateur consulter ou modifier des données personnelles que s'il est authentifié
      et si elles sont les siennes, hors actions proposées par les liens envoyés par e-mail à leur titulaire."
@@ -121,7 +122,7 @@ requirements "Données personnelles du compte" scoped-to Compte {
     source "AC-909-02"
     :: "Droit à l'effacement (RGPD, art. 17), réponse dans un délai d'un mois (art. 12). La décision vient de la demande
         de l'utilisateur (REQ-CPT-017) ou de l'inactivité (REQ-CPT-005). L'application précise dans son .sysreq
-        les données propres à son métier ; journaux : REQ-JRN-005 et REQ-JRN-010 de socle_commun.sysreq"
+        les données propres à son métier ; journaux : REQ-JRN-005 et REQ-JRN-010 de socle_application.sysreq"
     "Quand la suppression d'un compte est décidée, l'application doit effacer, ou anonymiser de façon irréversible,
      toutes les données personnelles de l'utilisateur dans tous ses composants dans un délai de 30 jours,
      hors journal de sécurité, suivi de l'effacement (REQ-CPT-031) et export remis (REQ-CPT-033)."
@@ -181,7 +182,7 @@ requirements "Données personnelles du compte" scoped-to Compte {
     depends-on REQ-CPT-004, REQ-CPT-030
     source "AC-909-08"
     :: "L'effacement du compte peut suivre de peu l'export : le lien ne dépend donc ni du compte ni d'une session.
-        Ce qu'il ouvre est une page qui propose le téléchargement (REQ-SWB-015 de socle_web.sysreq)"
+        Ce qu'il ouvre est une page qui propose le téléchargement (REQ-SWB-015 de socle_application_web.sysreq)"
     "Quand un export est prêt, l'application doit envoyer par e-mail à son demandeur un lien qui permet de le télécharger
      pendant 7 jours, que son compte existe encore ou non."
     priority must
@@ -196,7 +197,7 @@ requirements "Données personnelles du compte" scoped-to Compte {
   REQ-CPT-031 "Suivi d'effacement sans donnée personnelle" : event-driven
     depends-on REQ-CPT-003
     source "AC-909-02"
-    :: "Prouve que les effacements sont faits. Tant qu'une sauvegarde contient le compte (REQ-EXP-005 de socle_commun.sysreq),
+    :: "Prouve que les effacements sont faits. Tant qu'une sauvegarde contient le compte (REQ-EXP-005 de socle_application.sysreq),
         l'identifiant interne sert à rejouer l'effacement (REQ-CPT-032) et reste une donnée pseudonymisée, donc personnelle ;
         ensuite il disparaît. Le numéro est propre au suivi : le réutiliser ailleurs permettrait de retrouver la personne"
     "Quand 30 jours se sont écoulés depuis la fin d'un effacement, l'application doit n'en conserver qu'un numéro tiré
@@ -223,7 +224,7 @@ requirements "Données personnelles du compte" scoped-to Compte {
     source "Constraint: RGPD"
     :: "Limitation de la durée de conservation ; 2 ans recommandés par la CNIL pour un compte en ligne
         inactif (référentiel « gestion des activités commerciales », délibération n° 2021-131). On compte les actions
-        confirmées et non les e-mails ouverts : savoir qu'un e-mail est ouvert exige un traceur (REQ-TRC-001 de socle_commun.sysreq)"
+        confirmées et non les e-mails ouverts : savoir qu'un e-mail est ouvert exige un traceur (REQ-TRC-001 de socle_application.sysreq)"
     "Si un utilisateur n'a ni utilisé l'application connecté ni confirmé d'action depuis un lien d'un de ses e-mails depuis 2 ans, alors
      l'application doit supprimer son compte après l'en avoir averti au moins 30 jours à l'avance."
     priority could
@@ -232,7 +233,7 @@ requirements "Données personnelles du compte" scoped-to Compte {
     depends-on REQ-CPT-005
     source "Constraint: RGPD"
     :: "Celui qui lit ses e-mails sans jamais agir depuis l'un d'eux passe pour inactif ; sur le web, c'est un lien d'action
-        (REQ-SWB-003, REQ-SWB-009 et REQ-SWB-015 de socle_web.sysreq)"
+        (REQ-SWB-003 et REQ-SWB-015 de socle_application_web.sysreq, REQ-SWB-009 de socle_web.sysreq)"
     "L'application doit inclure dans l'avertissement d'inactivité un lien qui permet à son destinataire de garder son compte
      sans connexion."
     priority could
@@ -272,7 +273,7 @@ requirements "Consentement aux e-mails" scoped-to Compte {
     depends-on REQ-CPT-019
     source "Constraint: Consentement aux e-mails facultatifs"
     :: "Le retrait doit être aussi simple que l'accord ; sur le web, c'est un lien d'action
-        (REQ-SWB-003, REQ-SWB-009 et REQ-SWB-015 de socle_web.sysreq)"
+        (REQ-SWB-003 et REQ-SWB-015 de socle_application_web.sysreq, REQ-SWB-009 de socle_web.sysreq)"
     "L'application doit inclure dans chaque e-mail facultatif un lien qui permet à son destinataire de retirer,
      sans connexion, son consentement à ce type d'e-mail."
     priority must

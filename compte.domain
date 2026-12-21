@@ -3,12 +3,12 @@
 // « ContexteDeLApplication » est un nom de remplacement : il désigne chaque contexte de l'application qui adopte ce modèle.
 // Ces contextes sont attendus sur deux événements : LienDEmailSuivi et ComposantEfface.
 // Les autres contextes de l'application consomment les événements publiés ici et lui rendent compte de l'effacement.
-// Les exigences viennent de socle_compte.sysreq, sauf REQ-LEG-007 qui vient de socle_commun.sysreq.
+// Les exigences viennent de socle_comptes.sysreq, sauf REQ-LEG-007 qui vient de socle_application.sysreq.
 // L'échec d'une précondition sur une commande produit l'événement d'erreur « caused-by » cette commande.
-// Relèvent de l'architecture : fermeture du service pendant une restauration (REQ-CPT-032), jetons, traceur de session, limites de débit génériques, journaux (socle_commun.sysreq).
+// Relèvent de l'architecture : fermeture du service pendant une restauration (REQ-CPT-032), jetons, traceur de session, limites de débit génériques, journaux (socle_application.sysreq).
 
 context Compte (cpt) :: "Identité d'un utilisateur, ses sessions, ses consentements, son information et l'exercice de ses droits" {
-  requirements-source "socle_compte.sysreq"
+  requirements-source "socle_comptes.sysreq"
   map {
     upstream ContexteDeLApplication : OHS
     downstream FournisseurDIdentite : ACL

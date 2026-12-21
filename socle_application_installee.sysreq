@@ -1,11 +1,13 @@
-// Socle application installée — exigences propres aux applications installées sur l'appareil
-// (application mobile ou de bureau).
+// Inclut : socle_installee.sysreq, socle_application.sysreq
+// Socle des applications installées — exigences propres à une application installée sur l'appareil
+// (application mobile ou de bureau) : sa mise à jour et sa sécurité.
 // Réutilisable tel quel : « l'application » désigne l'application installée qui adopte ce socle.
-// S'ajoute à socle_commun.sysreq, qui s'applique aussi aux applications installées : les traceurs y sont
+// S'ajoute à socle_application.sysreq, qui s'applique aussi aux applications installées : les traceurs y sont
 // des données locales ou des identifiants d'appareil.
 // Une application l'adopte par une exigence de conformité dans son propre .sysreq, qui précise aussi ses paramètres
 // et ses dérogations (README.md). Le socle ne cite aucune application.
-// Contextes : mise à jour (INS-001 et 002), sécurité (INS-003 à 005), accessibilité (INS-006 à 008).
+// Contextes : mise à jour (INS-001 et 002), sécurité (INS-003 à 005). L'accessibilité d'une interface installée,
+// celle d'une bibliothèque comprise : socle_installee.sysreq (INS-006 à 008).
 
 requirements "Mise à jour des applications installées" scoped-to MiseAJourInstallee {
   prd-source "organisation.prd"
@@ -32,8 +34,8 @@ requirements "Mise à jour des applications installées" scoped-to MiseAJourInst
 // -----------------------------------------------------------------------------
 // Sécurité des applications installées
 // -----------------------------------------------------------------------------
-// S'ajoute à la sécurité du serveur (socle_commun.sysreq, REQ-SEC) ; l'absence de secret dans
-// l'application distribuée y est déjà exigée (REQ-SEC-012).
+// S'ajoute à la sécurité du serveur (socle_application.sysreq, REQ-SEC) ; l'absence de secret dans
+// l'application distribuée y est déjà exigée (REQ-SEC-012 de socle_depot.sysreq).
 
 requirements "Sécurité des applications installées" scoped-to SecuriteInstallee {
   prd-source "organisation.prd"
@@ -58,35 +60,4 @@ requirements "Sécurité des applications installées" scoped-to SecuriteInstall
     "Si un lien d'ouverture de l'application demande une action qui modifie des données, alors l'application
      doit faire vérifier cette action par le serveur avant de l'exécuter."
     priority must
-}
-
-// -----------------------------------------------------------------------------
-// Accessibilité des applications installées
-// -----------------------------------------------------------------------------
-// S'ajoute à l'accessibilité commune (socle_commun.sysreq, REQ-ACC).
-
-
-requirements "Accessibilité" scoped-to AccessibiliteInstallee {
-  prd-source "organisation.prd"
-
-  REQ-INS-006 "Liseur d'écran du système" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "VoiceOver, TalkBack, Narrateur ou Orca selon le système"
-    "L'application doit être entièrement utilisable avec le liseur d'écran fourni par chaque système
-     sur lequel elle est distribuée."
-    priority must
-
-  REQ-INS-007 "Réglages d'accessibilité du système" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "La taille du texte (REQ-AFF-012), le mode clair ou sombre (REQ-AFF-002) et les animations (REQ-ACC-018)
-        sont traités dans socle_commun.sysreq"
-    "L'application doit appliquer les réglages de contraste renforcé et de texte en gras du système."
-    priority should
-
-  REQ-INS-008 "Commandes alternatives du système" : ubiquitous
-    source "Constraint: Accessibilité"
-    :: "Commande vocale, contacteur"
-    "L'application doit rendre toutes ses fonctions utilisables avec la commande vocale et la commande
-     par contacteur du système, quand il les propose."
-    priority should
 }

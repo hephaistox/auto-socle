@@ -1,8 +1,7 @@
 // Politiques de l'organisation — PRD
 // Règles communes à tous les projets de l'organisation, applications et bibliothèques, quelle que soit leur
-// technologie. Elles sont formalisées en exigences dans socle_depot.sysreq (tout projet), socle_bibliotheque.sysreq,
-// socle_commun.sysreq, socle_compte.sysreq, socle_web.sysreq et socle_app_installee.sysreq
-// (prd-source "organisation.prd"). Chaque projet les adopte dans son propre PRD et son propre .sysreq.
+// technologie. Elles sont formalisées en exigences dans les fichiers socle_*.sysreq, un par sorte de projet,
+// (README.md), avec prd-source "organisation.prd". Chaque projet les adopte dans son propre PRD et son propre .sysreq.
 // Ce document ne cite aucune application.
 // Identifiants : numérotés à partir de 901, pour ne pas se confondre avec ceux des applications.
 
@@ -35,6 +34,19 @@ product "Politiques de l'organisation" {
     }
     context "Persona générique des politiques communes ; chaque application a ses propres personas"
     weight primary
+  }
+
+  persona "Mainteneur" {
+    role "Toute personne qui fait évoluer un projet de l'organisation, application ou bibliothèque"
+    goals {
+      "Savoir à tout moment ce que son projet tient du socle, et ce qui lui reste à faire"
+    }
+    frustrations {
+      "Une règle commune ajoutée au socle qu'aucun projet ne remarque"
+      "Un écart connu qu'on oublie faute d'être écrit"
+    }
+    context "Persona des politiques communes qui portent sur les projets eux-mêmes"
+    weight secondary
   }
 
   feature FEAT-901 "Modes d'affichage : clair, sombre, imprimable" {
@@ -195,6 +207,36 @@ product "Politiques de l'organisation" {
     }
   }
 
+  feature FEAT-905 "Conformité au socle" {
+    summary "Chaque projet tient un registre de ce qu'il tient du socle : chaque exigence qui s'applique à lui y est
+             classée, tenue, en écart ou en dérogation, avec ses dates ; une exigence nouvelle ou modifiée du socle
+             se voit dans chaque projet jusqu'à ce qu'elle y soit classée"
+    persona "Mainteneur"
+    value-proposition "Une exigence s'applique dès son arrivée dans le socle sans qu'aucun projet la cite, sans que
+                       rien ne s'applique en silence ni qu'un écart s'oublie"
+    priority must
+    status accepted
+    non-goals {
+      "Auditer le code du projet : le statut est déclaré par le mainteneur, pas mesuré"
+      "Bloquer un projet parce que le socle a évolué"
+    }
+    stories {
+      US-911 "En tant que mainteneur, je veux voir chaque exigence du socle qui s'applique à mon projet, et ce que
+              j'en ai décidé, afin que ni une nouveauté ni un écart ne passent inaperçus." {
+        acceptance-criteria {
+          AC-911-01 "Je vois les exigences du socle tenues, en écart (avec date et issue) et en dérogation (avec date
+                     et exigence du projet)"
+          AC-911-02 "Une exigence à classer, modifiée depuis son classement, déplacée ou qui ne s'applique plus m'est
+                     signalée avec ses dates, sans bloquer le projet"
+          AC-911-03 "Une entrée mal formée du registre, un fichier inconnu du socle ou sans sa ligne d'inclusion bloque l'arrivée sur
+                     main"
+          AC-911-04 "Je lis chaque exigence à classer avec son texte et l'entrée à écrire dans le registre"
+          AC-911-05 "Une issue unique du projet liste les exigences à classer ; elle se ferme quand il n'y en a plus"
+        }
+      }
+    }
+  }
+
   risk "Lien de connexion non reçu" {
     statement "Le lien de connexion arrive en courrier indésirable ou trop tard, et l'utilisateur abandonne l'inscription"
     likelihood medium
@@ -228,14 +270,16 @@ product "Politiques de l'organisation" {
   }
 
   constraint "Tous types d'écrans" {
-    statement "Chaque application fonctionne sur tous les écrans où elle peut s'afficher : du petit téléphone
+    statement "Chaque interface qu'un projet livre, d'une application ou d'une bibliothèque, fonctionne sur tous les
+               écrans où elle peut s'afficher : du petit téléphone
                à la télévision, en portrait comme en paysage, au toucher, à la souris, au clavier ou à la télécommande,
                avec un texte agrandi"
     source organizational
   }
 
   constraint "Accessibilité" {
-    statement "Chaque application est perceptible et utilisable par tous, y compris avec un liseur d'écran, au clavier,
+    statement "Chaque interface qu'un projet livre, d'une application ou d'une bibliothèque, est perceptible et
+               utilisable par tous, y compris avec un liseur d'écran, au clavier,
                avec une vue, une audition, une motricité ou une attention réduites. Référence : WCAG 2.2, niveau AA"
     source organizational
   }
@@ -268,7 +312,7 @@ product "Politiques de l'organisation" {
   constraint "Testabilité" {
     statement "Chaque application se teste sans risque pour les utilisateurs réels : environnement la (local acceptance) séparé de la production,
                données synthétiques, aucun envoi réel, services externes simulables, horloge et seuils réglables.
-               La stratégie de test relève des règles de développement"
+               La stratégie de test est la contrainte « Stratégie de test »"
     source organizational
   }
 
@@ -278,9 +322,16 @@ product "Politiques de l'organisation" {
     source organizational
   }
 
+  constraint "Chaîne de livraison vérifiée" {
+    statement "Chaque projet ne livre, en déployant une application en production ou en publiant une version d'une
+               bibliothèque, que par sa chaîne automatisée, une version testée et déjà essayée, sans dépendance
+               inutile ni vulnérable, sans secret, et sans ressource dont la licence ne le permet pas"
+    source organizational
+  }
+
   constraint "Chaîne de déploiement vérifiée" {
-    statement "Chaque application n'est déployée que par une chaîne automatisée qui, à chaque version, vérifie
-               ce que le socle exige (tests, contenu livré, dépendances, accessibilité, sobriété), passe par l'environnement la
+    statement "En plus de la chaîne de livraison, la chaîne de déploiement de chaque application vérifie à chaque
+               version ses fichiers déployés, son accessibilité, sa sobriété et ses liens, passe par l'environnement la
                avant la production, et publie ses mesures sur la page « Performances ». Les outils relèvent de
                la liaison technique de chaque application"
     source organizational
@@ -295,16 +346,16 @@ product "Politiques de l'organisation" {
 
   constraint "Exploitation" {
     statement "Chaque application est disponible, sauvegardée, hébergée dans l'Union européenne pour ses données personnelles,
-               et n'utilise que des données dont la licence permet l'usage qu'elle en fait"
+               et n'utilise que des sources de données dont la licence permet l'usage qu'elle en fait"
     source organizational
   }
 
   constraint "Dépendances à jour" {
     statement "Chaque projet tient ses dépendances à jour, par petites mises à jour régulières plutôt que par rattrapage :
                chaque semaine, et aussitôt pour un correctif de sécurité ; une version externe n'est adoptée que quelques
-               jours après sa publication. Une mise à jour n'est fusionnée, sans relecture, qu'après avoir passé les
-               contrôles de la chaîne, qu'elle ne peut pas modifier ; dans une application, elle passe par
-               l'environnement la comme tout autre changement. Le projet ne déclare que les dépendances qu'il utilise"
+               jours après sa publication. Une mise à jour est fusionnée sans relecture sur la branche
+               d'intégration du projet, seulement après avoir passé les contrôles de la chaîne, qu'elle ne peut pas
+               modifier, puis livrée comme tout autre changement. Le projet ne déclare que les dépendances qu'il utilise"
     source technical
   }
 
@@ -315,22 +366,37 @@ product "Politiques de l'organisation" {
     source technical
   }
 
+  constraint "Stratégie de test" {
+    statement "Chaque projet choisit le genre de test d'une exigence d'après ses specs, pas au cas par cas : ce qui vaut
+               pour toute entrée se vérifie sur des entrées générées, un cas précis par un exemple. Chaque test cite
+               l'exigence qu'il vérifie"
+    source organizational
+  }
+
   constraint "Licence déclarée" {
     statement "Chaque projet déclare à la racine de son dépôt la licence sous laquelle il est distribué"
     source contractual
   }
 
+  constraint "Conformité au socle" {
+    statement "Chaque projet respecte chaque exigence du socle qui s'applique à lui, présente ou à venir, sauf celles
+               qu'une de ses dérogations écarte, et tient à jour, exigence par exigence, ce qu'il en tient"
+    source organizational
+  }
+
   constraint "Bibliothèques réutilisables" {
     statement "Une bibliothèque écrit une fois son code indépendant de la technologie, se comporte de même et se teste
                sur chaque plateforme qu'elle cible, est appelée par le projet sans lui imposer sa structure, ne garde
-               aucun état propre et valide ses paramètres à la construction"
+               aucun état propre, valide ses paramètres à la construction et publie la documentation de son API à chaque
+               version"
     source organizational
   }
 
   constraint "Versions éprouvées par les consommateurs" {
     statement "Les projets de l'organisation suivent la branche main de leurs bibliothèques, et ne la reprennent qu'une
                fois leurs propres contrôles réussis : un commit de bibliothèque n'a d'effet qu'éprouvé par eux. Il ne
-               devient version candidate, puis version, la seule que suivent les autres utilisateurs, qu'ensuite"
+               devient version candidate, puis version, la seule que suivent les autres utilisateurs, qu'ensuite ; une
+               version publiée ne change jamais"
     source organizational
   }
 

@@ -1,0 +1,254 @@
+// Inclut : socle_depot.sysreq
+// Socle des interfaces — exigences de toute interface qu'un projet livre, bibliothèque ou application, quelle que
+// soit la technologie (web, application mobile ou de bureau).
+// « L'interface du projet » désigne les écrans, pages et composants d'interface que le projet livre : ceux d'une
+// application, ou ceux qu'une bibliothèque fournit pour être montés par d'autres.
+// Complété selon la technologie par socle_web.sysreq et socle_installee.sysreq. Le socle ne cite aucun projet.
+// Contextes : Affichage (AFF), Accessibilité (ACC). Le choix du mode clair, sombre ou automatique (REQ-AFF-001 et
+// 002), propre à une application : socle_application.sysreq.
+
+// -----------------------------------------------------------------------------
+// Affichage — modes clair et sombre, tous types d'écrans et de pointeurs
+// -----------------------------------------------------------------------------
+
+requirements "Affichage" scoped-to Affichage {
+  prd-source "organisation.prd"
+
+  REQ-AFF-003 "Lisibilité des modes clair et sombre" : ubiquitous
+    source "AC-901-04"
+    :: "Accessibilité : un mode sombre mal contrasté est illisible (WCAG 2.2, critère 1.4.3, niveau AA)"
+    "L'interface du projet doit garantir dans les modes clair et sombre un rapport de contraste d'au moins 4,5:1
+     entre le texte courant et son fond."
+    priority should
+
+  REQ-AFF-007 "Toutes largeurs d'écran" : ubiquitous
+    source "Constraint: Tous types d'écrans"
+    :: "Du petit téléphone à l'écran de télévision, sans version séparée ; 320 pixels indépendants
+        de la densité (pixels CSS sur le web) est la largeur de référence de WCAG 2.2, critère 1.4.10"
+    "L'interface du projet doit rester entièrement utilisable, sans défilement horizontal, sur toute largeur
+     d'affichage à partir de 320 pixels indépendants de la densité."
+    priority must
+
+  REQ-AFF-008 "Portrait et paysage" : ubiquitous
+    source "Constraint: Tous types d'écrans"
+    :: "Téléphone tenu en main, tablette posée, écran fixé au mur : aucune orientation n'est imposée
+        (WCAG 2.2, critère 1.3.4)"
+    "L'interface du projet doit rester entièrement utilisable en orientation portrait comme en orientation paysage."
+    priority must
+
+  REQ-AFF-009 "Utilisation sans pointeur" : ubiquitous
+    source "Constraint: Tous types d'écrans"
+    :: "Clavier, lecteur d'écran, touches directionnelles d'une télécommande ou d'une manette :
+        pas de souris ni d'écran tactile (WCAG 2.2, critères 2.1.1 et 2.4.7)"
+    "L'interface du projet doit rendre toutes ses fonctions utilisables au clavier seul ou aux touches directionnelles,
+     en signalant visiblement l'élément actif."
+    priority must
+
+  REQ-AFF-010 "Pas de fonction réservée au survol" : ubiquitous
+    source "Constraint: Tous types d'écrans"
+    :: "Un écran tactile ou une télécommande ne savent pas « survoler » : ce qui n'apparaît qu'au survol
+        de la souris leur est inaccessible"
+    "L'interface du projet ne doit réserver aucune fonction ni aucune information au survol d'un élément par un pointeur."
+    priority must
+
+  REQ-AFF-011 "Taille des cibles" : ubiquitous
+    source "Constraint: Tous types d'écrans"
+    :: "Un doigt est moins précis qu'une souris (WCAG 2.2, critère 2.5.8, niveau AA)"
+    "L'interface du projet doit donner à chaque élément activable une zone d'au moins 24 × 24 pixels
+     indépendants de la densité."
+    priority should
+
+  REQ-AFF-012 "Agrandissement du texte" : ubiquitous
+    source "Constraint: Tous types d'écrans"
+    :: "Vue faible, écran lu de loin (télévision) : le réglage de taille du texte de l'appareil
+        doit être respecté (WCAG 2.2, critère 1.4.4)"
+    "L'interface du projet doit rester entièrement utilisable, sans perte de contenu ni de fonction, avec un texte
+     agrandi jusqu'à 200 % par les réglages de l'appareil ou du navigateur."
+    priority should
+
+  REQ-AFF-013 "Mise en page stable au chargement" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "Un contenu qui se déplace pendant le chargement fait perdre la ligne en cours de lecture et cliquer à côté,
+        surtout avec une attention ou une motricité réduites. Le cas le plus visible : un rechargement rend
+        la position de défilement, puis chaque image sans place réservée au-dessus repousse le texte.
+        Sur le web : attributs width et height des images et vidéos (ou aspect-ratio en CSS), hauteur donnée aux cadres ;
+        décalage cumulé de la mise en page (CLS) visé sous 0,1"
+    "L'interface du projet doit réserver, avant leur chargement, la place de chaque image, vidéo et cadre intégré
+     de ses écrans, de sorte que le contenu déjà affiché ne se déplace pas quand ils arrivent."
+    priority should
+
+  REQ-AFF-014 "Police stable à l'affichage" : unwanted
+    depends-on REQ-AFF-013
+    source "Constraint: Accessibilité"
+    :: "Une police qui arrive après le premier affichage change la forme et la longueur des lignes : le texte saute.
+        Le moyen sur le web : précharger les polices du premier affichage et les déclarer en font-display: optional ;
+        si la police manque au premier affichage, la police de secours reste jusqu'à la page suivante"
+    "Si une police n'est pas encore chargée quand un texte s'affiche, alors l'interface du projet ne doit pas remplacer
+     ensuite la police de ce texte tant qu'il reste affiché."
+    priority should
+}
+
+// -----------------------------------------------------------------------------
+// Accessibilité — perceptible et utilisable par tous
+// -----------------------------------------------------------------------------
+// Référence : WCAG 2.2. Contraste du texte, largeurs, clavier, cibles et agrandissement : REQ-AFF-003 et 007 à 012.
+// Spécificités : socle_web.sysreq et socle_application_web.sysreq (REQ-WAC), socle_installee.sysreq (REQ-INS-006 à 008). Les e-mails et la
+// déclaration d'accessibilité d'une application : socle_application.sysreq (REQ-ACC-020 et 021).
+
+requirements "Accessibilité" scoped-to Accessibilite {
+  prd-source "organisation.prd"
+
+  REQ-ACC-001 "Niveau d'accessibilité" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "Référence commune ; le RGAA français s'appuie sur WCAG. Les exigences dérivées précisent les points
+        les plus sensibles, un audit vérifie l'ensemble"
+    "L'interface du projet doit satisfaire tous les critères de niveaux A et AA de WCAG 2.2 qui s'appliquent à elle."
+    priority must
+    decomposed-into {
+      REQ-AFF-003
+      REQ-AFF-007
+      REQ-AFF-008
+      REQ-AFF-009
+      REQ-AFF-010
+      REQ-AFF-011
+      REQ-AFF-012
+      REQ-ACC-002
+      REQ-ACC-003
+      REQ-ACC-004
+      REQ-ACC-005
+      REQ-ACC-006
+      REQ-ACC-007
+      REQ-ACC-008
+      REQ-ACC-009
+      REQ-ACC-010
+      REQ-ACC-011
+      REQ-ACC-012
+      REQ-ACC-013
+      REQ-ACC-014
+      REQ-ACC-015
+      REQ-ACC-016
+      REQ-ACC-017
+    }
+
+  REQ-ACC-002 "Contraste des éléments non textuels" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 1.4.11 ; complète REQ-AFF-003, qui porte sur le texte"
+    "L'interface du projet doit garantir un rapport de contraste d'au moins 3:1 entre les éléments graphiques utiles
+     (icônes, bords de champs, indicateur de l'élément actif) et ce qui les entoure."
+    priority must
+
+  REQ-ACC-003 "Pas d'information par la couleur seule" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 1.4.1 ; daltonisme, impression en noir et blanc"
+    "L'interface du projet ne doit transmettre aucune information par la couleur seule."
+    priority must
+
+  REQ-ACC-004 "Alternative textuelle" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 1.1.1 ; un liseur d'écran lit l'alternative de l'image utile et ignore l'image décorative"
+    "L'interface du projet doit fournir une alternative textuelle à chaque image ou icône porteuse d'information
+     et faire ignorer les autres par les liseurs d'écran."
+    priority must
+
+  REQ-ACC-005 "Nom, rôle et état des éléments" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 4.1.2 ; un liseur d'écran doit annoncer « bouton, envie, activé » et pas seulement « bouton »"
+    "L'interface du projet doit exposer aux technologies d'assistance le nom, le rôle et l'état de chaque élément interactif."
+    priority must
+
+  REQ-ACC-006 "Annonce des changements" : event-driven
+    source "Constraint: Accessibilité"
+    :: "WCAG 4.1.3 ; confirmation, erreur ou mise à jour d'une liste, invisibles à qui ne voit pas l'écran"
+    "Quand un message d'état apparaît sans changement d'écran, l'interface du projet doit l'annoncer aux technologies
+     d'assistance sans déplacer l'élément actif."
+    priority must
+
+  REQ-ACC-007 "Ordre de lecture et de parcours" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 1.3.2 et 2.4.3"
+    "L'interface du projet doit présenter son contenu aux technologies d'assistance et au clavier dans un ordre
+     qui en préserve le sens."
+    priority must
+
+  REQ-ACC-008 "Structure exposée" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 1.3.1 ; permet de se déplacer de titre en titre ou de zone en zone"
+    "L'interface du projet doit exposer aux technologies d'assistance les titres, listes, tableaux et zones
+     de chacun de ses écrans."
+    priority must
+
+  REQ-ACC-009 "Étiquette des champs" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 3.3.2 ; un texte qui disparaît à la saisie ne suffit pas"
+    "L'interface du projet doit associer à chaque champ de saisie une étiquette visible en permanence."
+    priority must
+
+  REQ-ACC-010 "Erreurs de saisie" : unwanted
+    source "Constraint: Accessibilité"
+    :: "WCAG 3.3.1 et 3.3.3"
+    "Si une saisie est refusée, alors l'interface du projet doit indiquer par un texte le champ concerné, la raison
+     et, si elle est connue, la correction attendue."
+    priority must
+
+  REQ-ACC-011 "Langue déclarée" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 3.1.1 et 3.1.2 ; un liseur d'écran choisit sa prononciation d'après la langue"
+    "L'interface du projet doit déclarer la langue de chaque écran et celle de chaque passage écrit dans une autre langue."
+    priority must
+
+  REQ-ACC-012 "Pas de clignotement dangereux" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 2.3.1 ; risque de crise d'épilepsie"
+    "L'interface du projet ne doit afficher aucun contenu qui clignote plus de trois fois par seconde."
+    priority must
+
+  REQ-ACC-013 "Espacement du texte" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 1.4.12 ; utile aux personnes dyslexiques. Interligne 1,5, paragraphes 2, lettres 0,12 et mots 0,16 fois
+        la taille du texte. Ne vaut que là où l'utilisateur peut régler ces espacements"
+    "L'interface du projet doit rester utilisable sans perte de contenu quand l'utilisateur augmente les espacements
+     du texte jusqu'aux valeurs de WCAG 1.4.12."
+    priority must
+
+  REQ-ACC-014 "Gestes simples" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 2.5.1 et 2.5.7 ; tremblements, commande par contacteur"
+    "L'interface du projet doit offrir, pour toute fonction qui utilise un glisser ou un geste à plusieurs doigts,
+     une solution par simple appui."
+    priority must
+
+  REQ-ACC-015 "Authentification accessible" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "WCAG 3.3.8 ; une preuve calculée automatiquement par l'appareil (REQ-SEC-018) n'est pas un test"
+    "L'interface du projet ne doit exiger pour se connecter aucune épreuve de mémoire, de transcription ou d'énigme
+     sans solution de remplacement."
+    priority must
+
+  REQ-ACC-016 "Temps limité" : unwanted
+    source "Constraint: Accessibilité"
+    :: "WCAG 2.2.1 ; hors limites de sécurité indispensables, comme l'expiration d'un lien de connexion"
+    "Si une action de l'utilisateur est limitée dans le temps, alors l'interface du projet doit lui permettre
+     de prolonger ce délai avant son expiration."
+    priority must
+
+  REQ-ACC-017 "Médias" : optional
+    source "Constraint: Accessibilité"
+    :: "WCAG 1.2.2 et 1.2.5 ; les médias des services tiers relèvent de leur fournisseur"
+    "Là où l'interface du projet diffuse ses propres vidéos, elle doit fournir des sous-titres
+     et une audiodescription."
+    priority must
+
+  REQ-ACC-018 "Animations réduites" : state-driven
+    source "Constraint: Accessibilité"
+    :: "Vertiges, troubles de l'attention ; va au-delà du niveau AA (WCAG 2.3.3, AAA)"
+    "Tant que l'appareil demande de réduire les animations, l'interface du projet ne doit afficher aucune animation
+     de mouvement non essentielle."
+    priority should
+
+  REQ-ACC-019 "Mise en forme lisible" : ubiquitous
+    source "Constraint: Accessibilité"
+    :: "Lignes longues et texte justifié gênent la lecture ; va au-delà du niveau AA (WCAG 1.4.8, AAA)"
+    "L'interface du projet doit afficher ses textes longs non justifiés, sur 80 caractères par ligne au plus
+     et avec un interligne d'au moins 1,5."
+    priority should
+}

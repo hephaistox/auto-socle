@@ -1,0 +1,47 @@
+// Inclut : socle_bibliotheque.sysreq, socle_web.sysreq
+// Socle des bibliothèques web — exigences d'une bibliothèque qui livre du code web, des composants que des
+// applications montent dans leurs pages.
+// « La bibliothèque » désigne la bibliothèque qui adopte ce socle. Ce qui vaut pour tout code web, le sien compris :
+// socle_web.sysreq. Le socle ne cite aucun projet.
+// Contextes : Composants livrés (SWB-021), Catalogue des composants (BWB).
+
+// -----------------------------------------------------------------------------
+// Composants livrés — prêts à monter, vérifiés chez la bibliothèque
+// -----------------------------------------------------------------------------
+
+requirements "Composants livrés" scoped-to ComposantsLivres {
+  prd-source "organisation.prd"
+
+  REQ-SWB-021 "Composant livré à d'autres projets" : ubiquitous
+    depends-on REQ-SWB-005
+    source "Constraint: Sécurité ; Constraint: Accessibilité"
+    :: "Un composant monté par une application sans qu'elle le construise (un démonstrateur, un widget d'une
+        bibliothèque) devient une partie de ses pages : ses défauts sont les siens. Il s'impose donc les règles de
+        l'application qui l'accueille (socle_interface.sysreq, ce fichier) et les vérifie par ses propres tests, en
+        chargeant ses fichiers sous la politique de sécurité du contenu de REQ-SWB-005 : une violation se découvre chez
+        lui, pas après l'intégration. L'application l'intègre selon REQ-SWB-020"
+    "La bibliothèque doit livrer chaque composant web destiné à être monté par une application en fichiers prêts à
+     servir, publiés à une version nommée téléchargeable sans jeton, qui fonctionnent sous la politique de sécurité du
+     contenu de REQ-SWB-005, et le vérifier par ses tests sous cette politique."
+    priority must
+}
+
+// -----------------------------------------------------------------------------
+// Catalogue des composants — chaque fonctionnalité visible sans application cliente
+// -----------------------------------------------------------------------------
+// L'outil (devcards, Storybook, Portfolio…) se choisit dans la liaison technique de chaque bibliothèque.
+
+requirements "Catalogue des composants" scoped-to CatalogueComposants {
+  prd-source "organisation.prd"
+
+  REQ-BWB-001 "Chaque fonctionnalité visible dans un catalogue" : ubiquitous
+    depends-on REQ-BIB-003
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Une fonctionnalité web qu'on ne voit qu'une fois montée dans une application se développe et se relit à
+        l'aveugle : un catalogue de démonstration, comme devcards, montre chaque composant seul, dans ses états
+        (vide, chargé, en erreur, clair et sombre…), à qui développe la bibliothèque comme à qui l'adopte. La chaîne
+        le construit à chaque changement, pour qu'il ne prenne pas de retard sur le code"
+    "La bibliothèque doit montrer chacune de ses fonctionnalités web, dans chacun de ses états significatifs, dans un
+     catalogue de démonstration que sa chaîne d'intégration construit et qui s'ouvre sans application cliente."
+    priority must
+}
