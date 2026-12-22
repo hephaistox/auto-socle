@@ -178,11 +178,15 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
     priority must
 
   REQ-MAJ-004 "Failles cherchées à chaque changement" : event-driven
+    depends-on REQ-SEC-014
     source "Constraint: Sécurité"
     :: "Une dépendance vulnérable se voit dès qu'elle entre, pas seulement à la livraison : REQ-CHD-003 refait la
-        recherche sur ce qui va être livré, avec les vulnérabilités publiées ce jour-là"
+        recherche sur ce qui va être livré, avec les vulnérabilités publiées ce jour-là. Celle d'un outil de
+        développement, de test ou de la chaîne n'atteint aucun utilisateur : elle est signalée et corrigée par la mise à
+        jour (REQ-MAJ-003), sans arrêter le projet. Une alerte écartée après examen (REQ-SEC-014) ne fait pas échouer"
     "Quand un changement est poussé, la chaîne d'intégration du projet doit chercher les vulnérabilités publiées de
-     gravité critique ou haute de chacune de ses dépendances, et échouer si elle en trouve une."
+     gravité critique ou haute de chacune de ses dépendances, transitives et outils compris, échouer si une dépendance
+     livrée en présente une qui n'est pas écartée, et signaler les autres sans échouer."
     priority must
 
   REQ-MAJ-005 "Mise à jour vérifiée avant d'être fusionnée" : unwanted
