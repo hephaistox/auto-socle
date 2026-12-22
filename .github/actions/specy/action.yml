@@ -1,0 +1,26 @@
+name: Specy
+description: Installe specy au commit SPECY_REF de .github/tool-versions.env ; demande l'action « Outils » (REQ-CHD-012)
+runs:
+  using: composite
+  steps:
+    - name: Specy
+      shell: bash
+      # Un téléchargement refusé est réessayé 30 puis 60 s plus tard (REQ-CHD-011)
+      run: |
+        dir="$RUNNER_TEMP/specy"
+        for attempt in 1 2 3; do
+          rm -rf "$dir"
+          git clone -q --filter=blob:none https://github.com/specy-ai/specy.git "$dir" && git -C "$dir" checkout -q "$SPECY_REF" \
+            && (cd "$dir/metamodels/src/langium/specy-domain" && npm ci --no-audit --no-fund) && break
+          [ "$attempt" = 3 ] && exit 1
+          echo "::warning::Specy n'a pas pu être téléchargé, nouvel essai dans $((attempt * 30)) s"
+          sleep $((attempt * 30))
+        done
+        cd "$dir/metamodels/src/langium/specy-domain"
+        npx langium generate
+        node scripts/embed-schemas.mjs
+        npx tsc
+        mkdir -p ~/.local/bin
+        printf '#!/usr/bin/env bash\nexec node "%s" "$@"\n' "$PWD/out/cli/specy.js" > ~/.local/bin/specy
+        chmod +x ~/.local/bin/specy
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"

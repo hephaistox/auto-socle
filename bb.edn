@@ -1,4 +1,4 @@
-{:deps {com.github.hephaistox/auto-build {:git/sha "763ada42ed4de6a042b65097b7e3917f6cb74226"}}
+{:deps {com.github.hephaistox/auto-build {:git/sha "19db652fa39a107259eb52e8f8d75f17527188f1"}}
  :paths ["tools" "test/unit"]
  :tasks
  {deps
@@ -18,6 +18,16 @@
   socle {:doc "Exigences à classer dans specs/socle.edn, avec leur texte et l'entrée à écrire"
          :requires ([registre])
          :task (registre/a-classer)}
+  specifications
+  {:doc "Écrit les modèles du socle en pages web dans target/site, que la chaîne publie"
+   :requires ([auto-build.tasks.specs-site :as specs-site] [auto-build.echo :refer [level1-header]])
+   :task (System/exit (specs-site/specs-site level1-header
+                                             "."
+                                             (current-task)
+                                             {:specs-dir "."
+                                              :target-dir "target/site"
+                                              :site-title "Socle des projets"
+                                              :lang "fr"}))}
   test {:doc "Tests des outils du socle"
         :requires ([clojure.test :as t] [dependances-test] [verifier-test])
         :task (let [{:keys [fail error]} (t/run-tests 'dependances-test 'verifier-test)]

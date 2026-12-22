@@ -23,25 +23,7 @@ jobs:
       - name: Outils
         uses: ./.github/actions/outils
       - name: Specy
-        # Un téléchargement refusé est réessayé 30 puis 60 s plus tard (REQ-CHD-011)
-        run: |
-          dir="$RUNNER_TEMP/specy"
-          for attempt in 1 2 3; do
-            rm -rf "$dir"
-            git clone -q --filter=blob:none https://github.com/specy-ai/specy.git "$dir" && git -C "$dir" checkout -q "$SPECY_REF" \
-              && (cd "$dir/metamodels/src/langium/specy-domain" && npm ci --no-audit --no-fund) && break
-            [ "$attempt" = 3 ] && exit 1
-            echo "::warning::Specy n'a pas pu être téléchargé, nouvel essai dans $((attempt * 30)) s"
-            sleep $((attempt * 30))
-          done
-          cd "$dir/metamodels/src/langium/specy-domain"
-          npx langium generate
-          node scripts/embed-schemas.mjs
-          npx tsc
-          mkdir -p ~/.local/bin
-          printf '#!/usr/bin/env bash\nexec node "%s" "$@"\n' "$PWD/out/cli/specy.js" > ~/.local/bin/specy
-          chmod +x ~/.local/bin/specy
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+        uses: ./.github/actions/specy
       - name: Lint
         run: clj-kondo --lint tools test/unit bb.edn
       - name: Formatage
@@ -53,6 +35,9 @@ jobs:
         run: bb test
       - name: Contrôles du socle
         run: bb verifier
+      - name: Pages des spécifications
+        # Celles que « Publication » mettra en ligne : une page impossible à écrire se voit avant la fusion (REQ-LIV-005)
+        run: bb specifications
       - name: Registre de conformité
         # Mal formé, il fait échouer ; une exigence à classer est signalée (REQ-DPT-004)
         run: bb registre
