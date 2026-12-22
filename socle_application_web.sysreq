@@ -327,6 +327,28 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
     "L'application doit demander au navigateur de n'utiliser que HTTPS pour elle pendant au moins un an."
     priority must
 
+  REQ-SWB-022 "Tous les noms du site mènent au site" : event-driven
+    depends-on REQ-SWB-001, REQ-LAN-004
+    source "Constraint: Sécurité"
+    :: "Un visiteur tape volontiers « www » : un nom que l'hébergeur ne connaît pas, ou sans certificat, affiche une erreur
+        alors que le site fonctionne. REQ-LAN-004 dit où mener ; celle-ci dit que chaque nom doit répondre, en HTTP comme en
+        HTTPS. Les noms se déclarent chez le registraire et chez l'hébergeur, HTTPS s'impose le plus souvent par un réglage de
+        l'hébergeur : ces réglages hors du dépôt relèvent aussi de REQ-CHD-013 (socle_application.sysreq)"
+    "Quand un navigateur lit une page sous un autre nom de domaine de l'application, avec « www » ou sous une autre extension que
+     l'organisation détient, en HTTP ou en HTTPS, l'application doit le mener par des redirections définitives, avec un certificat
+     valide pour chaque nom, à la même page sous le nom de référence en HTTPS."
+    priority must
+
+  REQ-SWB-023 "Noms, redirections et certificats surveillés" : unwanted
+    depends-on REQ-SWB-001, REQ-SWB-022
+    source "Constraint: Exploitation"
+    :: "Un nom retiré, un certificat expiré ou un réglage HTTPS défait chez l'hébergeur ne se voit ni dans le dépôt ni sur
+        la page d'accueil : seule une vérification de l'extérieur, par le service de surveillance de REQ-EXP-008
+        (socle_application.sysreq), le montre"
+    "Si un nom de domaine de l'application ne répond plus en HTTP ou en HTTPS par la redirection attendue, ou si son certificat est
+     près d'expirer, alors le service de surveillance doit alerter l'équipe d'exploitation."
+    priority should
+
   REQ-SWB-003 "Jeton anti-falsification" : unwanted
     source "Constraint: Sécurité"
     :: "Empêcher un autre site de faire agir le navigateur d'un utilisateur connecté à son insu (CSRF) ;
