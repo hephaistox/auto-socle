@@ -1,15 +1,27 @@
 {:deps {com.github.hephaistox/auto-build {:git/sha "95d5cbf24c8c60ffa7425dc4ad9632a7f525a77f"}}
  :paths ["outils"]
  :tasks
- {registre {:doc "Contrôle le registre de conformité du socle à lui-même, sur le dernier commit"
+ {deps
+  {:doc
+   "Met à jour auto-build, les outils de la chaîne et specy ; --security : specy sans attendre 7 jours s'il corrige une faille"
+   :requires ([dependances])
+   :task (dependances/mettre-a-jour *command-line-args*)}
+  deps-check {:doc "auto-build épinglé sur son dernier commit, exigé vers main"
+              :requires ([dependances])
+              :task (dependances/controler *command-line-args*)}
+  failles {:doc "Signale les failles critiques ou hautes des outils"
+           :requires ([dependances])
+           :task (dependances/failles)}
+  registre {:doc "Contrôle le registre de conformité du socle à lui-même, sur le dernier commit"
             :requires ([registre])
             :task (registre/controler)}
   socle {:doc "Exigences à classer dans specs/socle.edn, avec leur texte et l'entrée à écrire"
          :requires ([registre])
          :task (registre/a-classer)}
-  test {:doc "Tests des contrôles du socle"
-        :requires ([verifier-test])
-        :task (verifier-test/lancer)}
+  test {:doc "Tests des outils du socle"
+        :requires ([clojure.test :as t] [dependances-test] [verifier-test])
+        :task (let [{:keys [fail error]} (t/run-tests 'dependances-test 'verifier-test)]
+                (when (pos? (+ fail error)) (System/exit 1)))}
   tidy {:doc "Travail terminé : rien de non commité ni non poussé, ni branche, issue ou PR en trop"
         :requires ([auto-build.tasks.tidy :as tidy] [auto-build.echo :refer [level1-header]])
         :task (System/exit (or (tidy/tidy level1-header "." "main" []) 0))}

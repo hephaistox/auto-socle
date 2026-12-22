@@ -120,5 +120,16 @@ Il signale, sans échouer, une exigence qui dépend (`depends-on`) d'une autre q
 `bb registre` contrôle le registre du socle, par rapport au socle de ce dépôt et non à son `main` : une exigence modifiée
 se voit dès sa branche. `bb socle` donne les entrées à y écrire.
 
-`bb test` teste les contrôles de `bb verifier`, écrits dans `outils/`. La chaîne d'intégration lance les trois à chaque changement
+`bb test` teste ces outils, écrits dans `outils/`. La chaîne d'intégration lance les trois à chaque changement
 poussé, avec le lint et le formatage, et des outils aux versions fixées dans `.github/tool-versions.env`.
+
+## Tenir à jour
+
+La chaîne du socle tient ses outils à jour sans intervention :
+
+- `bb deps` met à jour auto-build, les outils de `.github/tool-versions.env` et specy, chaque lundi ; Dependabot, les
+  étapes tierces des workflows ;
+- `bb failles` cherche les failles publiées des outils, à chaque push et chaque matin. Une faille est signalée sans faire
+  échouer, et lance la mise à jour. Écartée après examen, elle se déclare avec sa raison dans `vulns-ignore.edn` ;
+- `bb deps-check` refuse vers `main` un auto-build qui n'est pas sur son dernier commit : `bb deps` le remet à jour ;
+- une mise à jour vérifiée est fusionnée sur `main` par le workflow « Fusion ».
