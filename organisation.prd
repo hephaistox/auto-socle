@@ -421,6 +421,12 @@ product "Politiques de l'organisation" {
     source organizational
   }
 
+  constraint "État du projet visible" {
+    statement "Le README de chaque projet montre d'un coup d'œil où en est sa chaîne, et mène à sa documentation, au wiki
+               de l'organisation et à l'endroit où l'on en discute"
+    source organizational
+  }
+
   constraint "Conformité au socle" {
     statement "Chaque projet respecte chaque exigence du socle qui s'applique à lui, présente ou à venir, sauf celles
                qu'une de ses dérogations écarte, et tient à jour, exigence par exigence, ce qu'il en tient"
