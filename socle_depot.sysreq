@@ -289,6 +289,18 @@ requirements "Code et dépôt" scoped-to Code {
      en dérogation avec sa raison et l'exigence du projet qui la pose, avec son titre, la date de son classement et l'empreinte du
      texte lu."
     priority must
+
+  REQ-DPT-005 "Dépôt propre en fin de travail" : event-driven
+    source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
+    :: "Ce qui reste en cours s'oublie : une modification non commitée se perd, une branche morte trompe sur ce qui
+        est vivant, une issue ou une pull request ouverte attend une décision, une chaîne rouge cache le prochain
+        échec. Les branches du projet sont sa branche d'intégration et celles qu'il publie (gh-pages). Outil : bb tidy
+        d'auto-build"
+    "Quand un travail est déclaré terminé, le dépôt du projet ne doit avoir aucune modification non commitée, aucun
+     fichier non suivi, aucune remise de côté (stash), aucun commit non poussé, aucune branche autre que celles du
+     projet, ni locale ni sur le dépôt distant, aucune issue ni pull request ouverte, et la dernière exécution de chaque
+     workflow sur sa branche d'intégration doit avoir réussi."
+    priority should
 }
 
 // -----------------------------------------------------------------------------

@@ -234,6 +234,15 @@ product "Politiques de l'organisation" {
           AC-911-05 "Une issue unique du projet liste les exigences à classer ; elle se ferme quand il n'y en a plus"
         }
       }
+      US-912 "En tant que mainteneur, je veux vérifier d'une commande qu'un travail est terminé dans mon dépôt, afin de ne
+              laisser derrière moi ni modification oubliée, ni branche morte, ni question ouverte, ni chaîne en échec." {
+        acceptance-criteria {
+          AC-912-01 "Je vois tout ce qui reste en cours : modification non commitée, fichier non suivi, remise de côté,
+                     commit non poussé, branche autre que celles du projet en local ou sur le dépôt distant, issue ou pull
+                     request ouverte, dernière exécution d'un workflow sur la branche d'intégration qui n'a pas réussi"
+          AC-912-02 "Le dépôt n'est déclaré propre que s'il n'y a rien de tout cela"
+        }
+      }
     }
   }
 
@@ -382,6 +391,12 @@ product "Politiques de l'organisation" {
   constraint "Licence déclarée" {
     statement "Chaque projet déclare à la racine de son dépôt la licence sous laquelle il est distribué"
     source contractual
+  }
+
+  constraint "Dépôt propre" {
+    statement "Un travail terminé ne laisse rien en cours dans le dépôt : tout est commité, poussé et intégré, rien
+               n'attend une décision, et la chaîne est verte"
+    source organizational
   }
 
   constraint "Conformité au socle" {
