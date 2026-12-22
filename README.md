@@ -47,11 +47,14 @@ Par exemple :
 
 `socle_depot.sysreq` emploie trois termes que chaque nature de projet précise :
 
-| Terme                    | Application                      | Bibliothèque                                                                                  |
-|--------------------------|----------------------------------|-----------------------------------------------------------------------------------------------|
-| livrer                   | déployer en production           | publier une version, candidate ou non                                                         |
-| sa branche d'intégration | `la`                             | `main`                                                                                        |
-| son étape d'essai        | l'environnement la (REQ-CHD-007) | ses consommateurs internes, puis sa version candidate (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009) |
+| Terme                    | Application                      | Bibliothèque                                                                                  | Socle                                                   |
+|--------------------------|----------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------------|
+| livrer                   | déployer en production           | publier une version, candidate ou non                                                         | fusionner un changement sur `main`                      |
+| sa branche d'intégration | `la`                             | `main`                                                                                        | `main`                                                  |
+| son étape d'essai        | l'environnement la (REQ-CHD-007) | ses consommateurs internes, puis sa version candidate (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009) | la branche du changement, vérifiée par sa chaîne        |
+
+Le socle s'applique à lui-même : il adopte `socle_depot.sysreq`, seul, car il ne livre ni code ni version. Son registre
+est `specs/socle.edn`.
 
 ## Adopter le socle
 
@@ -113,5 +116,8 @@ bibliothèques, de toute interface et de tout code web, et REQ-SWB-021 pour un c
 
 Il signale, sans échouer, une exigence qui dépend (`depends-on`) d'une autre que son fichier n'inclut pas.
 
-`bb test` teste ces contrôles, écrits dans `outils/`. La chaîne d'intégration lance les deux à chaque changement
+`bb registre` contrôle le registre du socle, par rapport au socle de ce dépôt et non à son `main` : une exigence modifiée
+se voit dès sa branche. `bb socle` donne les entrées à y écrire.
+
+`bb test` teste les contrôles de `bb verifier`, écrits dans `outils/`. La chaîne d'intégration lance les trois à chaque changement
 poussé, avec le lint et le formatage, et des outils aux versions fixées dans `.github/tool-versions.env`.
