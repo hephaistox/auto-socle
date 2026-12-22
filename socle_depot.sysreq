@@ -281,22 +281,18 @@ requirements "Code et dépôt" scoped-to Code {
 
   REQ-DPT-007 "Même structure de dossiers dans chaque projet" : ubiquitous
     source "Constraint: Structure commune"
-    :: "On retrouve un fichier sans connaître le projet, et l'on sait en lisant son chemin s'il est livré. Un projet n'a
-        que les dossiers dont il a besoin. Les dossiers :
+    :: "On retrouve un fichier sans connaître le projet, et l'on sait en lisant son chemin s'il est livré, sauf dans
+        env/, où la construction du projet le dit. Un projet n'a que les dossiers dont il a besoin. Les dossiers :
         src/ : le code livré, et lui seul ;
         resources/ : les fichiers livrés avec le code ;
         test/<sorte>/ : les tests, un dossier par sorte (unit, prop, browser…), rangés comme src/ ;
         test/<langage>/ : les tests écrits dans un autre langage que le projet (c, python…), comme les programmes dont
         sont tirées des valeurs de référence, rangés comme ce langage le demande ;
         test/resources/ : les données de test ;
-        env/<environnement>/ : le code et la configuration propres à un environnement de déploiement (dev, la, prod),
-        livrés seulement avec le projet déployé dans cet environnement ;
-        env/<contexte>/ : ce qui sert à lancer le projet hors de tout déploiement (catalogue, démonstration), jamais
-        livré ;
-        env/artefacts/<artefact>/ : ce qui est propre à un artefact que le projet produit en plus de lui-même, comme le
-        jar d'un démonstrateur (env/artefacts/montecarlo) : son code, ses ressources et sa construction, livrés
-        seulement avec cet artefact. L'artefact construit n'est pas rangé là : il va dans le dossier de sortie, hors du
-        dépôt ;
+        env/<nom>/ : ce qui est propre à une façon de construire ou de lancer le projet, code, configuration et
+        ressources, livré seulement avec elle : un environnement où il tourne (prod, la, local), un artefact qu'il
+        produit en plus de lui-même (le jar d'un démonstrateur), un lancement jamais livré (catalogue). Ce qui est
+        construit n'est pas rangé là : il va dans le dossier de sortie, hors du dépôt ;
         specs/ : les modèles Specy et le registre de conformité au socle ;
         docs/ : la documentation et ses images ;
         tools/ : les scripts du projet.
@@ -304,11 +300,10 @@ requirements "Code et dépôt" scoped-to Code {
         Un dossier qu'un outil impose (.github, bench…) garde le nom que cet outil attend"
     "Le projet doit ranger son code livré dans src/, les fichiers livrés avec lui dans resources/, ses tests dans
      test/<sorte>/ avec la même arborescence que src/, ceux écrits dans un autre langage que le sien dans
-     test/<langage>/, ses données de test dans test/resources/, le code et la configuration propres à un environnement
-     de déploiement dans env/<environnement>/, ce qui sert à le lancer dans un autre contexte dans env/<contexte>/, ce
-     qui est propre à un artefact qu'il produit dans env/artefacts/<artefact>/, ses modèles dans specs/, sa documentation
-     dans docs/ et ses scripts dans tools/, et ne doit placer aucun test hors de test/, ni rien livrer de test/, ni
-     livrer d'env/ autre chose que le dossier de l'environnement où il est déployé ou de l'artefact livré."
+     test/<langage>/, ses données de test dans test/resources/, ce qui est propre à une façon de le construire ou de le
+     lancer dans env/<nom>/, ses modèles dans specs/, sa documentation dans docs/ et ses scripts dans tools/, et ne doit
+     placer aucun test hors de test/, ni rien livrer de test/, ni livrer d'env/ autre chose que le dossier de
+     l'environnement où il est déployé ou de l'artefact livré."
     priority should
 
   REQ-DPT-002 "Licence déclarée" : ubiquitous
