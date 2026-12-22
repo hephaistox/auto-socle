@@ -1,0 +1,48 @@
+name: Dépendances
+# Chaque lundi, « bb deps » met à jour auto-build, les outils de la chaîne et specy (REQ-MAJ-001, REQ-MAJ-002), et le
+# propose par une pull request. « Fusion » la fusionne quand « Vérification » a réussi (REQ-MAJ-005, REQ-MAJ-006). Aucun
+# workflow n'est modifié (REQ-MAJ-008) : leurs étapes tierces sont tenues à jour par Dependabot (dependabot.yml).
+on:
+  schedule:
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      security:
+        description: Correctif de sécurité, lancé par « Failles » - specy n'attend pas 7 jours s'il corrige une faille
+        type: boolean
+        default: false
+concurrency:
+  group: dependances
+jobs:
+  proposer:
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Copie du dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Outils
+        uses: ./.github/actions/outils
+      - name: Mise à jour
+        run: bash .github/essayer.sh bb deps ${{ inputs.security && '--security' || '' }}
+      - name: Pull request
+        id: pr
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
+        with:
+          branch: mise-a-jour
+          delete-branch: true
+          add-paths: |
+            bb.edn
+            .github/tool-versions.env
+          commit-message: 'Dépendances : mise à jour'
+          title: 'Dépendances : mise à jour'
+          body: |
+            Proposé par le workflow « Dépendances » (`bb deps`). « Fusion » la fusionne quand « Vérification » a réussi.
+      - name: Vérification
+        # Une pull request ouverte avec le jeton d'un workflow n'en déclenche aucun : elle est lancée à la main
+        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run verification.yml --ref mise-a-jour

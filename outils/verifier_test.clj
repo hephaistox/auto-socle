@@ -2,8 +2,7 @@
   "Chaque contrôle accepte un petit socle correct, et voit l'erreur qu'on y met."
   (:require
    [clojure.string                :as str]
-   [clojure.test                  :as    t
-                                  :refer [deftest is testing]]
+   [clojure.test                  :refer [deftest is testing]]
    [clojure.test.check            :as tc]
    [clojure.test.check.generators :as gen]
    [clojure.test.check.properties :as prop]
@@ -143,9 +142,3 @@
          (sut/readme (remplace "README.md"
                                "| `socle_b.sysreq` | `socle_a.sysreq` |"
                                "| `socle_b.sysreq` | — |"))))))
-
-(defn lancer
-  "Lance les tests ; sort en erreur si un échoue."
-  []
-  (let [{:keys [fail error]} (t/run-tests 'verifier-test)]
-    (when (pos? (+ fail error)) (System/exit 1))))
