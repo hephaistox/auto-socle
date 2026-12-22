@@ -138,9 +138,9 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     :: "Les spécifications tiennent lieu de décisions d'architecture et de pages de documentation : on les lit là où
         on cherche la documentation du projet, telles qu'elles sont pour ce qui est livré, sans les recopier à la
         main. L'endroit et l'outil (pages de la documentation, wiki…) se choisissent dans la liaison technique de
-        chaque projet"
-    "Quand le projet est livré, sa chaîne doit publier ses spécifications, sous une forme lisible sans outil, à
-     l'endroit où l'on cherche sa documentation."
+        chaque projet. Dans un dépôt privé, les spécifications se lisent dans le dépôt, sur la branche livrée"
+    "Quand un projet dont le dépôt est public est livré, sa chaîne doit publier ses spécifications, sous une forme
+     lisible sans outil, à l'endroit où l'on cherche sa documentation."
     priority must
 }
 
