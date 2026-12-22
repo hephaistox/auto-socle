@@ -2,13 +2,11 @@
  :exigences
  {"socle_depot.sysreq"
   {"REQ-CHD-001" {:titre "Livraison par la chaîne seulement"
-                  :statut :ecart
-                  :issue 5
+                  :statut :tenue
                   :le "2026-12-22"
                   :lu "f7e5948b63a2"}
    "REQ-CHD-002" {:titre "Tests réussis avant de livrer"
-                  :statut :ecart
-                  :issue 5
+                  :statut :tenue
                   :le "2026-12-22"
                   :lu "1bbdf77db2cd"}
    "REQ-CHD-003"
@@ -27,8 +25,7 @@
                   :le "2026-12-22"
                   :lu "4bcefec472f7"}
    "REQ-CHD-015" {:titre "Essai avant la livraison"
-                  :statut :ecart
-                  :issue 5
+                  :statut :tenue
                   :le "2026-12-22"
                   :lu "126e4912c93e"}
    "REQ-COD-001" {:titre "Code sans historique des modifications"
