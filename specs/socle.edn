@@ -27,7 +27,7 @@
    "REQ-CHD-015" {:titre "Essai avant la livraison"
                   :statut :tenue
                   :le "2026-12-22"
-                  :lu "126e4912c93e"}
+                  :lu "b9fe6d0c5f66"}
    "REQ-COD-001" {:titre "Code sans historique des modifications"
                   :statut :tenue
                   :le "2026-12-22"

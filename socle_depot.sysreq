@@ -6,11 +6,11 @@
 // Une application l'adopte avec socle_application.sysreq, une bibliothèque avec socle_bibliotheque.sysreq (README.md),
 // qui précisent chacun les trois termes suivants :
 //   « livrer » : mettre une version à disposition de ceux qui l'utilisent — déployer en production une application,
-//                publier une version, candidate ou non, d'une bibliothèque ;
+//                publier une version finale d'une bibliothèque ;
 //   « sa branche d'intégration » : la branche où arrivent les changements validés — la pour une application, main
 //                pour une bibliothèque ;
-//   « son étape d'essai » : là où une version sert avant d'être livrée — l'environnement la d'une application, les
-//                consommateurs internes puis la version candidate d'une bibliothèque.
+//   « son étape d'essai » : là où une version sert avant d'être livrée — l'environnement la d'une application, la
+//                version candidate d'une bibliothèque, éprouvée par ses consommateurs internes.
 // Le socle ne cite aucun projet.
 // Contextes : Chaîne d'intégration (DPT, CHD), Chaîne de livraison (CHD, LIV, SEC, EXP), Mises à jour des
 // dépendances (MAJ), Code et dépôt (COD, DPT, SEC), Stratégie de test (STR).
@@ -99,8 +99,8 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     depends-on REQ-CHD-002
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Versions éprouvées par les consommateurs"
     :: "On n'expose à tous que ce qui a déjà servi quelque part. L'étape d'essai d'une application est son
-        environnement la (REQ-CHD-007) ; celle d'une bibliothèque, ses consommateurs internes puis sa version
-        candidate (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009)"
+        environnement la (REQ-CHD-007) ; celle d'une bibliothèque, sa version candidate, que ses
+        consommateurs internes éprouvent (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009)"
     "La chaîne du projet ne doit livrer qu'une version déjà éprouvée par son étape d'essai, sans modification depuis."
     priority should
 
