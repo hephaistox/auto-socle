@@ -20,7 +20,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: ${{ steps.pages.outputs.page_url || steps.reprise.outputs.page_url }}
     runs-on: ubuntu-24.04
     steps:
       - name: Copie du dépôt
@@ -37,4 +37,15 @@ jobs:
           path: target/site
       - name: Mise en ligne
         id: pages
+        # GitHub ne trouve pas toujours les pages qui viennent d'être envoyées : l'étape est alors reprise (REQ-CHD-011)
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Attente avant la reprise
+        if: steps.pages.outcome == 'failure'
+        run: |
+          echo "::warning::Les pages n'ont pas pu être mises en ligne, nouvel essai dans 30 s"
+          sleep 30
+      - name: Reprise de la mise en ligne
+        id: reprise
+        if: steps.pages.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

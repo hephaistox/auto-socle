@@ -6,6 +6,15 @@ on:
   workflow_run:
     workflows: ['Vérification']
     types: [completed]
+  # Lancée par « Vérification » quand un workflow l'a lancée elle-même : sa fin ne déclenche alors rien
+  workflow_dispatch:
+    inputs:
+      branche:
+        description: Branche de la mise à jour vérifiée
+        required: true
+      sha:
+        description: Commit vérifié
+        required: true
 concurrency:
   # Une fusion à la fois : chacune met les autres propositions en retard
   group: fusion
@@ -13,11 +22,12 @@ jobs:
   fusionner:
     # Le contrôle d'un simple push n'est pas celui que main exige
     if: >-
-      github.event.workflow_run.conclusion == 'success' &&
-      github.event.workflow_run.event != 'push' &&
-      github.event.workflow_run.head_repository.full_name == github.repository &&
-      (startsWith(github.event.workflow_run.head_branch, 'dependabot/') ||
-       github.event.workflow_run.head_branch == 'mise-a-jour')
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'pull_request' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       (startsWith(github.event.workflow_run.head_branch, 'dependabot/') ||
+        github.event.workflow_run.head_branch == 'mise-a-jour'))
     permissions:
       contents: write
       pull-requests: write
@@ -28,8 +38,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          BRANCHE: ${{ github.event.workflow_run.head_branch }}
-          SHA: ${{ github.event.workflow_run.head_sha }}
+          BRANCHE: ${{ inputs.branche || github.event.workflow_run.head_branch }}
+          SHA: ${{ inputs.sha || github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
           # Les propositions ouvertes par un robot : « numéro branche commit »
@@ -55,7 +65,12 @@ jobs:
           pr=$(propositions | awk -v b="$BRANCHE" -v s="$SHA" '$2 == b && $3 == s { print $1 }')
           if [ -z "$pr" ]; then echo "Aucune proposition ouverte sur $BRANCHE à $SHA"; exit 0; fi
           if [ "$(retard "$SHA")" != 0 ]; then actualiser "$pr" "$BRANCHE" "$SHA"; exit 0; fi
-          gh pr merge "$pr" --rebase --delete-branch --match-head-commit "$SHA"
+          # GitHub met un moment à voir le contrôle réussi ; la protection de main refuse la fusion sans lui
+          for essai in 1 2 3; do
+            gh pr merge "$pr" --rebase --delete-branch --match-head-commit "$SHA" && break
+            [ "$essai" = 3 ] && exit 1
+            sleep $((essai * 10))
+          done
           # Une fusion faite avec le jeton d'un workflow n'en déclenche aucun
           gh workflow run verification.yml --ref main
           gh workflow run failles.yml --ref main

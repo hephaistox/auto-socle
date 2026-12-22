@@ -41,3 +41,27 @@ jobs:
       - name: Registre de conformité
         # Mal formé, il fait échouer ; une exigence à classer est signalée (REQ-DPT-004)
         run: bb registre
+  # Pour la proposition d'un robot, vérifiée par un lancement à la main : GitHub ne compte pas ce contrôle pour la pull
+  # request, et sa fin ne déclenche pas « Fusion ». Son résultat est inscrit sur le commit, puis « Fusion » est lancée
+  # (REQ-MAJ-006). Séparé de « socle », qui exécute les outils et ne peut rien écrire ; ne démarre que s'il a réussi.
+  suite:
+    needs: socle
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      (github.ref_name == 'mise-a-jour' || startsWith(github.ref_name, 'dependabot/'))
+    permissions:
+      statuses: write
+      actions: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Inscrire le résultat et lancer « Fusion »
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BRANCHE: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api "repos/$GH_REPO/statuses/$SHA" -f state=success -f context=socle \
+            -f description='« Vérification » a réussi' -f target_url="$LIEN"
+          gh workflow run fusion.yml --ref main -f branche="$BRANCHE" -f sha="$SHA"
