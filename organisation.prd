@@ -243,6 +243,15 @@ product "Politiques de l'organisation" {
           AC-912-02 "Le dépôt n'est déclaré propre que s'il n'y a rien de tout cela"
         }
       }
+      US-913 "En tant que mainteneur, je veux partir de ce que les bibliothèques de l'organisation proposent, afin de ne pas
+              écrire ni corriger deux fois la même fonction." {
+        acceptance-criteria {
+          AC-913-01 "Une fonction qu'une bibliothèque de l'organisation propose, et qui est conforme, est utilisée telle quelle"
+          AC-913-02 "Une fonction qui ne convient qu'en partie est amendée dans sa bibliothèque, pas contournée dans le projet"
+          AC-913-03 "Une fonction qui n'existe pas et servirait à d'autres projets est écrite dans la bibliothèque dont elle relève"
+          AC-913-04 "Une version locale n'existe qu'en dernier recours, et une issue dit pourquoi et où la porter"
+        }
+      }
     }
   }
 
@@ -391,6 +400,12 @@ product "Politiques de l'organisation" {
   constraint "Licence déclarée" {
     statement "Chaque projet déclare à la racine de son dépôt la licence sous laquelle il est distribué"
     source contractual
+  }
+
+  constraint "Réutilisation d'abord" {
+    statement "Tout projet, application ou bibliothèque, utilise d'abord ce que les bibliothèques de l'organisation proposent, les
+               amende ou les complète au besoin, et n'écrit une version locale qu'en dernier recours"
+    source organizational
   }
 
   constraint "Dépôt propre" {

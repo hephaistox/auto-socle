@@ -259,6 +259,18 @@ requirements "Code et dépôt" scoped-to Code {
      de ses modifications."
     priority must
 
+  REQ-COD-002 "Bibliothèques de l'organisation d'abord" : event-driven
+    source "AC-913-01 à AC-913-04 ; Constraint: Réutilisation d'abord"
+    :: "Une fonction écrite deux fois diverge : chaque projet corrige la sienne, et les utilisateurs voient deux
+        comportements. S'applique à une application comme à une bibliothèque qui en utilise une autre. L'ordre va de ce qui coûte le moins à
+        l'organisation à ce qui lui coûte le plus ; « conforme » veut dire qui tient les exigences du projet, socle compris. Une version locale
+        n'est pas une dérogation : c'est un reste à reprendre, que son issue empêche d'oublier"
+    "Quand un projet a besoin d'une fonction, il doit retenir la première de ces solutions qui convient : utiliser celle
+     qu'une bibliothèque de l'organisation propose, si elle est conforme ; sinon faire amender cette fonction dans sa bibliothèque ;
+     sinon en ajouter une nouvelle dans la bibliothèque de l'organisation dont elle relève ; et, en dernier recours seulement, l'écrire
+     dans le projet, avec une issue qui dit pourquoi et vers quelle bibliothèque la porter."
+    priority must
+
   REQ-DPT-002 "Licence déclarée" : ubiquitous
     source "Constraint: Licence déclarée"
     :: "Sans licence, personne ne peut réutiliser le projet ; une bibliothèque doit dire sous quelles conditions ses
