@@ -415,6 +415,12 @@ product "Politiques de l'organisation" {
     source organizational
   }
 
+  constraint "Structure commune" {
+    statement "Chaque projet range son code, ses tests, ses environnements, ses modèles et ses scripts dans les mêmes
+               dossiers : on retrouve un fichier sans connaître le projet, et son chemin dit s'il est livré"
+    source organizational
+  }
+
   constraint "Conformité au socle" {
     statement "Chaque projet respecte chaque exigence du socle qui s'applique à lui, présente ou à venir, sauf celles
                qu'une de ses dérogations écarte, et tient à jour, exigence par exigence, ce qu'il en tient"

@@ -279,6 +279,26 @@ requirements "Code et dépôt" scoped-to Code {
      dans le projet, avec une issue qui dit pourquoi et vers quelle bibliothèque la porter."
     priority must
 
+  REQ-DPT-007 "Même structure de dossiers dans chaque projet" : ubiquitous
+    source "Constraint: Structure commune"
+    :: "On retrouve un fichier sans connaître le projet, et l'on sait en lisant son chemin s'il est livré. Un projet n'a
+        que les dossiers dont il a besoin. Les dossiers :
+        src/ : le code livré, et lui seul ;
+        resources/ : les fichiers livrés avec le code ;
+        test/<sorte>/ : les tests, un dossier par sorte (unit, prop, browser…), rangés comme src/ ;
+        test/resources/ : les données de test ;
+        env/<nom>/ : ce qui sert à lancer le projet dans un contexte (dev, catalogue, démonstration) ;
+        specs/ : les modèles Specy et le registre de conformité au socle ;
+        docs/ : la documentation et ses images ;
+        tools/ : les scripts du projet.
+        Le découpage à l'intérieur de src/ (par plateforme, par exemple) se choisit dans la liaison technique du projet.
+        Un dossier qu'un outil impose (.github, bench…) garde le nom que cet outil attend"
+    "Le projet doit ranger son code livré dans src/, les fichiers livrés avec lui dans resources/, ses tests dans
+     test/<sorte>/ avec la même arborescence que src/, ses données de test dans test/resources/, ce qui sert à le lancer
+     dans un contexte dans env/<nom>/, ses modèles dans specs/, sa documentation dans docs/ et ses scripts dans tools/,
+     et ne doit placer aucun test hors de test/, ni rien de livré dans test/ ou env/."
+    priority should
+
   REQ-DPT-002 "Licence déclarée" : ubiquitous
     source "Constraint: Licence déclarée"
     :: "Sans licence, personne ne peut réutiliser le projet ; une bibliothèque doit dire sous quelles conditions ses
