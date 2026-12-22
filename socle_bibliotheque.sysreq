@@ -6,9 +6,10 @@
 // S'ajoute à socle_depot.sysreq. Une bibliothèque qui livre du code web adopte socle_bibliotheque_web.sysreq ;
 // une autre interface, socle_installee.sysreq ou socle_interface.sysreq (README.md). Le socle ne cite aucun projet.
 // Contextes : Conception d'une bibliothèque (BIB-001 à 005), Consommateurs et versions (BIB-006, 008 à 012).
-// Pour une bibliothèque, « livrer » (socle_depot.sysreq) c'est publier une version, candidate ou non ; sa branche
-// d'intégration est la branche main ; son étape d'essai, ses consommateurs internes puis sa version candidate
+// Pour une bibliothèque, « livrer » (socle_depot.sysreq) c'est publier une version finale ; sa branche d'intégration
+// est la branche main ; son étape d'essai, sa version candidate, que ses consommateurs internes éprouvent
 // (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009).
+// L'ordre : dépôt propre, version candidate, validation par tous les consommateurs internes, version finale.
 // Identifiant réservé, à ne pas attribuer : REQ-BIB-007.
 
 // -----------------------------------------------------------------------------
@@ -64,7 +65,7 @@ requirements "Conception d'une bibliothèque" scoped-to ConceptionBibliotheque {
 requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
   prd-source "organisation.prd"
 
-  REQ-BIB-006 "Changement éprouvé par les consommateurs internes" : ubiquitous
+  REQ-BIB-006 "Nouveau commit épinglé par un consommateur interne une fois ses contrôles réussis" : ubiquitous
     depends-on REQ-MAJ-001
     source "Constraint: Versions éprouvées par les consommateurs"
     :: "Un commit sur la branche main de la bibliothèque est sans effet sur ses consommateurs tant que leurs tests,
@@ -73,20 +74,26 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
      n'ont pas réussi sur le nouveau commit de la bibliothèque."
     priority must
 
-  REQ-BIB-008 "Version candidate après les consommateurs internes" : unwanted
-    depends-on REQ-BIB-006, REQ-CHD-015
+  REQ-BIB-008 "Version candidate publiée seulement depuis un dépôt propre" : unwanted
+    depends-on REQ-CHD-001, REQ-DPT-005
     source "Constraint: Versions éprouvées par les consommateurs"
-    :: "Suite de REQ-BIB-006 : un commit validé par tous les consommateurs internes peut devenir version candidate"
-    "Si un consommateur interne de la bibliothèque n'épingle pas sur sa branche main, avec des contrôles réussis, le
-     commit à publier, alors la version candidate de la bibliothèque ne doit pas être publiée."
+    :: "Une version candidate dit que le travail est terminé côté bibliothèque, et qu'il reste à l'éprouver : elle
+        n'attend pas les consommateurs internes, dont la validation est demandée pour la version finale (REQ-BIB-009).
+        La chaîne ne voit que le dépôt distant ; ce qui reste sur un poste relève de REQ-DPT-005"
+    "Si le dépôt distant de la bibliothèque a une branche autre que celles du projet, une issue ou une pull request
+     ouverte, ou un workflow dont la dernière exécution sur sa branche d'intégration n'a pas réussi, publication de
+     version exceptée, alors la version candidate de la bibliothèque ne doit pas être publiée."
     priority should
 
-  REQ-BIB-009 "Version issue d'une version candidate" : unwanted
-    depends-on REQ-BIB-008
+  REQ-BIB-009 "Version finale publiée seulement quand tous les consommateurs internes ont validé sa version candidate" : unwanted
+    depends-on REQ-BIB-006, REQ-BIB-008, REQ-CHD-015
     source "Constraint: Versions éprouvées par les consommateurs"
-    :: "Les consommateurs externes suivent les versions publiées, pas main"
-    "Si le commit à publier comme version n'est pas celui d'une version candidate publiée, alors la version de la
-     bibliothèque ne doit pas être publiée."
+    :: "Les consommateurs externes suivent les versions publiées, pas main. La version finale est le commit de la
+        version candidate, sans modification : un commit arrivé depuis sur la branche d'intégration, que les
+        consommateurs internes épinglent à sa place, demande une nouvelle version candidate"
+    "Si le commit à publier comme version finale n'est pas celui d'une version candidate publiée, ou si un
+     consommateur interne de la bibliothèque ne l'épingle pas sur sa branche d'intégration, avec des contrôles réussis,
+     alors la version finale de la bibliothèque ne doit pas être publiée."
     priority should
 
   REQ-BIB-010 "Version égale à un commit validé" : unwanted
@@ -94,8 +101,9 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
     source "Constraint: Versions éprouvées par les consommateurs"
     :: "Ce qu'une version contient doit se retrouver exactement dans le dépôt, et avoir été vérifié : rien qui n'existe
         que sur un poste, rien qui n'ait pas réussi la chaîne"
-    "Si le commit à publier comme version n'est pas sur la branche d'intégration du dépôt distant de la bibliothèque,
-     ou si la chaîne d'intégration n'a pas réussi sur lui, alors la version ne doit pas être publiée."
+    "Si le commit à publier comme version, candidate ou finale, n'est pas sur la branche d'intégration du dépôt
+     distant de la bibliothèque, ou si la chaîne d'intégration n'a pas réussi sur lui, alors la version ne doit pas être
+     publiée."
     priority must
 
   REQ-BIB-011 "Version publiée immuable" : ubiquitous

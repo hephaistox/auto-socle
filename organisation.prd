@@ -431,9 +431,10 @@ product "Politiques de l'organisation" {
 
   constraint "Versions éprouvées par les consommateurs" {
     statement "Les projets de l'organisation suivent la branche main de leurs bibliothèques, et ne la reprennent qu'une
-               fois leurs propres contrôles réussis : un commit de bibliothèque n'a d'effet qu'éprouvé par eux. Il ne
-               devient version candidate, puis version, la seule que suivent les autres utilisateurs, qu'ensuite ; une
-               version publiée ne change jamais"
+               fois leurs propres contrôles réussis : un commit de bibliothèque n'a d'effet qu'éprouvé par eux. Il
+               devient version candidate quand le dépôt de la bibliothèque est propre, puis version finale, la seule
+               que suivent les autres utilisateurs, quand tous ces projets l'ont validé ; une version publiée ne change
+               jamais"
     source organizational
   }
 

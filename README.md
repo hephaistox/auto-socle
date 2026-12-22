@@ -47,11 +47,11 @@ Par exemple :
 
 `socle_depot.sysreq` emploie trois termes que chaque nature de projet précise :
 
-| Terme                    | Application                      | Bibliothèque                                                                                  | Socle                                                   |
-|--------------------------|----------------------------------|-----------------------------------------------------------------------------------------------|---------------------------------------------------------|
-| livrer                   | déployer en production           | publier une version, candidate ou non                                                         | fusionner un changement sur `main`                      |
-| sa branche d'intégration | `la`                             | `main`                                                                                        | `main`                                                  |
-| son étape d'essai        | l'environnement la (REQ-CHD-007) | ses consommateurs internes, puis sa version candidate (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009) | la branche du changement, vérifiée par sa chaîne        |
+| Terme                    | Application                      | Bibliothèque                                                                                          | Socle                                            |
+|--------------------------|----------------------------------|-------------------------------------------------------------------------------------------------------|--------------------------------------------------|
+| livrer                   | déployer en production           | publier une version finale                                                                            | fusionner un changement sur `main`               |
+| sa branche d'intégration | `la`                             | `main`                                                                                                | `main`                                           |
+| son étape d'essai        | l'environnement la (REQ-CHD-007) | sa version candidate, éprouvée par ses consommateurs internes (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009) | la branche du changement, vérifiée par sa chaîne |
 
 Le socle s'applique à lui-même : il adopte `socle_depot.sysreq`, seul, car il ne livre ni code ni version. Son registre
 est `specs/socle.edn`.
