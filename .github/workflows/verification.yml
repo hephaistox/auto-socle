@@ -16,8 +16,26 @@ jobs:
     steps:
       - name: Copie du dépôt
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Le registre date chaque exigence d'après l'historique
+          fetch-depth: 0
       - name: Versions des outils
         run: grep -E '^[A-Z0-9_]+=' .github/tool-versions.env >> "$GITHUB_ENV"
+      - name: Cache des dépendances
+        # Une exécution ne dépend pas de la réponse de GitHub et de Maven Central (REQ-CHD-011)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.gitlibs
+            ~/.deps.clj
+          key: cljdeps-${{ hashFiles('bb.edn') }}
+          restore-keys: cljdeps-
+      - name: Java, pour les dépendances de babashka
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
       - name: Babashka, clj-kondo et zprint
         uses: DeLaGuardo/setup-clojure@904f30e4c15ed93873427f018aac3de830a2f04a # v13.8.0
         with:
@@ -48,11 +66,23 @@ jobs:
           printf '#!/usr/bin/env bash\nexec node "%s" "$@"\n' "$PWD/out/cli/specy.js" > ~/.local/bin/specy
           chmod +x ~/.local/bin/specy
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Dépendances de babashka
+        # Un téléchargement refusé est réessayé 30 puis 60 s plus tard (REQ-CHD-011)
+        run: |
+          for attempt in 1 2 3; do
+            bb prepare && exit 0
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::Les dépendances de babashka n'ont pas pu être téléchargées, nouvel essai dans $((attempt * 30)) s"
+            sleep $((attempt * 30))
+          done
       - name: Lint
         run: clj-kondo --lint outils bb.edn
       - name: Formatage
-        run: zprint '{:search-config? true}' -fc bb.edn outils/*.clj
+        run: zprint '{:search-config? true}' -fc bb.edn specs/socle.edn outils/*.clj
       - name: Tests des contrôles
         run: bb test
       - name: Contrôles du socle
         run: bb verifier
+      - name: Registre de conformité
+        # Mal formé, il fait échouer ; une exigence à classer est signalée (REQ-DPT-004)
+        run: bb registre

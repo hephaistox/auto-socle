@@ -1,9 +1,19 @@
-{:paths ["outils"]
- :tasks {:requires ([verifier])
-         test {:doc "Tests des contrôles du socle"
-               :requires ([verifier-test])
-               :task (verifier-test/lancer)}
-         verifier
-         {:doc
-          "Contrôle le socle : chaque fichier par specy, puis les références d'un fichier à l'autre"
-          :task (verifier/lancer ".")}}}
+{:deps {com.github.hephaistox/auto-build {:git/sha "95d5cbf24c8c60ffa7425dc4ad9632a7f525a77f"}}
+ :paths ["outils"]
+ :tasks
+ {registre {:doc "Contrôle le registre de conformité du socle à lui-même, sur le dernier commit"
+            :requires ([registre])
+            :task (registre/controler)}
+  socle {:doc "Exigences à classer dans specs/socle.edn, avec leur texte et l'entrée à écrire"
+         :requires ([registre])
+         :task (registre/a-classer)}
+  test {:doc "Tests des contrôles du socle"
+        :requires ([verifier-test])
+        :task (verifier-test/lancer)}
+  tidy {:doc "Travail terminé : rien de non commité ni non poussé, ni branche, issue ou PR en trop"
+        :requires ([auto-build.tasks.tidy :as tidy] [auto-build.echo :refer [level1-header]])
+        :task (System/exit (or (tidy/tidy level1-header "." "main" []) 0))}
+  verifier
+  {:doc "Contrôle le socle : chaque fichier par specy, puis les références d'un fichier à l'autre"
+   :requires ([verifier])
+   :task (verifier/lancer ".")}}}

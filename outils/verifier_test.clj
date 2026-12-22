@@ -1,10 +1,13 @@
 (ns verifier-test
   "Chaque contrôle accepte un petit socle correct, et voit l'erreur qu'on y met."
   (:require
-   [clojure.string :as str]
-   [clojure.test   :as    t
-                   :refer [deftest is testing]]
-   [verifier       :as sut]))
+   [clojure.string                :as str]
+   [clojure.test                  :as    t
+                                  :refer [deftest is testing]]
+   [clojure.test.check            :as tc]
+   [clojure.test.check.generators :as gen]
+   [clojure.test.check.properties :as prop]
+   [verifier                      :as sut]))
 
 (defn- exigence
   [id & lignes]
@@ -38,6 +41,53 @@
          (vec (sut/exigences-citees "REQ-SEC-006 à 008, 015,\n//     016"))))
   (is (= ["REQ-SOB-002" "REQ-SOB-005"]
          (vec (sut/exigences-citees "REQ-SOB-002 et 005, 90 jours")))))
+
+(defn- abregee
+  "La liste abrégée des `numeros` croissants : « 001 à 003, 007 et 009 »."
+  [numeros]
+  (let [suites (reduce (fn [acc n]
+                         (if (= n
+                                (some-> (peek acc)
+                                        peek
+                                        inc))
+                           (conj (pop acc) (conj (peek acc) n))
+                           (conj acc [n])))
+                       []
+                       numeros)
+        ecrites (map (fn [suite]
+                       (if (next suite)
+                         (format "%03d à %03d" (first suite) (peek suite))
+                         (format "%03d" (first suite))))
+                     suites)]
+    (str "REQ-ABC-" (str/join ", " (butlast ecrites)) (when (next ecrites) " et ") (last ecrites))))
+
+(defn- exigences-abc [numeros] (map #(format "REQ-ABC-%03d" %) numeros))
+
+(defn- vraie?
+  [propriete]
+  (let [resultat (tc/quick-check 200 propriete)]
+    (is (:pass? resultat) (pr-str (:shrunk resultat)))))
+
+(def ^:private numeros (gen/fmap sort (gen/not-empty (gen/set (gen/choose 1 40)))))
+
+(deftest toute-liste-ecrite-puis-lue
+  (vraie? (prop/for-all [ns numeros]
+                        (= (exigences-abc ns) (seq (sut/exigences-citees (abregee ns)))))))
+
+(deftest toute-exigence-inconnue-est-vue
+  (vraie? (prop/for-all [ns numeros]
+                        (= (count ns)
+                           (count (sut/references (ajoute "socle_a.sysreq"
+                                                          (str "// " (abregee ns) "\n"))))))))
+
+(deftest tout-identifiant-repete-est-vu
+  (vraie? (prop/for-all [ns numeros]
+                        (let [definies (str/join (map exigence (exigences-abc ns)))]
+                          (= (count ns)
+                             (count (sut/identifiants-uniques
+                                     (-> correct
+                                         (update "socle_a.sysreq" str definies)
+                                         (update "socle_b.sysreq" str definies)))))))))
 
 (deftest identifiants-uniques
   (testing "Défini deux fois"

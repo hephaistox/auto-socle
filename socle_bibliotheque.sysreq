@@ -9,7 +9,7 @@
 // Pour une bibliothèque, « livrer » (socle_depot.sysreq) c'est publier une version, candidate ou non ; sa branche
 // d'intégration est la branche main ; son étape d'essai, ses consommateurs internes puis sa version candidate
 // (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009).
-// Identifiant retiré, à ne pas réutiliser : REQ-BIB-007, devenue REQ-MAJ-006 de socle_depot.sysreq.
+// Identifiant réservé, à ne pas attribuer : REQ-BIB-007.
 
 // -----------------------------------------------------------------------------
 // Conception d'une bibliothèque — réutilisable sur chaque plateforme, par chaque projet
