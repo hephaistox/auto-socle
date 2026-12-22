@@ -47,7 +47,8 @@ requirements "Chaîne d'intégration" scoped-to ChaineIntegration {
     source "Constraint: Chaîne d'intégration reproductible"
     :: "Une « dernière version » téléchargée à chaque exécution peut changer d'une exécution à l'autre, ou casser la
         chaîne sans qu'aucun commit ne l'explique. Les versions fixées suivent les mises à jour des dépendances
-        (REQ-MAJ-001), dans un fichier que la chaîne lit (REQ-MAJ-008)"
+        (REQ-MAJ-001), dans un fichier que la chaîne lit (REQ-MAJ-008). Un paquet de distribution, dont les anciennes
+        versions disparaissent, se fixe par la date de l'archive d'où il vient"
     "La chaîne d'intégration du projet doit installer chacun de ses outils (compilateur, gestionnaire de dépendances,
      outils de contrôle) à une version fixée dans le dépôt du projet."
     priority must
