@@ -3,15 +3,14 @@ name: Vérification
 on:
   push:
     branches: ['**']
-  # Changement proposé depuis une copie du dépôt, dont les pushs ne déclenchent rien ici
+  # Le changement tel qu'il sera fusionné, copie du dépôt comprise, dont les pushs ne déclenchent rien ici
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   socle:
-    # Une branche du dépôt est déjà vérifiée par son push
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    # Nom exigé par la protection de main. Jamais ignoré : GitHub compte un contrôle ignoré comme réussi (REQ-CHD-002)
     runs-on: ubuntu-24.04
     steps:
       - name: Copie du dépôt

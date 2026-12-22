@@ -93,7 +93,8 @@ bibliothèques, de toute interface et de tout code web, et REQ-SWB-021 pour un c
 ## Évoluer
 
 - Le socle n'a ni version ni étiquette : sa branche `main` fait foi.
-- Il se modifie dans son propre dépôt, jamais depuis un projet.
+- Il se modifie dans son propre dépôt, jamais depuis un projet, et seulement par une pull request à jour de `main` et
+  vérifiée par la chaîne : `main` est protégée, administrateurs compris.
 - Aucun projet n'embarque le socle, ni en sous-module ni en copie : ses specs citent les exigences sous la forme
   `socle:REQ-…`, et le contrôle des dépendances de chaque projet vérifie que chacune
   est définie dans le `main` du socle.
