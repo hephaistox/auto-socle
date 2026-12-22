@@ -43,9 +43,9 @@ jobs:
           chmod +x ~/.local/bin/specy
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Lint
-        run: clj-kondo --lint outils bb.edn
+        run: clj-kondo --lint tools test/unit bb.edn
       - name: Formatage
-        run: zprint '{:search-config? true}' -fc bb.edn specs/socle.edn outils/*.clj
+        run: zprint '{:search-config? true}' -fc bb.edn specs/socle.edn tools/*.clj test/unit/*.clj
       - name: Dépendances à jour pour main
         # Un changement proposé vise main : un auto-build en retard le fait échouer ; à un push il est signalé (REQ-MAJ-009)
         run: bb deps-check ${{ github.event_name != 'push' && 'main' || '' }}

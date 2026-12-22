@@ -1,5 +1,5 @@
-{:deps {com.github.hephaistox/auto-build {:git/sha "1160d2914f5fcc6d197b6f78caf16a86b08ef023"}}
- :paths ["outils"]
+{:deps {com.github.hephaistox/auto-build {:git/sha "763ada42ed4de6a042b65097b7e3917f6cb74226"}}
+ :paths ["tools" "test/unit"]
  :tasks
  {deps
   {:doc

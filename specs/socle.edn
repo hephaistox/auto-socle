@@ -61,6 +61,13 @@
                   :raison "Le socle ne livre que des modèles et des textes : aucune image"
                   :le "2026-12-22"
                   :lu "0d22ea01b9d5"}
+   "REQ-DPT-007"
+   {:titre "Même structure de dossiers dans chaque projet"
+    :statut :tenue
+    :raison
+    "Scripts dans tools/, tests dans test/unit/. Les modèles à la racine sont ce que le socle livre, lus là par chaque projet : ils ne décrivent pas le dépôt"
+    :le "2026-12-22"
+    :lu "c07d58a3276c"}
    "REQ-EXP-002" {:titre "Licence des ressources livrées"
                   :statut :sans-objet
                   :raison
