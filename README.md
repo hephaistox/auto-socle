@@ -120,7 +120,7 @@ Il signale, sans échouer, une exigence qui dépend (`depends-on`) d'une autre q
 `bb registre` contrôle le registre du socle, par rapport au socle de ce dépôt et non à son `main` : une exigence modifiée
 se voit dès sa branche. `bb socle` donne les entrées à y écrire.
 
-`bb test` teste ces outils, écrits dans `outils/`. La chaîne d'intégration lance les trois à chaque changement
+`bb test` teste ces outils, écrits dans `tools/`, par les tests de `test/unit/`. La chaîne d'intégration lance les trois à chaque changement
 poussé, avec le lint et le formatage, et des outils aux versions fixées dans `.github/tool-versions.env`.
 
 ## Tenir à jour
