@@ -409,10 +409,12 @@ requirements "Informations légales" scoped-to InformationsLegales {
   REQ-LEG-002 "Contenu des mentions légales" : ubiquitous
     depends-on REQ-LEG-001
     source "Constraint: Informations légales"
-    :: "LCEN, art. 6 : identification de l'éditeur (personne morale), du directeur de la publication et de l'hébergeur"
-    "L'application doit indiquer dans ses mentions légales la dénomination, la forme juridique, le capital social,
-     l'adresse du siège, le numéro d'immatriculation, le numéro de TVA intracommunautaire, l'adresse e-mail
-     et le numéro de téléphone de son éditeur, le nom de son directeur de la publication, ainsi que la dénomination,
+    :: "LCEN, art. 6 : identification de l'éditeur, du directeur de la publication et de l'hébergeur. Un entrepreneur
+        individuel n'a pas de capital social, et une entreprise en franchise de TVA peut ne pas avoir de numéro de TVA :
+        elle dit alors pourquoi"
+    "L'application doit indiquer dans ses mentions légales la dénomination, la forme juridique, le capital social
+     s'il en a un, l'adresse du siège, le numéro d'immatriculation, le numéro de TVA intracommunautaire ou, à défaut, la
+     mention de la franchise de TVA, l'adresse e-mail et le numéro de téléphone de son éditeur, le nom de son directeur de la publication, ainsi que la dénomination,
      l'adresse et le numéro de téléphone de son hébergeur."
     priority must
 

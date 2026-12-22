@@ -233,9 +233,10 @@ requirements "Accessibilité" scoped-to Accessibilite {
 
   REQ-ACC-017 "Médias" : optional
     source "Constraint: Accessibilité"
-    :: "WCAG 1.2.2 et 1.2.5 ; les médias des services tiers relèvent de leur fournisseur"
-    "Là où l'interface du projet diffuse ses propres vidéos, elle doit fournir des sous-titres
-     et une audiodescription."
+    :: "WCAG 1.2.1, 1.2.2 et 1.2.5 ; une vidéo muette n'a rien à sous-titrer : un texte qui dit ce qu'elle montre suffit.
+        Les médias des services tiers relèvent de leur fournisseur"
+    "Là où l'interface du projet diffuse ses propres vidéos, elle doit fournir des sous-titres et une audiodescription
+     pour une vidéo qui a une piste sonore, et une description textuelle, reliée à la vidéo, pour une vidéo muette."
     priority must
 
   REQ-ACC-018 "Animations réduites" : state-driven
