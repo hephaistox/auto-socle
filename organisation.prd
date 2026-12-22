@@ -209,7 +209,7 @@ product "Politiques de l'organisation" {
 
   feature FEAT-905 "Conformité au socle" {
     summary "Chaque projet tient un registre de ce qu'il tient du socle : chaque exigence qui s'applique à lui y est
-             classée, tenue, en écart ou en dérogation, avec ses dates ; une exigence nouvelle ou modifiée du socle
+             classée, tenue, en écart, en dérogation ou sans objet, avec ses dates ; une exigence nouvelle ou modifiée du socle
              se voit dans chaque projet jusqu'à ce qu'elle y soit classée"
     persona "Mainteneur"
     value-proposition "Une exigence s'applique dès son arrivée dans le socle sans qu'aucun projet la cite, sans que
@@ -224,8 +224,8 @@ product "Politiques de l'organisation" {
       US-911 "En tant que mainteneur, je veux voir chaque exigence du socle qui s'applique à mon projet, et ce que
               j'en ai décidé, afin que ni une nouveauté ni un écart ne passent inaperçus." {
         acceptance-criteria {
-          AC-911-01 "Je vois les exigences du socle tenues, en écart (avec date et issue) et en dérogation (avec date,
-                     raison et exigence du projet)"
+          AC-911-01 "Je vois les exigences du socle tenues, en écart (avec date et issue), en dérogation (avec date,
+                     raison et exigence du projet) et sans objet (avec date et raison)"
           AC-911-02 "Une exigence à classer, modifiée depuis son classement, déplacée ou qui ne s'applique plus m'est
                      signalée avec ses dates, sans bloquer le projet"
           AC-911-03 "Une entrée mal formée du registre, un fichier inconnu du socle ou sans sa ligne d'inclusion bloque l'arrivée sur

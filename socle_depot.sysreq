@@ -296,13 +296,14 @@ requirements "Code et dépôt" scoped-to Code {
     source "AC-911-01 à AC-911-05 ; Constraint: Conformité au socle"
     :: "Chaque exigence du socle qui s'applique au projet s'applique par défaut, dès son arrivée sur la branche main du
         socle, sans que le projet la cite. Le registre rend explicite ce qui est tenu, ce qui ne l'est pas encore et ce
-        qui est écarté, avec ses dates ; une exigence nouvelle ou modifiée se voit et se classe une à une. Chaque fichier
+        qui est écarté, avec ses dates ; est sans objet une exigence qui porte sur ce que le projet n'a pas (une dépendance
+        livrée, dans un projet qui n'en livre aucune), alors qu'une dérogation écarte une règle qui le concerne ; une exigence nouvelle ou modifiée se voit et se classe une à une. Chaque fichier
         du socle dit en tête ceux qu'il inclut, et le contrôle affiche la chaîne complète : rien ne s'applique en
         silence. Outil : le contrôle des dépendances
         d'auto-build (bb deps-check, bb socle)"
     "Le projet doit tenir un registre de conformité au socle, specs/socle.edn, qui nomme les fichiers du socle qu'il
-     adopte, et classe chaque exigence du socle qui s'applique à lui : tenue, en écart avec l'issue qui le suit, ou
-     en dérogation avec sa raison et l'exigence du projet qui la pose, avec son titre, la date de son classement et l'empreinte du
+     adopte, et classe chaque exigence du socle qui s'applique à lui : tenue, en écart avec l'issue qui le suit,
+     en dérogation avec sa raison et l'exigence du projet qui la pose, ou sans objet avec sa raison, avec son titre, la date de son classement et l'empreinte du
      texte lu."
     priority must
 
