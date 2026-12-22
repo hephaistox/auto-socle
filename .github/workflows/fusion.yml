@@ -59,6 +59,7 @@ jobs:
           # Une fusion faite avec le jeton d'un workflow n'en déclenche aucun
           gh workflow run verification.yml --ref main
           gh workflow run failles.yml --ref main
+          gh workflow run publication.yml --ref main
           propositions | while read -r numero branche commit; do
             if [ "$(retard "$commit")" != 0 ]; then actualiser "$numero" "$branche" "$commit" < /dev/null; fi
           done

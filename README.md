@@ -1,7 +1,9 @@
 # Socle des projets
 
 Politiques et exigences communes aux projets de l'organisation, applications et bibliothèques, sans référence à aucun
-d'eux. Les exigences sont rangées par niveau, du plus général au plus particulier :
+d'eux. Elles se lisent sans outil sur <https://hephaistox.github.io/auto-socle/>, à jour de `main`.
+
+Les exigences sont rangées par niveau, du plus général au plus particulier :
 
 | Niveau                                        | Fichier                              | Contenu                                                                                                                                                                                                                                       |
 |-----------------------------------------------|--------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -122,6 +124,13 @@ se voit dès sa branche. `bb socle` donne les entrées à y écrire.
 
 `bb test` teste ces outils, écrits dans `tools/`, par les tests de `test/unit/`. La chaîne d'intégration lance les trois à chaque changement
 poussé, avec le lint et le formatage, et des outils aux versions fixées dans `.github/tool-versions.env`.
+
+## Publier
+
+À chaque changement de `main`, le workflow « Publication » met les modèles en ligne, sur les pages GitHub du dépôt.
+L'adresse d'une exigence ne dépend que de son fichier et de son identifiant, par exemple
+<https://hephaistox.github.io/auto-socle/socle_depot-sysreq.html#REQ-LIV-005>. `bb specifications` écrit les mêmes pages
+dans `target/site`, avec la tâche `specs-site` d'auto-build.
 
 ## Tenir à jour
 
