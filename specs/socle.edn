@@ -67,7 +67,7 @@
     :raison
     "Scripts dans tools/, tests dans test/unit/. Les modèles à la racine sont ce que le socle livre, lus là par chaque projet : ils ne décrivent pas le dépôt"
     :le "2026-12-22"
-    :lu "6a593a4580a2"}
+    :lu "f22e2eb4bed8"}
    "REQ-EXP-002" {:titre "Licence des ressources livrées"
                   :statut :sans-objet
                   :raison
