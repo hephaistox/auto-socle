@@ -1028,9 +1028,10 @@ requirements "Exploitation" scoped-to Exploitation {
   REQ-EXP-005 "Durée de conservation des sauvegardes" : ubiquitous
     depends-on REQ-EXP-004
     source "Constraint: Exploitation"
-    :: "Une donnée effacée survit dans les sauvegardes : leur durée borne cette survie. Vaut aussi pour les
-        copies de l'hébergeur et pour celles qu'un autre outil garde ailleurs, un service de surveillance par exemple"
-    "L'application ne doit conserver aucune sauvegarde plus de 30 jours."
+    :: "Une donnée personnelle effacée survit dans les sauvegardes : leur durée borne cette survie. Vaut pour toute copie
+        de la sauvegarde : celles de l'hébergeur, et celles qu'un autre outil garde ailleurs, un service de surveillance
+        par exemple. Une sauvegarde sans donnée personnelle se garde aussi longtemps qu'elle est utile"
+    "L'application ne doit conserver plus de 30 jours aucune sauvegarde qui contient des données personnelles."
     priority must
 
   REQ-EXP-014 "Données reçues sans compte effacées à leur terme" : event-driven
