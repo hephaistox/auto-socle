@@ -79,9 +79,10 @@ requirements "Accessibilité" scoped-to AccessibiliteWeb {
 
   REQ-WAC-005 "Liseurs d'écran sur le web" : ubiquitous
     source "Constraint: Accessibilité"
-    :: "Couples liseur et navigateur les plus courants ; vérifié par des tests manuels, les outils automatiques
-        ne détectant qu'une partie des défauts"
-    "L'interface web du projet doit être entièrement utilisable avec NVDA sous Firefox, VoiceOver sous Safari (macOS et iOS)
-     et TalkBack sous Chrome."
+    :: "Un outil automatique ne détecte qu'une partie des défauts : l'essai manuel (NVDA sous Firefox, VoiceOver sous
+        Safari, TalkBack sous Chrome) reste le seul moyen de savoir. Il n'est pas exigé ; ne pas l'avoir fait se dit,
+        dans la déclaration d'accessibilité d'une application (REQ-ACC-021), dans le README d'une bibliothèque"
+    "Le projet ne doit livrer son interface web que si un contrôle automatique n'y relève aucun défaut d'accessibilité de
+     niveau A ou AA, et doit publier avec quels liseurs d'écran elle a été essayée, ou qu'elle ne l'a pas été."
     priority must
 }

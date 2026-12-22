@@ -53,12 +53,13 @@ requirements "Traceurs et services tiers" scoped-to Traceurs {
     :: "N'utiliser que des traceurs dispensés de consentement (art. 82 loi Informatique et Libertés,
         lignes directrices CNIL du 17 septembre 2020) : personnalisation de l'interface choisie par l'utilisateur
         et authentification. Un visiteur non connecté n'a donc au plus que le traceur de préférences d'affichage,
-        et le traceur temporaire de connexion pendant qu'il se connecte (sécurité du retour depuis un fournisseur d'identité externe, par exemple).
+        le traceur temporaire de connexion pendant qu'il se connecte (sécurité du retour depuis un fournisseur d'identité externe, par exemple),
+        et le traceur de formulaire quand il en ouvre un.
         S'applique aussi à la mesure d'audience, qui doit se faire sans traceur, et exclut tout identifiant publicitaire"
     "L'application ne doit déposer ni lire sur l'appareil d'un utilisateur aucun traceur, à l'exception
      du traceur de préférences d'affichage, du traceur temporaire de connexion (REQ-TRC-008), du traceur
-     de session d'un utilisateur connecté et des traceurs d'un composant ou service tiers activé
-     par un clic de l'utilisateur (REQ-TRC-007)."
+     de formulaire (REQ-TRC-009), du traceur de session d'un utilisateur connecté et des traceurs d'un composant
+     ou service tiers activé par un clic de l'utilisateur (REQ-TRC-007)."
     priority must
 
   REQ-TRC-002 "Mémorisation des préférences d'affichage" : event-driven
@@ -120,6 +121,15 @@ requirements "Traceurs et services tiers" scoped-to Traceurs {
         le traceur de session prend le relais une fois l'utilisateur connecté"
     "L'application doit supprimer le traceur temporaire de connexion dès la fin de la connexion en cours,
      et au plus tard 10 minutes après l'avoir déposé."
+    priority must
+
+  REQ-TRC-009 "Durée du traceur de formulaire" : ubiquitous
+    depends-on REQ-TRC-001
+    source "Constraint: Pas de consentement aux cookies"
+    :: "Strictement nécessaire au service demandé, donc dispensé de consentement (art. 82 loi Informatique et Libertés),
+        tant qu'il ne sert qu'au formulaire ouvert : jeton anti-falsification, ou saisie à ne pas perdre"
+    "L'application doit déposer le traceur de formulaire seulement quand un utilisateur ouvre un formulaire, n'y mettre
+     que la saisie et les données de sécurité de ce formulaire, et l'effacer au plus tard à la fermeture du navigateur."
     priority must
 }
 
@@ -693,6 +703,17 @@ requirements "Livraison" scoped-to Livraison {
     "L'application ne doit offrir en production aucune fonction, aucun compte ni aucun accès réservé
      au développement ou à l'environnement la."
     priority must
+
+  REQ-TST-008 "Réglage dangereux refusé au démarrage" : unwanted
+    depends-on REQ-TST-003, REQ-LIV-004, REQ-SEC-001
+    source "Constraint: Testabilité ; Constraint: Sécurité"
+    :: "Une variable mal posée suffit à activer en production l'horloge réglable (REQ-TST-005) ou un service simulé
+        (REQ-TST-004), ou à relier l'application à une base sans chiffrement. Un démarrage refusé laisse la version
+        précédente en service ; un démarrage accepté agit sur de vraies personnes avant qu'on s'en aperçoive"
+    "Si ses réglages activent une fonction de test alors que les envois à de vrais destinataires sont ouverts, ou si sa
+     base de données n'accepte pas de connexion chiffrée, alors l'application doit refuser de démarrer en nommant
+     le réglage en cause."
+    priority should
 }
 
 // -----------------------------------------------------------------------------
@@ -1007,8 +1028,19 @@ requirements "Exploitation" scoped-to Exploitation {
   REQ-EXP-005 "Durée de conservation des sauvegardes" : ubiquitous
     depends-on REQ-EXP-004
     source "Constraint: Exploitation"
-    :: "Une donnée effacée survit dans les sauvegardes : leur durée borne cette survie. Vaut aussi pour les copies de l'hébergeur"
+    :: "Une donnée effacée survit dans les sauvegardes : leur durée borne cette survie. Vaut aussi pour les
+        copies de l'hébergeur et pour celles qu'un autre outil garde ailleurs, un service de surveillance par exemple"
     "L'application ne doit conserver aucune sauvegarde plus de 30 jours."
+    priority must
+
+  REQ-EXP-014 "Données reçues sans compte effacées à leur terme" : event-driven
+    depends-on REQ-LEG-003
+    source "Constraint: RGPD"
+    :: "Demande de contact, réservation : la personne n'a pas de compte à supprimer (REQ-CPT-003 de
+        socle_comptes.sysreq). Limitation de la conservation (RGPD, art. 5) : la durée publiée doit être tenue. L'application
+        précise dans son .sysreq la durée de chaque type de donnée. Sauvegardes : REQ-EXP-005 ; journaux : REQ-JRN-005"
+    "Quand la durée de conservation publiée d'une donnée personnelle reçue d'une personne sans compte est atteinte,
+     l'application doit l'effacer, avec les documents et les copies qu'elle en garde."
     priority must
 
   REQ-EXP-006 "Reprise des appels extérieurs" : unwanted

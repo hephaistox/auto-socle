@@ -76,7 +76,8 @@ Dans son propre `.sysreq`, le projet n'écrit que :
      016), seuils d'alerte de sécurité et durée entre deux alertes d'un même type (REQ-JRN-011), services
      qui la surveillent, avec ce qu'ils vérifient (REQ-EXP-013), silence toléré du
      service de surveillance et ses limites de débit (REQ-EXP-010, REQ-EXP-011), liste des exploitants
-     (REQ-SEC-020), limites de reprise des appels (REQ-EXP-006), valeurs des informations légales ;
+     (REQ-SEC-020), limites de reprise des appels (REQ-EXP-006), durée de conservation de chaque type de donnée reçue
+     sans compte (REQ-EXP-014), valeurs des informations légales ;
    - application web : pages principales (REQ-SOB-005), seuils des erreurs dans le navigateur (REQ-JRW-005), limites
      des envois de formulaire (REQ-SWB-018), durée entre deux accusés de réception à une même adresse (REQ-SWB-019),
      langues proposées et langue par défaut (REQ-LAN-001) ;

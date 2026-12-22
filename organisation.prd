@@ -280,7 +280,8 @@ product "Politiques de l'organisation" {
     statement "Aucune application ne demande de consentement aux cookies ni à aucun autre traceur ; elles n'utilisent
                donc que des traceurs qui en sont dispensés. Un visiteur non connecté n'en reçoit aucun, hormis
                un traceur de préférences d'affichage (langue, mode clair ou sombre) quand il choisit autre chose
-               que les réglages par défaut, et un traceur temporaire pendant qu'il se connecte ; un utilisateur connecté
+               que les réglages par défaut, un traceur temporaire pendant qu'il se connecte, et un traceur limité
+               au formulaire qu'il ouvre ; un utilisateur connecté
                reçoit en plus son traceur de session. Tout lien externe prévient qu'il quitte l'application, et tout
                composant ou service tiers (connexion par un fournisseur d'identité, carte, avis clients, vidéo…)
                n'est chargé qu'après un clic qui vaut acceptation de ses conditions et de ses traceurs"
