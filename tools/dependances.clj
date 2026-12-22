@@ -144,18 +144,23 @@
         apres (ids nouveau)]
     (and (not= avant apres) (set/subset? apres avant))))
 
+(defn- commits-specy
+  "Les commits de specy à adopter après `actuel`, dans le dépôt `url` : le tout dernier, puis celui d'au moins 7 jours ;
+  `nil` s'il n'y en a pas."
+  [url actuel]
+  (let [maintenant (Instant/now)]
+    (avec-specy url
+                (fn [copie]
+                  (mapv #(commit-a-adopter copie actuel %)
+                        [maintenant (.minus maintenant (Duration/ofDays cooldown/days))])))))
+
 (defn maj-specy
   "Passe `SPECY_REF`, dans `fichier`, au dernier commit de specy arrivé depuis au moins 7 jours, ou au tout dernier si
   `sans-attendre?`, appelé avec le commit actuel et celui-ci, l'accepte (REQ-MAJ-007)."
   [fichier url sans-attendre?]
   (let [texte (slurp fichier)
         actuel (ref-specy texte)
-        maintenant (Instant/now)
-        [dernier admis] (avec-specy url
-                                    (fn [copie]
-                                      (mapv #(commit-a-adopter copie actuel %)
-                                            [maintenant
-                                             (.minus maintenant (Duration/ofDays cooldown/days))])))
+        [dernier admis] (commits-specy url actuel)
         nouveau (if (and dernier (sans-attendre? actuel dernier)) dernier admis)]
     (if nouveau
       (do (spit fichier (str/replace texte actuel nouveau))
@@ -176,11 +181,29 @@
 ;; *** Contrôle
 ;; ********************************************************************************
 
+(defn retard-specy
+  "L'avertissement à afficher quand le specy fixé dans `fichier` est en retard sur le dernier commit admis de `url`,
+  sinon `nil`. Un specy en retard, ou un dépôt qui ne répond pas, n'est jamais une erreur."
+  [fichier url]
+  (try (let [[_ admis] (commits-specy url (ref-specy (slurp fichier)))]
+         (when admis
+           (str "specy est en retard, " admis " est disponible : `bb deps` le met à jour")))
+       (catch Exception e
+         (str/trim (str "Le retard de specy n'a pas pu être vérifié. " (ex-message e))))))
+
+(defn- avertir
+  "Affiche `message` sans échouer, en évidence dans la chaîne."
+  [message]
+  (println (str (if (System/getenv "GITHUB_ACTIONS") "::warning::" "Avertissement : ")
+                (str/replace message "\n" " "))))
+
 (defn controler
   "auto-build est épinglé sur le dernier commit de son `main`, et pas pris en local : sort en erreur vers `main`, le
   signale sans échouer vers une autre branche (REQ-MAJ-009). La branche visée est le premier des `args`, sinon celle
-  que donne auto-build."
+  que donne auto-build. Un specy en retard est toujours signalé sans échouer."
   [args]
+  (some-> (retard-specy versions specy-url)
+          avertir)
   (let [echecs (doall (keep #(% level1-header ".")
                             [maintenance/check-pins maintenance/check-local-deps]))
         cible (or (first args) (maintenance/target-branch "."))]

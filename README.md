@@ -140,5 +140,6 @@ La chaîne du socle tient ses outils à jour sans intervention :
   étapes tierces des workflows ;
 - `bb failles` cherche les failles publiées des outils, à chaque push et chaque matin. Une faille est signalée sans faire
   échouer, et lance la mise à jour. Écartée après examen, elle se déclare avec sa raison dans `vulns-ignore.edn` ;
-- `bb deps-check` refuse vers `main` un auto-build qui n'est pas sur son dernier commit : `bb deps` le remet à jour ;
-- une mise à jour vérifiée est fusionnée sur `main` par le workflow « Fusion ».
+- `bb deps-check` refuse vers `main` un auto-build qui n'est pas sur son dernier commit : `bb deps` le remet à jour.
+  Un specy en retard n'est qu'un avertissement ;
+- une mise à jour vérifiée est fusionnée sur `main` par le workflow « Fusion », que « Vérification » lance.

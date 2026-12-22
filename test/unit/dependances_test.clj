@@ -44,6 +44,22 @@
       (is (= recent (apres-maj depot ancien true))))
     (testing "Jamais de retour en arrière" (is (= recent (apres-maj depot recent false))))))
 
+(deftest retard-specy
+  (let [depot (fs/create-temp-dir)
+        fichier (str (fs/create-temp-file))
+        retard (fn [url actuel]
+                 (spit fichier (str "SPECY_REF=" actuel "\n"))
+                 (sut/retard-specy fichier (str url)))
+        _ (process/shell {:dir (str depot)} "git init --quiet -b main")
+        [ancien admis recent] (mapv #(commit! depot %) [30 10 2])]
+    (testing "Un specy en retard est signalé, avec le commit admis"
+      (is (str/includes? (retard depot ancien) admis)))
+    (testing "Rien à signaler avant 7 jours"
+      (is (nil? (retard depot admis)))
+      (is (nil? (retard depot recent))))
+    (testing "Un dépôt qui ne répond pas est signalé, jamais une erreur"
+      (is (str/includes? (retard (fs/path depot "absent") ancien) "n'a pas pu être vérifié")))))
+
 (deftest a-corriger
   (testing "REQ-MAJ-004 critique ou haute, sans gravité comprise, et non écartée"
     (let [faille (fn [id gravite]
