@@ -1,4 +1,4 @@
-{:deps {com.github.hephaistox/auto-build {:git/sha "19db652fa39a107259eb52e8f8d75f17527188f1"}}
+{:deps {com.github.hephaistox/auto-build {:git/sha "b11d0f3ee60998a40e158f071cbc9c17ffa3035a"}}
  :paths ["tools" "test/unit"]
  :tasks
  {deps
