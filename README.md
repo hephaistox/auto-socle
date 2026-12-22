@@ -101,4 +101,15 @@ bibliothèques, de toute interface et de tout code web, et REQ-SWB-021 pour un c
 
 ## Vérifier
 
-`specy validate` contrôle chaque fichier, mais pas les références d'un fichier à l'autre.
+`bb verifier` contrôle chaque fichier avec `specy validate`, puis ce qui relie un fichier à l'autre :
+
+- chaque identifiant n'est défini qu'une fois, et n'est ni réservé ni retiré ;
+- chaque fichier commence par sa ligne `// Inclut : …`, vers des fichiers qui existent, sans cycle ;
+- chaque exigence, critère, story, fonctionnalité, contrainte, risque et fichier nommé existe, et « REQ-… de
+  `socle_….sysreq` » nomme le bon fichier ;
+- les tableaux de ce README listent chaque fichier, et « Applique aussi » suit les lignes `// Inclut : …`.
+
+Il signale, sans échouer, une exigence qui dépend (`depends-on`) d'une autre que son fichier n'inclut pas.
+
+`bb test` teste ces contrôles, écrits dans `outils/`. La chaîne d'intégration lance les deux à chaque changement
+poussé, avec le lint et le formatage, et des outils aux versions fixées dans `.github/tool-versions.env`.

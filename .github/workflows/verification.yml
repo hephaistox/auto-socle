@@ -1,0 +1,58 @@
+name: Vérification
+# Chaque changement poussé est vérifié : lint, formatage, tests des contrôles, puis contrôles du socle (REQ-DPT-001)
+on:
+  push:
+    branches: ['**']
+  # Changement proposé depuis une copie du dépôt, dont les pushs ne déclenchent rien ici
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  socle:
+    # Une branche du dépôt est déjà vérifiée par son push
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Copie du dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Versions des outils
+        run: grep -E '^[A-Z0-9_]+=' .github/tool-versions.env >> "$GITHUB_ENV"
+      - name: Babashka, clj-kondo et zprint
+        uses: DeLaGuardo/setup-clojure@904f30e4c15ed93873427f018aac3de830a2f04a # v13.8.0
+        with:
+          bb: ${{ env.BB_VERSION }}
+          clj-kondo: ${{ env.CLJ_KONDO_VERSION }}
+          zprint: ${{ env.ZPRINT_VERSION }}
+      - name: Node, pour specy
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Specy
+        # Un téléchargement refusé est réessayé 30 puis 60 s plus tard (REQ-CHD-011)
+        run: |
+          dir="$RUNNER_TEMP/specy"
+          for attempt in 1 2 3; do
+            rm -rf "$dir"
+            git clone -q --filter=blob:none https://github.com/specy-ai/specy.git "$dir" && git -C "$dir" checkout -q "$SPECY_REF" \
+              && (cd "$dir/metamodels/src/langium/specy-domain" && npm ci --no-audit --no-fund) && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::Specy n'a pas pu être téléchargé, nouvel essai dans $((attempt * 30)) s"
+            sleep $((attempt * 30))
+          done
+          cd "$dir/metamodels/src/langium/specy-domain"
+          npx langium generate
+          node scripts/embed-schemas.mjs
+          npx tsc
+          mkdir -p ~/.local/bin
+          printf '#!/usr/bin/env bash\nexec node "%s" "$@"\n' "$PWD/out/cli/specy.js" > ~/.local/bin/specy
+          chmod +x ~/.local/bin/specy
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Lint
+        run: clj-kondo --lint outils bb.edn
+      - name: Formatage
+        run: zprint '{:search-config? true}' -fc bb.edn outils/*.clj
+      - name: Tests des contrôles
+        run: bb test
+      - name: Contrôles du socle
+        run: bb verifier

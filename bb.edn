@@ -1,0 +1,9 @@
+{:paths ["outils"]
+ :tasks {:requires ([verifier])
+         test {:doc "Tests des contrôles du socle"
+               :requires ([verifier-test])
+               :task (verifier-test/lancer)}
+         verifier
+         {:doc
+          "Contrôle le socle : chaque fichier par specy, puis les références d'un fichier à l'autre"
+          :task (verifier/lancer ".")}}}
