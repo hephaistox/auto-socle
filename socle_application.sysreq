@@ -956,6 +956,16 @@ requirements "Exploitation" scoped-to Exploitation {
      de l'organisation ni chez l'hébergeur de l'application surveillée."
     priority should
 
+  REQ-EXP-013 "Surveillance décrite" : ubiquitous
+    depends-on REQ-EXP-008
+    source "Constraint: Exploitation"
+    :: "Une surveillance réglée dans un autre dépôt ou chez un tiers est invisible depuis l'application : on la croit absente, on en
+        monte une seconde, ou on change une page, un nom ou une adresse qu'elle vérifie sans la prévenir. Plusieurs
+        services peuvent se compléter : chacun est décrit. L'adresse d'une page d'état privée et les secrets n'y figurent pas"
+    "Les spécifications de l'application doivent nommer chaque service qui la surveille, et dire où il est réglé, ce qu'il vérifie,
+     à quelle fréquence, et comment il prévient l'équipe d'exploitation."
+    priority should
+
   REQ-EXP-009 "Sonde de disponibilité" : event-driven
     depends-on REQ-EXP-008
     source "Constraint: Exploitation"

@@ -72,7 +72,8 @@ Dans son propre `.sysreq`, le projet n'écrit que :
    - bibliothèque : plateformes qu'elle cible (REQ-BIB-001) ;
    - application : pages ou écrans principaux (REQ-CHD-004, REQ-CHD-005), sources de données avec leur licence
      (REQ-EXP-012), limites de taille, de durée, de débit et capacité par point d'entrée (REQ-SEC-006 à 008, 015,
-     016), seuils d'alerte de sécurité et durée entre deux alertes d'un même type (REQ-JRN-011), silence toléré du
+     016), seuils d'alerte de sécurité et durée entre deux alertes d'un même type (REQ-JRN-011), services
+     qui la surveillent, avec ce qu'ils vérifient (REQ-EXP-013), silence toléré du
      service de surveillance et ses limites de débit (REQ-EXP-010, REQ-EXP-011), liste des exploitants
      (REQ-SEC-020), limites de reprise des appels (REQ-EXP-006), valeurs des informations légales ;
    - application web : pages principales (REQ-SOB-005), seuils des erreurs dans le navigateur (REQ-JRW-005), limites
