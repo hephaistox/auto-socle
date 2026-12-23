@@ -1,6 +1,6 @@
-name: Publication
+name: Documentation
 # À chaque changement de main, publie la documentation du socle sur les pages GitHub du dépôt : ses modèles en Markdown,
-# lisibles sans outil, et le code de ses contrôles, lu par codox (REQ-LIV-005). « Fusion » la lance pour les mises à jour, dont la fusion ne déclenche aucun workflow.
+# lisibles sans outil, et le code de ses contrôles, lu par codox (REQ-LIV-005). Les robots la lancent après une mise à jour, qui ne déclenche aucun workflow.
 on:
   push:
     branches: [main]
@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   # Une publication à la fois, jamais interrompue : la dernière en attente porte le dernier état de main
-  group: publication
+  group: documentation
   cancel-in-progress: false
 jobs:
   publier:

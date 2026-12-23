@@ -1,0 +1,45 @@
+name: Commit validation
+# Lance « bb gha », et rien d'autre : un nouveau contrôle s'y ajoute, jamais ici, pour être le même sur le poste
+# (REQ-DPT-001). Un commit est vérifié une fois, sur sa branche : main ne reçoit, tel quel, qu'un commit vérifié. Un
+# changement de textes est vérifié aussi : les textes sont ce que ce dépôt livre.
+on:
+  push:
+    branches: ['**', '!main']
+  # Lancée par les robots sur leur branche, dont les pushs ne déclenchent rien
+  workflow_dispatch:
+concurrency:
+  # Un nouveau push arrête la vérification du précédent
+  group: validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  socle:
+    # « socle » est le nom exigé par la protection de main (REQ-CHD-002)
+    permissions:
+      contents: read
+      # pour savoir si l'issue d'un écart est ouverte
+      issues: read
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Copie du dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Le registre date chaque exigence d'après l'historique
+          fetch-depth: 0
+      - name: Outils
+        uses: ./.github/actions/outils
+      - name: Specy
+        uses: ./.github/actions/specy
+      - name: bb gha
+        # Un téléchargement refusé est repris 30 puis 60 s plus tard, un contrôle en échec ne l'est pas (REQ-CHD-011)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          for essai in 1 2 3; do
+            if bb gha 2>&1 | tee "$RUNNER_TEMP/gha.log"; then exit 0; fi
+            grep -qE 'Could not transfer artifact|Failed to read artifact descriptor|(HTTP|status code:) (429|5[0-9][0-9])|Too Many Requests|unable to access|Connection (reset|timed out)' \
+              "$RUNNER_TEMP/gha.log" || exit 1
+            [ "$essai" = 3 ] && exit 1
+            echo "::warning::Un téléchargement a été refusé, nouvel essai dans $((essai * 30)) s"
+            sleep $((essai * 30))
+          done

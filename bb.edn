@@ -1,25 +1,47 @@
-{:deps {com.github.hephaistox/auto-build {:git/sha "4407e6f8279a8e775df74fb2e1175b3468882bef"}}
+{:deps {com.github.hephaistox/auto-build {:git/sha "9f9b9deddc00295a27179bc1ba8e7fce6af67781"}}
  :paths ["tools" "test/unit"]
  :tasks
- {deps
+ {bp {:doc "Tests rapides avant de pousser, lancés par claude-ship"
+      :task (do (shell "bb format") (shell "bb lint") (shell "bb test"))}
+  claude-ship
+  {:doc
+   "Livre le travail : un seul commit, testé, vérifié sur une branche, puis main avance sur ce même commit"
+   :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.ship :as ship])
+   :task (System/exit (ship/ship level1-header
+                                 "."
+                                 {:kind :tool
+                                  :checks ["Commit validation" "Vulnerabilities"]}))}
+  deps
   {:doc
    "Met à jour auto-build, les bibliothèques de deps.edn, les outils de la chaîne et specy ; --security : specy sans attendre 7 jours s'il corrige une faille"
    :requires ([dependances])
    :task (dependances/mettre-a-jour *command-line-args*)}
-  deps-check {:doc "auto-build épinglé sur son dernier commit, exigé vers main"
-              :requires ([dependances])
-              :task (dependances/controler *command-line-args*)}
+  deps-check
+  {:doc
+   "auto-build épinglé sur son dernier commit, exigé vers main, et chaque exigence du socle traitée dans specs/socle.edn, sur le dernier commit"
+   :requires ([dependances] [registre])
+   :task (do (dependances/controler *command-line-args*) (registre/controler))}
   docs
   {:doc
    "Écrit la documentation dans target/site, que la chaîne publie : le code par codox, les modèles en Markdown"
    :requires ([documentation])
    :task (documentation/publier)}
-  failles {:doc "Signale les failles critiques ou hautes des outils"
-           :requires ([dependances])
-           :task (dependances/failles)}
-  registre {:doc "Contrôle le registre de conformité du socle à lui-même, sur le dernier commit"
-            :requires ([registre])
-            :task (registre/controler)}
+  format
+  {:doc "Met en forme le code et les données"
+   :task
+   (shell
+    "bash"
+    "-c"
+    "zprint '{:search-config? true}' -fsw bb.edn deps.edn specs/socle.edn tools/*.clj test/unit/*.clj")}
+  gha {:doc
+       "Tous les contrôles, exactement ce que lance « Commit validation » : un nouveau s'ajoute ici"
+       :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.gha :as gha])
+       :task (System/exit (gha/gha
+                           level1-header
+                           "."
+                           ["bb lint" "bb test" "bb verifier" "bb deps-check main" "bb docs"]))}
+  lint {:doc "Contrôle le code avec clj-kondo"
+        :task (shell "clj-kondo --lint tools test/unit bb.edn deps.edn")}
   socle {:doc "Exigences à classer dans specs/socle.edn, avec leur texte et l'entrée à écrire"
          :requires ([registre])
          :task (registre/a-classer)}
@@ -33,7 +55,14 @@
    "Travail terminé : rien de non commité ni non poussé, ni branche, issue ou PR en trop, et conformité au socle"
    :requires ([auto-build.tasks.tidy :as tidy] [auto-build.echo :refer [level1-header]])
    :task (System/exit (or (tidy/tidy level1-header "." "main" []) 0))}
+  try
+  {:doc
+   "Essai à la main avant de livrer : la documentation, telle qu'elle sera publiée, dans le navigateur"
+   :task (do (shell "bb docs") (shell "open target/site/index.html"))}
   verifier
   {:doc "Contrôle le socle : chaque fichier par specy, puis les références d'un fichier à l'autre"
    :requires ([verifier])
-   :task (verifier/lancer ".")}}}
+   :task (verifier/lancer ".")}
+  vulns {:doc "Signale les failles critiques ou hautes des outils"
+         :requires ([dependances])
+         :task (dependances/failles)}}}

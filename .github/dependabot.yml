@@ -1,5 +1,5 @@
 # Étapes tierces des workflows, tenues à jour par Dependabot : un correctif de sécurité dès son annonce, une autre version
-# chaque semaine, une fois publiée depuis 7 jours (REQ-MAJ-007). « Fusion » fusionne ses propositions vérifiées.
+# chaque semaine, une fois publiée depuis 7 jours (REQ-MAJ-007). « Dependabot merge » intègre ses propositions vérifiées.
 version: 2
 updates:
   - package-ecosystem: github-actions

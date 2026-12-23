@@ -1,6 +1,6 @@
-name: Dépendances
+name: Dependencies
 # Chaque lundi, « bb deps » met à jour auto-build, les outils de la chaîne et specy (REQ-MAJ-001, REQ-MAJ-002), et le
-# propose par une pull request. « Fusion » la fusionne quand « Vérification » a réussi (REQ-MAJ-005, REQ-MAJ-006). Aucun
+# propose par une pull request. Une fois tous les contrôles réussis, main avance sur ce même commit (REQ-MAJ-005, REQ-MAJ-006). Aucun
 # workflow n'est modifié (REQ-MAJ-008) : leurs étapes tierces sont tenues à jour par Dependabot (dependabot.yml).
 on:
   schedule:
@@ -8,18 +8,20 @@ on:
   workflow_dispatch:
     inputs:
       security:
-        description: Correctif de sécurité, lancé par « Failles » - specy n'attend pas 7 jours s'il corrige une faille
+        description: Correctif de sécurité, lancé par « Vulnerabilities » - specy n'attend pas 7 jours s'il corrige une faille
         type: boolean
         default: false
 concurrency:
-  group: dependances
+  group: dependencies
 jobs:
   proposer:
     permissions:
       contents: write
       pull-requests: write
-      actions: write
     runs-on: ubuntu-24.04
+    outputs:
+      operation: ${{ steps.pr.outputs.pull-request-operation }}
+      numero: ${{ steps.pr.outputs.pull-request-number }}
     steps:
       - name: Copie du dépôt
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -40,10 +42,23 @@ jobs:
           commit-message: 'Dépendances : mise à jour'
           title: 'Dépendances : mise à jour'
           body: |
-            Proposé par le workflow « Dépendances » (`bb deps`). « Fusion » la fusionne quand « Vérification » a réussi.
-      - name: Vérification
-        # Une pull request ouverte avec le jeton d'un workflow n'en déclenche aucun : elle est lancée à la main
-        if: steps.pr.outputs.pull-request-operation == 'created' || steps.pr.outputs.pull-request-operation == 'updated'
+            Proposé par le workflow « Dependencies » (`bb deps`). main avance sur ce commit une fois tous les contrôles réussis.
+  integrer:
+    needs: proposer
+    if: needs.proposer.outputs.operation == 'created' || needs.proposer.outputs.operation == 'updated'
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Script d'intégration, celui qu'auto-build partage
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hephaistox/auto-build
+          ref: main
+      - name: Vérifier la mise à jour, puis avancer main
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run verification.yml --ref mise-a-jour
+          PR: ${{ needs.proposer.outputs.numero }}
+        run: .github/scripts/integrate.sh "$PR"

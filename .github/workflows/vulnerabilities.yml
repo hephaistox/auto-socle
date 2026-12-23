@@ -1,6 +1,6 @@
-name: Failles
+name: Vulnerabilities
 # À chaque push et chaque matin, cherche les failles publiées des outils et de leurs dépendances (REQ-MAJ-004). Le socle
-# ne livre aucune dépendance : elles sont signalées sans faire échouer. Sur main, elles lancent « Dépendances »
+# ne livre aucune dépendance : elles sont signalées sans faire échouer. Sur main, elles lancent « Dependencies »
 # (REQ-MAJ-003). Celles des étapes tierces sont suivies par Dependabot.
 on:
   push:
@@ -21,9 +21,9 @@ jobs:
         uses: ./.github/actions/outils
       - name: Failles des outils
         id: failles
-        run: bash .github/essayer.sh bb failles
+        run: bash .github/essayer.sh bb vulns
       - name: Proposer une version corrigée
         if: steps.failles.outputs.trouvees == 'true' && github.ref_name == 'main'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run dependances.yml --ref main -f security=true
+        run: gh workflow run dependencies.yml --ref main -f security=true

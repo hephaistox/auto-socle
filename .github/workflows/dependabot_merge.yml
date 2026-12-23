@@ -1,0 +1,35 @@
+name: Dependabot merge
+# Une proposition de Dependabot arrive sur main dès que « Commit validation » a réussi sur son dernier commit : main avance
+# sur ce même commit (REQ-MAJ-005, REQ-MAJ-006). Si main a bougé entre-temps, la proposition est rebasée, puis vérifiée
+# de nouveau.
+on:
+  workflow_run:
+    workflows: ['Commit validation']
+    types: [completed]
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Script d'intégration, celui qu'auto-build partage
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: hephaistox/auto-build
+          ref: main
+      - name: Intégrer la proposition vérifiée
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh pr list -R "$GITHUB_REPOSITORY" --head "$BRANCH" --author 'app/dependabot' --state open \
+                 --json number,headRefOid -q ".[] | select(.headRefOid == \"$SHA\") | .number")
+          if [ -z "$pr" ]; then echo "Aucune proposition ouverte de Dependabot sur $BRANCH à $SHA"; exit 0; fi
+          .github/scripts/integrate.sh "$pr"

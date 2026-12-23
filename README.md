@@ -1,9 +1,9 @@
 # Socle des projets
 
-[![Vérification](https://github.com/hephaistox/auto-socle/actions/workflows/verification.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/verification.yml)
-[![Failles](https://github.com/hephaistox/auto-socle/actions/workflows/failles.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/failles.yml)
-[![Dépendances](https://github.com/hephaistox/auto-socle/actions/workflows/dependances.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/dependances.yml)
-[![Publication](https://github.com/hephaistox/auto-socle/actions/workflows/publication.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/publication.yml)
+[![Commit validation](https://github.com/hephaistox/auto-socle/actions/workflows/commit_validation.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/commit_validation.yml)
+[![Vulnerabilities](https://github.com/hephaistox/auto-socle/actions/workflows/vulnerabilities.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/vulnerabilities.yml)
+[![Dependencies](https://github.com/hephaistox/auto-socle/actions/workflows/dependencies.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/dependencies.yml)
+[![Documentation](https://github.com/hephaistox/auto-socle/actions/workflows/documentation.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/documentation.yml)
 
 [![Documentation](https://img.shields.io/badge/documentation-blue.svg)](https://hephaistox.github.io/auto-socle/)
 [![Wiki Hephaistox](https://img.shields.io/badge/wiki-hephaistox-blue.svg)](https://github.com/hephaistox/hephaistox/wiki)
@@ -61,7 +61,7 @@ Par exemple :
 
 | Terme                    | Application                      | Bibliothèque                                                                                          | Projet utilisé depuis son dépôt (outillage, spécifications, ce socle) |
 |--------------------------|----------------------------------|-------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
-| livrer                   | déployer en production           | publier une version finale                                                                            | fusionner un changement sur `main`                                    |
+| livrer                   | déployer en production           | publier une version finale                                                                            | faire arriver un commit sur `main`                                    |
 | sa branche d'intégration | `la`                             | `main`                                                                                                | `main`                                                                |
 | son étape d'essai        | l'environnement la (REQ-CHD-007) | sa version candidate, éprouvée par ses consommateurs internes (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009) | la branche du changement, vérifiée par sa chaîne                      |
 
@@ -108,13 +108,15 @@ bibliothèques, de toute interface et de tout code web, et REQ-SWB-021 pour un c
 ## Évoluer
 
 - Le socle n'a ni version ni étiquette : sa branche `main` fait foi.
-- Il se modifie dans son propre dépôt, jamais depuis un projet, et seulement par une pull request à jour de `main` et
-  vérifiée par la chaîne : `main` est protégée, administrateurs compris.
+- Il se modifie dans son propre dépôt, jamais depuis un projet, et `main` n'accepte qu'un commit à jour et
+  vérifié par la chaîne, administrateurs compris. `bb claude-ship -m "…"` le pousse sur une branche, attend sa
+  vérification, puis avance `main` sur ce même commit, sans pull request.
 - Aucun projet n'embarque le socle, ni en sous-module ni en copie : ses specs citent les exigences sous la forme
   `socle:REQ-…`, et le contrôle des dépendances de chaque projet vérifie que chacune
   est définie dans le `main` du socle.
 - Une exigence ajoutée, durcie ou retirée s'applique donc à chaque projet dès qu'elle arrive sur `main`.  Le contrôle des
-  dépendances de chaque projet la signale jusqu'à ce que son registre la classe, et en tient une issue à jour.
+  dépendances de chaque projet refuse tout nouveau commit tant que son registre ne la classe pas, et en tient une
+  issue à jour.
 - Une exigence se range au niveau le plus général où elle est vraie. Quand seul un paramètre diffère d'une nature de
   projet à l'autre, elle monte quand même, et le niveau inférieur précise ce paramètre (les trois termes ci-dessus).
 - Un identifiant n'est jamais réutilisé, et une exigence qui change de fichier garde le sien. Ceux d'`organisation.prd`
@@ -132,16 +134,17 @@ bibliothèques, de toute interface et de tout code web, et REQ-SWB-021 pour un c
 
 Il signale, sans échouer, une exigence qui dépend (`depends-on`) d'une autre que son fichier n'inclut pas.
 
-`bb registre` contrôle le registre du socle, par rapport au socle de ce dépôt et non à son `main` : une exigence modifiée
+`bb deps-check` contrôle aussi le registre du socle, par rapport au socle de ce dépôt et non à son `main` : une exigence modifiée
 se voit dès sa branche. `bb socle` donne les entrées à y écrire.
 
-`bb test` teste ces outils, écrits dans `tools/`, par les tests de `test/unit/`. La chaîne d'intégration lance les trois à
-chaque changement poussé, avec le lint, le formatage et la documentation, et des outils aux versions fixées dans
-`.github/tool-versions.env`.
+`bb test` teste ces outils, écrits dans `tools/`, par les tests de `test/unit/`. `bb gha` les lance tous, avec le lint,
+le formatage et la documentation : c'est exactement ce que fait la chaîne d'intégration à chaque changement poussé,
+avec des outils aux versions fixées dans `.github/tool-versions.env`. `bb bp` n'en lance que les rapides : `bb format`,
+`bb lint` et `bb test`. `bb try` ouvre la documentation telle qu'elle sera publiée.
 
 ## Publier
 
-À chaque changement de `main`, le workflow « Publication » met la documentation en ligne, sur
+À chaque changement de `main`, le workflow « Documentation » met la documentation en ligne, sur
 <https://hephaistox.github.io/auto-socle/>. `bb docs` écrit la même dans `target/site`. On y trouve :
 
 - **Topics** : cette présentation, puis chaque modèle, converti en Markdown et rangé par niveau. Une exigence citée mène à
@@ -158,9 +161,10 @@ La chaîne du socle tient ses outils à jour sans intervention :
 
 - `bb deps` met à jour auto-build, codox (`deps.edn`), les outils de `.github/tool-versions.env` et specy, chaque lundi ; Dependabot, les
   étapes tierces des workflows ;
-- `bb failles` cherche les failles publiées des outils et de leurs dépendances, à chaque push et chaque matin, et nomme
+- `bb vulns` cherche les failles publiées des outils et de leurs dépendances, à chaque push et chaque matin, et nomme
   les outils qu'aucune base publique ne suit. Une faille est signalée sans faire
   échouer, et lance la mise à jour. Écartée après examen, elle se déclare avec sa raison dans `vulns-ignore.edn` ;
 - `bb deps-check` refuse vers `main` un auto-build qui n'est pas sur son dernier commit : `bb deps` le remet à jour.
   Un specy en retard n'est qu'un avertissement ;
-- une mise à jour vérifiée est fusionnée sur `main` par le workflow « Fusion », que « Vérification » lance.
+- `main` avance sur une mise à jour une fois ses contrôles réussis, par les workflows « Dependencies » et
+  « Dependabot merge ».
