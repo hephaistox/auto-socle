@@ -3,14 +3,17 @@
 // soit la technologie.
 // « Le projet » désigne le projet qui adopte ce socle ; « sa chaîne d'intégration », la chaîne automatisée qui vérifie
 // chacun de ses changements (pour une application, la partie de sa chaîne de déploiement qui précède le déploiement).
-// Une application l'adopte avec socle_application.sysreq, une bibliothèque avec socle_bibliotheque.sysreq (README.md),
-// qui précisent chacun les trois termes suivants :
+// Une application l'adopte avec socle_application.sysreq, une bibliothèque avec socle_bibliotheque.sysreq (README.md) ;
+// un projet qui s'utilise depuis son dépôt, sans être déployé ni publié en versions (outillage, spécifications),
+// l'adopte seul. Trois termes se précisent selon cette nature :
 //   « livrer » : mettre une version à disposition de ceux qui l'utilisent — déployer en production une application,
-//                publier une version finale d'une bibliothèque ;
+//                publier une version finale d'une bibliothèque, fusionner un changement sur la branche d'intégration
+//                d'un projet qui s'utilise depuis son dépôt. Tout projet utilisé est donc livré ;
 //   « sa branche d'intégration » : la branche où arrivent les changements validés — la pour une application, main
-//                pour une bibliothèque ;
+//                pour une bibliothèque ou un projet qui s'utilise depuis son dépôt ;
 //   « son étape d'essai » : là où une version sert avant d'être livrée — l'environnement la d'une application, la
-//                version candidate d'une bibliothèque, éprouvée par ses consommateurs internes.
+//                version candidate d'une bibliothèque, éprouvée par ses consommateurs internes, la branche du
+//                changement, vérifiée par sa chaîne, d'un projet qui s'utilise depuis son dépôt.
 // Le socle ne cite aucun projet.
 // Contextes : Chaîne d'intégration (DPT, CHD), Chaîne de livraison (CHD, LIV, SEC, EXP), Mises à jour des
 // dépendances (MAJ), Code et dépôt (COD, DPT, SEC), Stratégie de test (STR).
@@ -147,7 +150,9 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     :: "Les spécifications tiennent lieu de décisions d'architecture et de pages de documentation : on les lit là où
         on cherche la documentation du projet, telles qu'elles sont pour ce qui est livré, sans les recopier à la
         main. L'endroit et l'outil (pages de la documentation, wiki…) se choisissent dans la liaison technique de
-        chaque projet. Dans un dépôt privé, les spécifications se lisent dans le dépôt, sur la branche livrée"
+        chaque projet. Un projet qui s'utilise depuis son dépôt est livré à chaque fusion sur sa branche d'intégration :
+        il publie alors les siennes. Dans un dépôt privé, les spécifications se lisent dans le dépôt, sur la branche
+        livrée"
     "Quand un projet dont le dépôt est public est livré, sa chaîne doit publier ses spécifications, sous une forme
      lisible sans outil, à l'endroit où l'on cherche sa documentation."
     priority must

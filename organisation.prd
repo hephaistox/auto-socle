@@ -342,9 +342,10 @@ product "Politiques de l'organisation" {
   }
 
   constraint "Chaîne de livraison vérifiée" {
-    statement "Chaque projet ne livre, en déployant une application en production ou en publiant une version d'une
-               bibliothèque, que par sa chaîne automatisée, une version testée et déjà essayée, sans dépendance
-               inutile ni vulnérable, sans secret, et sans ressource dont la licence ne le permet pas"
+    statement "Chaque projet ne livre, en déployant une application en production, en publiant une version d'une
+               bibliothèque ou en fusionnant un changement d'un projet qui s'utilise depuis son dépôt, que par sa
+               chaîne automatisée, une version testée et déjà essayée, sans dépendance inutile ni vulnérable, sans
+               secret, et sans ressource dont la licence ne le permet pas"
     source organizational
   }
 
