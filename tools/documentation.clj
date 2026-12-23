@@ -158,7 +158,7 @@
   (let [{:keys [out]} (process/shell {:out :string} "bb print-deps --format deps")]
     (process/shell "clojure"
                    "-Sdeps"
-                   out
+                   (str/trim out) ; comme dans la chaîne, qui garde ce classpath en cache
                    "-X:codox"
                    ":output-path" (pr-str dossier)
                    ":doc-files" (pr-str (mapv str pages)))))

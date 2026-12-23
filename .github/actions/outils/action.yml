@@ -15,7 +15,9 @@ runs:
           ~/.m2/repository
           ~/.gitlibs
           ~/.deps.clj
-        key: cljdeps-${{ hashFiles('bb.edn', 'deps.edn', '.github/actions/outils/action.yml') }}
+          .cpcache
+          /opt/hostedtoolcache/node/${{ env.NODE_VERSION }}
+        key: cljdeps-node-${{ env.NODE_VERSION }}-${{ hashFiles('bb.edn', 'deps.edn', '.github/actions/outils/action.yml') }}
         restore-keys: cljdeps-
     - name: Java, pour les dépendances de babashka
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -38,7 +40,11 @@ runs:
       run: bash .github/essayer.sh bb prepare
     - name: Dépendances de la documentation
       # Le premier workflow fini écrit le cache : il y met codox, même s'il ne s'en sert pas, sinon chaque autre le
-      # télécharge de nouveau
-      if: steps.cache.outputs.cache-hit != 'true'
+      # télécharge de nouveau. Clojure refait un classpath plus ancien que deps.edn, que la copie du dépôt vient d'écrire
       shell: bash
-      run: bash .github/essayer.sh clojure -Sdeps "$(bb print-deps --format deps)" -P -X:codox
+      run: |
+        if [ "${{ steps.cache.outputs.cache-hit }}" = true ]; then
+          touch .cpcache/*
+        else
+          bash .github/essayer.sh clojure -Sdeps "$(bb print-deps --format deps)" -P -X:codox
+        fi
