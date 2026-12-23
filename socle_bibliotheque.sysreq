@@ -65,13 +65,17 @@ requirements "Conception d'une bibliothèque" scoped-to ConceptionBibliotheque {
 requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
   prd-source "organisation.prd"
 
-  REQ-BIB-006 "Nouveau commit épinglé par un consommateur interne une fois ses contrôles réussis" : ubiquitous
-    depends-on REQ-MAJ-001
+  REQ-BIB-006 "Nouveau commit livré par un consommateur interne une fois ses contrôles réussis" : unwanted
+    depends-on REQ-MAJ-001, REQ-CHD-002
     source "Constraint: Versions éprouvées par les consommateurs"
-    :: "Un commit sur la branche main de la bibliothèque est sans effet sur ses consommateurs tant que leurs tests,
-        qui éprouvent son usage réel au-delà de ses propres tests, ne l'ont pas validé"
-    "Un consommateur interne de la bibliothèque doit garder son épinglage précédent tant que ses propres contrôles
-     n'ont pas réussi sur le nouveau commit de la bibliothèque."
+    :: "Les tests d'un consommateur éprouvent l'usage réel de la bibliothèque, au-delà des tests de celle-ci. Le nouvel
+        épinglage peut arriver sur la branche d'intégration du consommateur avant la fin de ses contrôles : c'est là
+        qu'ils s'exécutent, et rien n'en est livré avant leur réussite (REQ-CHD-002). Un échec ne reste pas : le
+        consommateur s'adapte, ou reprend l'épinglage précédent. Outil : bb propagate du monorepo, dont l'option --check
+        attend ces contrôles"
+    "Si les contrôles d'un consommateur interne n'ont pas réussi sur le nouveau commit de la bibliothèque qu'il épingle,
+     alors ce consommateur ne doit pas livrer ce commit, et, s'ils ont échoué, il doit s'y adapter ou revenir à son
+     épinglage précédent."
     priority must
 
   REQ-BIB-008 "Version candidate publiée seulement quand rien ne la bloque dans le dépôt" : unwanted
@@ -79,11 +83,12 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
     source "Constraint: Versions éprouvées par les consommateurs"
     :: "Une version candidate dit que le travail est terminé côté bibliothèque, et qu'il reste à l'éprouver. Une issue
         qui décrit une évolution à venir ne la retient pas : seule la retient celle qui porte le label « bloquant »,
-        parce qu'elle décrit un défaut à corriger avant de publier. Elle n'attend pas les consommateurs internes, dont la validation est demandée pour la version finale (REQ-BIB-009).
+        parce qu'elle décrit un défaut à corriger avant de publier. Sans ce label dans le dépôt, aucune issue ne pourrait
+        la retenir, et rien ne le dirait. Elle n'attend pas les consommateurs internes, dont la validation est demandée pour la version finale (REQ-BIB-009).
         La chaîne ne voit que le dépôt distant ; ce qui reste sur un poste relève de REQ-DPT-005"
     "Si le dépôt distant de la bibliothèque a une branche autre que celles du projet, une issue ouverte qui porte
      le label « bloquant », une pull request ouverte, ou un workflow dont la dernière exécution sur sa branche d'intégration n'a pas réussi, publication de
-     version exceptée, alors la version candidate de la bibliothèque ne doit pas être publiée."
+     version exceptée, ou si le label « bloquant » n'existe pas dans ce dépôt, alors la version candidate de la bibliothèque ne doit pas être publiée."
     priority should
 
   REQ-BIB-009 "Version finale publiée seulement quand tous les consommateurs internes ont validé sa version candidate" : unwanted

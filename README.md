@@ -158,7 +158,8 @@ La chaîne du socle tient ses outils à jour sans intervention :
 
 - `bb deps` met à jour auto-build, codox (`deps.edn`), les outils de `.github/tool-versions.env` et specy, chaque lundi ; Dependabot, les
   étapes tierces des workflows ;
-- `bb failles` cherche les failles publiées des outils, à chaque push et chaque matin. Une faille est signalée sans faire
+- `bb failles` cherche les failles publiées des outils et de leurs dépendances, à chaque push et chaque matin, et nomme
+  les outils qu'aucune base publique ne suit. Une faille est signalée sans faire
   échouer, et lance la mise à jour. Écartée après examen, elle se déclare avec sa raison dans `vulns-ignore.edn` ;
 - `bb deps-check` refuse vers `main` un auto-build qui n'est pas sur son dernier commit : `bb deps` le remet à jour.
   Un specy en retard n'est qu'un avertissement ;
