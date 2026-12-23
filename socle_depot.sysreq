@@ -178,6 +178,15 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     "Quand un projet dont le dépôt est public est livré, sa chaîne doit publier, au même endroit que ses spécifications,
      la documentation de son code, tirée de ce code et avec un lien vers chaque source."
     priority should
+
+  REQ-LIV-009 "Exemples de la documentation exécutés" : event-driven
+    depends-on REQ-DPT-001
+    source "Constraint: Documentation alignée sur la livraison"
+    :: "Un exemple faux trompe plus qu'une absence d'exemple. Un changement de la documentation seule lance donc aussi ce
+        contrôle"
+    "Quand un changement est poussé, la chaîne d'intégration du projet doit exécuter chaque exemple de code que sa
+     documentation présente comme exécutable, et échouer s'il lève une erreur ou si son résultat diffère de celui écrit."
+    priority should
 }
 
 // -----------------------------------------------------------------------------
