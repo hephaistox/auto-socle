@@ -49,6 +49,12 @@
     "Réglage du dépôt : jeton en lecture par défaut ; chaque tâche qui écrit déclare ses droits dans .github/workflows"
     :le "2026-12-23"
     :lu "07a60e6388bc"}
+   "REQ-CHD-019"
+   {:titre "Programmes d'exécution fixés et suivis"
+    :statut :sans-objet
+    :raison "Le socle ne s'exécute pas : ses outils sont ceux de sa chaîne, que vise REQ-CHD-012"
+    :le "2026-12-23"
+    :lu "b7c45b640560"}
    "REQ-COD-001"
    {:titre "Code sans historique des modifications"
     :statut :tenue
@@ -127,7 +133,7 @@
     :preuve
     "Relecture du 2026-12-23 : specs/socle.edn n'adopte que socle_depot.sysreq, et aucune exigence n'y est sans objet faute de livraison"
     :le "2026-12-23"
-    :lu "c62989abf9ca"}
+    :lu "c4c194ff12f4"}
    "REQ-DPT-011" {:titre "Ni test ni autre environnement livré"
                   :statut :tenue
                   :preuve
@@ -150,6 +156,13 @@
                   :preuve "bb tidy"
                   :le "2026-12-23"
                   :lu "d5939549943c"}
+   "REQ-DPT-018"
+   {:titre "Commit non accepté signalé"
+    :statut :tenue
+    :preuve
+    "Protection de main : la forge refuse un commit dont le contrôle exigé n'a pas réussi, administrateurs compris"
+    :le "2026-12-23"
+    :lu "5781fa42600b"}
    "REQ-EXP-002" {:titre "Licence des ressources livrées"
                   :statut :sans-objet
                   :raison
