@@ -224,7 +224,7 @@ product "Politiques de l'organisation" {
       US-911 "En tant que mainteneur, je veux voir chaque exigence du socle qui s'applique à mon projet, et ce que
               j'en ai décidé, afin que ni une nouveauté ni un écart ne passent inaperçus." {
         acceptance-criteria {
-          AC-911-01 "Je vois les exigences du socle tenues, en écart (avec date et issue), en dérogation (avec date,
+          AC-911-01 "Je vois les exigences du socle tenues (avec leur preuve), en écart (avec date et issue), en dérogation (avec date,
                      raison et exigence du projet) et sans objet (avec date et raison)"
           AC-911-02 "Une exigence à classer, modifiée depuis son classement, déplacée ou qui ne s'applique plus m'est
                      signalée avec ses dates, sans bloquer le projet"
@@ -394,8 +394,8 @@ product "Politiques de l'organisation" {
   }
 
   constraint "Documentation alignée sur la livraison" {
-    statement "Les spécifications d'un projet sont sa documentation : elles se lisent, publiées à chaque livraison, là
-               où l'on cherche sa documentation, telles qu'elles sont pour ce qui est livré"
+    statement "Les spécifications d'un projet et la documentation de son code sont sa documentation : elles se lisent,
+               publiées à chaque livraison, au même endroit, telles qu'elles sont pour ce qui est livré"
     source organizational
   }
 

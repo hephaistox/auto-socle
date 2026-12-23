@@ -1,14 +1,20 @@
 {:adopte ["socle_depot.sysreq"]
  :exigences
  {"socle_depot.sysreq"
-  {"REQ-CHD-001" {:titre "Livraison par la chaîne seulement"
-                  :statut :tenue
-                  :le "2026-12-22"
-                  :lu "f7e5948b63a2"}
-   "REQ-CHD-002" {:titre "Tests réussis avant de livrer"
-                  :statut :tenue
-                  :le "2026-12-22"
-                  :lu "1bbdf77db2cd"}
+  {"REQ-CHD-001"
+   {:titre "Livraison par la chaîne seulement"
+    :statut :tenue
+    :preuve
+    "Protection de main : une pull request à jour, administrateurs compris ; publication.yml publie depuis main seulement"
+    :le "2026-12-22"
+    :lu "f7e5948b63a2"}
+   "REQ-CHD-002"
+   {:titre "Tests réussis avant de livrer"
+    :statut :tenue
+    :preuve
+    "Protection de main : le contrôle « socle » de verification.yml, exigé avant toute fusion"
+    :le "2026-12-22"
+    :lu "1bbdf77db2cd"}
    "REQ-CHD-003"
    {:titre "Contenu livré contrôlé"
     :statut :sans-objet
@@ -18,42 +24,59 @@
     :lu "ddb1bac47a56"}
    "REQ-CHD-011" {:titre "Téléchargements qui résistent aux refus passagers"
                   :statut :tenue
+                  :preuve
+                  ".github/essayer.sh, et la reprise de la mise en ligne dans publication.yml"
                   :le "2026-12-22"
                   :lu "36779601f262"}
-   "REQ-CHD-012" {:titre "Outils de la chaîne à version fixée"
-                  :statut :tenue
-                  :le "2026-12-23"
-                  :lu "ecb4dae8731a"}
-   "REQ-CHD-015" {:titre "Essai avant la livraison"
-                  :statut :tenue
-                  :le "2026-12-22"
-                  :lu "b9fe6d0c5f66"}
+   "REQ-CHD-012"
+   {:titre "Outils de la chaîne à version fixée"
+    :statut :tenue
+    :preuve
+    ".github/tool-versions.env, lu par l'action « Outils » ; étapes tierces fixées par leur commit"
+    :le "2026-12-23"
+    :lu "ecb4dae8731a"}
+   "REQ-CHD-015"
+   {:titre "Essai avant la livraison"
+    :statut :tenue
+    :preuve
+    "Protection de main : le changement est vérifié sur sa branche, à jour de main, avant d'être fusionné"
+    :le "2026-12-22"
+    :lu "b9fe6d0c5f66"}
    "REQ-COD-001" {:titre "Code sans historique des modifications"
                   :statut :tenue
+                  :preuve "Relecture"
                   :le "2026-12-22"
                   :lu "bc96822f00fb"}
-   "REQ-COD-002" {:titre "Bibliothèques de l'organisation d'abord"
-                  :statut :tenue
-                  :le "2026-12-22"
-                  :lu "a5fd653cfd45"}
+   "REQ-COD-002"
+   {:titre "Bibliothèques de l'organisation d'abord"
+    :statut :tenue
+    :preuve
+    "Relecture : tools/ appelle auto-build pour la conversion, le registre, les mises à jour et les failles"
+    :le "2026-12-22"
+    :lu "a5fd653cfd45"}
    "REQ-DPT-001" {:titre "Chaque changement vérifié"
                   :statut :tenue
+                  :preuve "verification.yml, à chaque push : lint, formatage, bb test"
                   :le "2026-12-22"
                   :lu "c420d42bb2b5"}
    "REQ-DPT-002" {:titre "Licence déclarée"
                   :statut :tenue
+                  :preuve "LICENSE"
                   :le "2026-12-22"
                   :lu "167d8b21514b"}
    "REQ-DPT-003" {:titre "Dépendances utilisées seulement"
                   :statut :tenue
+                  :preuve "Relecture de bb.edn et de deps.edn"
                   :le "2026-12-22"
                   :lu "6e1ec0036c51"}
    "REQ-DPT-004" {:titre "Conformité au socle tenue à jour"
                   :statut :tenue
-                  :le "2026-12-22"
-                  :lu "71f14a067a74"}
+                  :preuve "bb registre, dans verification.yml"
+                  :le "2026-12-23"
+                  :lu "8675a7e37f42"}
    "REQ-DPT-005" {:titre "Dépôt propre en fin de travail"
                   :statut :tenue
+                  :preuve "bb tidy"
                   :le "2026-12-22"
                   :lu "8a79c29ac284"}
    "REQ-DPT-006" {:titre "Images livrées sans donnée personnelle cachée"
@@ -64,14 +87,23 @@
    "REQ-DPT-007"
    {:titre "Même structure de dossiers dans chaque projet"
     :statut :tenue
+    :preuve "Relecture"
     :raison
     "Scripts dans tools/, tests dans test/unit/. Les modèles à la racine sont ce que le socle livre, lus là par chaque projet : ils ne décrivent pas le dépôt"
     :le "2026-12-22"
     :lu "e6192b83454c"}
    "REQ-DPT-008" {:titre "Badges en tête du README"
                   :statut :tenue
+                  :preuve "README.md, relu"
                   :le "2026-12-22"
                   :lu "e9140f6a603f"}
+   "REQ-DPT-009"
+   {:titre "Branche d'intégration protégée"
+    :statut :tenue
+    :preuve
+    "Protection de main : ni suppression ni réécriture, contrôle « socle » exigé, administrateurs compris"
+    :le "2026-12-23"
+    :lu "450e635280e5"}
    "REQ-EXP-002" {:titre "Licence des ressources livrées"
                   :statut :sans-objet
                   :raison
@@ -87,46 +119,65 @@
     :lu "f33eb56854c2"}
    "REQ-LIV-005" {:titre "Spécifications publiées à chaque livraison"
                   :statut :tenue
+                  :preuve "publication.yml ; test documentation-test/completer"
                   :le "2026-12-23"
                   :lu "11d8efd1b9c4"}
+   "REQ-LIV-006" {:titre "Code documenté à chaque livraison"
+                  :statut :tenue
+                  :preuve "publication.yml : bb docs lit tools/ avec codox"
+                  :le "2026-12-23"
+                  :lu "1f3c559f8625"}
    "REQ-MAJ-001" {:titre "Mise à jour des dépendances"
                   :statut :tenue
+                  :preuve "bb deps, lancé par dependances.yml"
                   :le "2026-12-22"
                   :lu "5a3e419f741d"}
    "REQ-MAJ-002" {:titre "Mises à jour proposées chaque semaine"
                   :statut :tenue
+                  :preuve "dependances.yml, chaque lundi ; .github/dependabot.yml"
                   :le "2026-12-22"
                   :lu "746f01d1a768"}
    "REQ-MAJ-003" {:titre "Correctifs de sécurité proposés automatiquement"
                   :statut :tenue
+                  :preuve "failles.yml lance dependances.yml ; test dependances-test/corrige?"
                   :le "2026-12-22"
                   :lu "5451af40da0b"}
    "REQ-MAJ-004" {:titre "Failles cherchées à chaque changement"
                   :statut :tenue
+                  :preuve "failles.yml, à chaque push ; test dependances-test/a-corriger"
                   :le "2026-12-22"
                   :lu "6ee54855932b"}
    "REQ-MAJ-005" {:titre "Mise à jour vérifiée avant d'être fusionnée"
                   :statut :tenue
+                  :preuve "fusion.yml ne fusionne qu'après « Vérification » ; protection de main"
                   :le "2026-12-22"
                   :lu "15cd4f1c5c85"}
    "REQ-MAJ-006" {:titre "Mise à jour validée fusionnée sur la branche d'intégration"
                   :statut :tenue
+                  :preuve "fusion.yml"
                   :le "2026-12-22"
                   :lu "6eabe56602bf"}
    "REQ-MAJ-007" {:titre "Délai avant d'adopter une version externe"
                   :statut :tenue
+                  :preuve
+                  "test dependances-test/maj-specy ; délai de 7 jours dans .github/dependabot.yml"
                   :le "2026-12-22"
                   :lu "727f6356942e"}
-   "REQ-MAJ-008" {:titre "Chaîne d'intégration hors de portée des mises à jour automatiques"
-                  :statut :tenue
-                  :le "2026-12-22"
-                  :lu "85793f7bbfaa"}
+   "REQ-MAJ-008"
+   {:titre "Chaîne d'intégration hors de portée des mises à jour automatiques"
+    :statut :tenue
+    :preuve
+    "dependances.yml ne propose que bb.edn, deps.edn et .github/tool-versions.env (add-paths)"
+    :le "2026-12-22"
+    :lu "85793f7bbfaa"}
    "REQ-MAJ-009" {:titre "Dépendances internes à jour exigées sur la branche d'intégration"
                   :statut :tenue
+                  :preuve "bb deps-check main, dans verification.yml"
                   :le "2026-12-22"
                   :lu "61054d0cd02c"}
    "REQ-SEC-012" {:titre "Aucun secret exposé"
                   :statut :tenue
+                  :preuve "Recherche de secrets de GitHub, active sur le dépôt"
                   :le "2026-12-22"
                   :lu "a5bc6c4b751c"}
    "REQ-SEC-014"
@@ -135,7 +186,10 @@
     :raison "Le socle ne livre que des modèles et des textes : aucune dépendance n'en fait partie"
     :le "2026-12-22"
     :lu "fd38f6369120"}
-   "REQ-STR-001" {:titre "Tests par propriété pour ce qui vaut pour toute entrée"
-                  :statut :tenue
-                  :le "2026-12-22"
-                  :lu "daa74c1d8720"}}}}
+   "REQ-STR-001"
+   {:titre "Tests par propriété pour ce qui vaut pour toute entrée"
+    :statut :tenue
+    :preuve
+    "tests verifier-test/toute-liste-ecrite-puis-lue, toute-exigence-inconnue-est-vue, tout-identifiant-repete-est-vu"
+    :le "2026-12-22"
+    :lu "daa74c1d8720"}}}}
