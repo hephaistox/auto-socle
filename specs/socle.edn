@@ -113,6 +113,11 @@
     "Protection de main : ni suppression ni réécriture, contrôle « socle » exigé, administrateurs compris"
     :le "2026-12-23"
     :lu "450e635280e5"}
+   "REQ-DPT-015" {:titre "Une seule tâche pour les contrôles"
+                  :statut :tenue
+                  :preuve "bb gha, seule tâche de commit_validation.yml"
+                  :le "2026-12-23"
+                  :lu "ff3966f5d923"}
    "REQ-EXP-002" {:titre "Licence des ressources livrées"
                   :statut :sans-objet
                   :raison
@@ -153,17 +158,17 @@
                   :le "2026-12-22"
                   :lu "5451af40da0b"}
    "REQ-MAJ-004" {:titre "Failles cherchées à chaque changement"
-                  :statut :tenue
-                  :preuve "vulnerabilities.yml, à chaque push ; test dependances-test/a-corriger"
+                  :statut :ecart
+                  :raison "bb vulns ne cherche ni ne nomme les étapes tierces des workflows"
                   :le "2026-12-23"
-                  :lu "e67a6e11e3f8"}
+                  :lu "0d4698e53563"}
    "REQ-MAJ-005"
    {:titre "Mise à jour vérifiée avant d'être fusionnée"
     :statut :tenue
     :preuve
-    "dependencies.yml et dependabot_merge.yml n'avancent main qu'après chaque contrôle réussi ; protection de main"
-    :le "2026-12-22"
-    :lu "15cd4f1c5c85"}
+    "« Dependabot merge » et « Dependencies » ne font avancer main qu'après « Commit validation » réussie ; protection de main : contrôle exigé"
+    :le "2026-12-23"
+    :lu "849d16467596"}
    "REQ-MAJ-006" {:titre "Mise à jour validée fusionnée sur la branche d'intégration"
                   :statut :tenue
                   :preuve "dependencies.yml et dependabot_merge.yml"

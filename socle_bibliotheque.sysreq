@@ -78,6 +78,15 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
      épinglage précédent."
     priority must
 
+  REQ-BIB-016 "Consommateurs internes déclarés" : ubiquitous
+    depends-on REQ-BIB-006
+    source "Constraint: Versions éprouvées par les consommateurs"
+    :: "Un consommateur oublié n'est attendu par personne (REQ-BIB-009), et rien ne le signale. Celui qui est une
+        application se lit sur sa branche d'intégration, la"
+    "La bibliothèque doit tenir la liste de tous ses consommateurs internes, avec la branche d'intégration de chacun, et
+     donner la raison de chacun de ceux que sa version finale n'attend pas."
+    priority should
+
   REQ-BIB-008 "Version candidate publiée seulement quand rien ne la bloque dans le dépôt" : unwanted
     depends-on REQ-CHD-001, REQ-DPT-005
     source "Constraint: Versions éprouvées par les consommateurs"
