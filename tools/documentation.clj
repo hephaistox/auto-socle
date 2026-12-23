@@ -5,7 +5,6 @@
   convertit ; ici, le Markdown est complété pour être lu sans connaître Specy : titres clairs, un champ par ligne, une
   ancre par identifiant, et un lien de chaque identifiant cité vers sa définition."
   (:require
-   [auto-build.echo       :refer [level1-header]]
    [auto-build.tasks.docs :as docs]
    [babashka.fs           :as fs]
    [babashka.process      :as process]
@@ -134,17 +133,24 @@
 ;; ********************************************************************************
 
 (defn- convertir
-  "Convertit les modèles en Markdown dans `tmp` ; sort en erreur si l'un d'eux ne se convertit pas. Rend
-  `{fichier markdown}`."
+  "Convertit les modèles en Markdown dans `tmp`, en parallèle : specy met plus de temps à démarrer qu'à convertir. Sort
+  en erreur si l'un d'eux ne se convertit pas. Rend `{fichier markdown}`."
   [tmp modeles]
-  (let [{:keys [status]} (docs/specy-pages {:status :success} level1-header "." tmp ".")]
-    (when-not (= :success status) (System/exit 1))
-    (into
-     {}
-     (for [modele modeles]
-       [modele
-        ;; auto-build commence chaque page par son propre titre
-        (str/replace-first (slurp (fs/file tmp (docs/specy-page-name modele))) #"^# .*\n+" "")]))))
+  (let [convertis
+        (doall (pmap
+                (fn [modele]
+                  (let [md (str (fs/path tmp (docs/specy-page-name modele)))
+                        {:keys [exit]}
+                        (apply process/shell {:continue true} (docs/specy-md-cmd modele md))]
+                    [modele
+                     (when (zero? exit)
+                       ;; auto-build commence chaque page par son propre titre
+                       (str/replace-first (docs/specy-page "" modele (slurp md)) #"^# .*\n+" ""))]))
+                modeles))]
+    (when-let [refuses (seq (keep (fn [[modele md]] (when-not md modele)) convertis))]
+      (println "Modèles que specy ne convertit pas :" (str/join ", " refuses))
+      (System/exit 1))
+    (into {} convertis)))
 
 (defn- codox
   "Lance codox sur les outils et les pages `pages`, avec les bibliothèques de babashka que ces outils utilisent."
@@ -152,7 +158,7 @@
   (let [{:keys [out]} (process/shell {:out :string} "bb print-deps --format deps")]
     (process/shell "clojure"
                    "-Sdeps"
-                   out
+                   (str/trim out) ; comme dans la chaîne, qui garde ce classpath en cache
                    "-X:codox"
                    ":output-path" (pr-str dossier)
                    ":doc-files" (pr-str (mapv str pages)))))

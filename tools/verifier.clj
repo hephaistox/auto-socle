@@ -230,8 +230,10 @@
   "Contrôle le socle de `dossier` ; sort en erreur si un contrôle échoue."
   [dossier]
   (let [fichiers (lire dossier)
-        refuses (doall (remove #(valide-par-specy? dossier %)
-                               (remove #{"README.md"} (keys fichiers))))
+        modeles (remove #{"README.md"} (keys fichiers))
+        ;; En parallèle : specy met plus de temps à démarrer qu'à lire un fichier
+        refuses (keep (fn [[nom valide?]] (when-not valide? nom))
+                      (doall (pmap (juxt identity #(valide-par-specy? dossier %)) modeles)))
         trouvees (erreurs fichiers)
         signalees (dependances fichiers)
         prefixe (if (= "true" (System/getenv "GITHUB_ACTIONS")) "::warning::" "À revoir - ")]

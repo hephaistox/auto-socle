@@ -3,11 +3,19 @@ description: Installe specy au commit SPECY_REF de .github/tool-versions.env ; d
 runs:
   using: composite
   steps:
-    - name: Specy
+    - name: Specy déjà construit
+      # Sa construction dure plus que les contrôles : elle n'est refaite que si specy, Node ou ce fichier change
+      id: cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.cache/specy
+        key: specy-${{ env.SPECY_REF }}-node-${{ env.NODE_VERSION }}-${{ hashFiles('.github/actions/specy/action.yml') }}
+    - name: Construction de specy
+      if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
       # Un téléchargement refusé est réessayé 30 puis 60 s plus tard (REQ-CHD-011)
       run: |
-        dir="$RUNNER_TEMP/specy"
+        dir="$HOME/.cache/specy"
         for attempt in 1 2 3; do
           rm -rf "$dir"
           git clone -q --filter=blob:none https://github.com/specy-ai/specy.git "$dir" && git -C "$dir" checkout -q "$SPECY_REF" \
@@ -20,6 +28,13 @@ runs:
         npx langium generate
         node scripts/embed-schemas.mjs
         npx tsc
+        # Le cache ne garde que ce qui sert à lancer specy
+        npm prune --omit=dev --no-audit --no-fund
+        rm -rf "$dir/.git"
+    - name: Commande specy
+      shell: bash
+      run: |
+        cd ~/.cache/specy/metamodels/src/langium/specy-domain
         mkdir -p ~/.local/bin
         printf '#!/usr/bin/env bash\nexec node "%s" "$@"\n' "$PWD/out/cli/specy.js" > ~/.local/bin/specy
         chmod +x ~/.local/bin/specy
