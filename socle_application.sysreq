@@ -149,8 +149,9 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
   REQ-SEC-001 "Échanges chiffrés" : ubiquitous
     source "Constraint: Sécurité"
     :: "Sécurité des données personnelles (RGPD, art. 32), y compris entre les serveurs de l'application"
-    "L'application doit chiffrer avec TLS 1.2 ou plus récent tous les échanges entre ses clients et ses serveurs
-     et entre ses propres serveurs."
+    "L'application doit chiffrer avec TLS 1.2 ou plus récent tous les échanges entre ses clients et ses serveurs,
+     entre ses propres serveurs et avec les services externes qu'elle appelle, dont l'envoi d'e-mails, et renoncer à
+     l'échange si le chiffrement est refusé."
     priority must
 
   REQ-SEC-002 "Refus des connexions non chiffrées" : unwanted
@@ -212,6 +213,15 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
      autorisé à ce niveau sur l'une des fenêtres de temps de son point d'entrée (seconde, minute, heure, jour),
      alors l'application doit refuser ses requêtes suivantes vers ce point d'entrée jusqu'à la fin de cette fenêtre,
      en indiquant quand réessayer."
+    priority must
+
+  REQ-SEC-022 "Adresse de la source vue par le relais" : unwanted
+    depends-on REQ-SEC-007
+    source "Constraint: Sécurité"
+    :: "Un en-tête comme X-Forwarded-For commence par ce que le client envoie : lu sans précaution, il laisse chacun
+        choisir son adresse et annule toute limite par source"
+    "Si une requête arrive par un relais de l'hébergeur, alors l'application doit prendre pour adresse de sa source
+     celle que ce relais a constatée, jamais une adresse que le client a pu écrire lui-même."
     priority must
 
   REQ-SEC-008 "Durée maximale de traitement" : unwanted
@@ -797,6 +807,16 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
         un commit de la, jamais par un commit fait ou poussé directement sur main"
     "Si un commit qui n'est pas déjà sur la branche la arrive sur la branche main, alors la chaîne de déploiement
      doit le signaler comme une anomalie et ne pas le déployer en production."
+    priority must
+
+  REQ-CHD-017 "Production constatée après la livraison" : event-driven
+    depends-on REQ-CHD-007, REQ-TST-007
+    source "Constraint: Chaîne de déploiement vérifiée"
+    :: "L'hébergeur construit après l'arrivée du commit : une construction ratée laisse l'ancienne version en service, et
+        la livraison passe pour réussie. L'application donne le commit dont elle est construite, sans donnée personnelle"
+    "Quand un commit est livré en production, la chaîne de déploiement doit vérifier que l'application en service est
+     construite de ce commit et que son état de santé (REQ-TST-007) est bon, et échouer si ce n'est pas le cas dans le
+     délai qu'elle fixe."
     priority must
 
   REQ-CHD-013 "Réglages tenus hors du dépôt vérifiés" : unwanted
