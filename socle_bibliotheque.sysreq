@@ -43,6 +43,15 @@ requirements "Conception d'une bibliothèque" scoped-to ConceptionBibliotheque {
      l'ordre de ses traitements."
     priority should
 
+  REQ-BIB-013 "Moteur de journalisation au choix du projet" : ubiquitous
+    depends-on REQ-BIB-003
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Deux moteurs imposés se heurtent dans l'application qui les réunit. Sans objet pour une bibliothèque qui n'écrit
+        aucun journal"
+    "La bibliothèque doit écrire ses journaux par une interface dont le projet qui l'utilise choisit le moteur, et n'en
+     imposer aucun."
+    priority should
+
   REQ-BIB-004 "Sans état propre" : ubiquitous
     source "Constraint: Bibliothèques réutilisables"
     :: "Un état caché dans la bibliothèque se partage à l'insu des projets et rend les tests dépendants de leur ordre"
@@ -52,7 +61,8 @@ requirements "Conception d'une bibliothèque" scoped-to ConceptionBibliotheque {
   REQ-BIB-005 "Validation à la construction" : ubiquitous
     source "Constraint: Bibliothèques réutilisables"
     :: "Une erreur de paramètre se voit là où elle est faite, une seule fois, et l'usage reste rapide"
-    "La bibliothèque doit valider les paramètres d'un objet quand elle le construit, et non à chacun de ses usages."
+    "La bibliothèque doit valider les paramètres d'un objet quand elle le construit, et non à chacun de ses usages,
+     et dire, pour un paramètre refusé, lequel est invalide et ce qui était attendu, sans donner la valeur d'un secret."
     priority should
 }
 
