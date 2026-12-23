@@ -5,15 +5,8 @@
 // chacun de ses changements (pour une application, la partie de sa chaîne de déploiement qui précède le déploiement).
 // Une application l'adopte avec socle_application.sysreq, une bibliothèque avec socle_bibliotheque.sysreq (README.md) ;
 // un projet qui s'utilise depuis son dépôt, sans être déployé ni publié en versions (outillage, spécifications),
-// l'adopte seul. Trois termes se précisent selon cette nature :
-//   « livrer » : mettre une version à disposition de ceux qui l'utilisent — déployer en production une application,
-//                publier une version finale d'une bibliothèque, fusionner un changement sur la branche d'intégration
-//                d'un projet qui s'utilise depuis son dépôt. Tout projet utilisé est donc livré ;
-//   « sa branche d'intégration » : la branche où arrivent les changements validés — la pour une application, main
-//                pour une bibliothèque ou un projet qui s'utilise depuis son dépôt ;
-//   « son étape d'essai » : là où une version sert avant d'être livrée — l'environnement la d'une application, la
-//                version candidate d'une bibliothèque, éprouvée par ses consommateurs internes, la branche du
-//                changement, vérifiée par sa chaîne, d'un projet qui s'utilise depuis son dépôt.
+// l'adopte seul. « Livrer », « sa branche d'intégration » et « son étape d'essai » se lisent selon cette nature
+// (REQ-DPT-010).
 // Le socle ne cite aucun projet.
 // Contextes : Chaîne d'intégration (DPT, CHD), Chaîne de livraison (CHD, LIV, SEC, EXP), Mises à jour des
 // dépendances (MAJ), Code et dépôt (COD, DPT, SEC), Stratégie de test (STR).
@@ -247,6 +240,16 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
      chaîne doit la fusionner sans intervention sur sa branche d'intégration."
     priority must
 
+  REQ-MAJ-010 "Mise à jour en retard reprise" : unwanted
+    depends-on REQ-MAJ-006, REQ-DPT-009
+    source "Constraint: Dépendances à jour"
+    :: "Une branche d'intégration protégée peut n'accepter qu'une branche à jour (REQ-DPT-009) : dès qu'elle avance, une
+        mise à jour déjà vérifiée y est refusée, et resterait ouverte sans que personne ne le voie. Sans objet quand la
+        forge accepte une branche en retard"
+    "Si la branche d'intégration refuse une mise à jour proposée automatiquement parce qu'elle est en retard, alors la
+     chaîne du projet doit la remettre à jour, la vérifier de nouveau, puis la fusionner sans intervention."
+    priority must
+
   REQ-MAJ-007 "Délai avant d'adopter une version externe" : ubiquitous
     depends-on REQ-MAJ-001
     source "Constraint: Dépendances à jour ; Constraint: Sécurité"
@@ -288,6 +291,23 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
 requirements "Code et dépôt" scoped-to Code {
   prd-source "organisation.prd"
 
+  REQ-DPT-010 "Termes du socle lus selon la nature du projet" : ubiquitous
+    source "Constraint: Conformité au socle"
+    :: "Ces termes décident de ce qui s'applique : définis dans une exigence, leur changement se voit dans chaque
+        registre. Tout projet utilisé est livré, donc aucune exigence de livraison n'est sans objet au motif qu'il
+        n'est ni déployé ni publié. La nature se lit dans les fichiers adoptés : ceux d'une application, ceux d'une
+        bibliothèque, ou socle_depot.sysreq seul pour un projet qui s'utilise depuis son dépôt (outillage,
+        spécifications).
+        Livrer, c'est déployer une application en production, publier une version finale d'une bibliothèque, ou
+        fusionner un changement sur la branche d'intégration d'un projet qui s'utilise depuis son dépôt.
+        Sa branche d'intégration, où arrivent les changements validés, est la pour une application, main sinon.
+        Son étape d'essai, où une version sert avant d'être livrée, est l'environnement la d'une application, la
+        version candidate d'une bibliothèque, que ses consommateurs internes éprouvent, ou la branche du changement,
+        vérifiée par sa chaîne, d'un projet qui s'utilise depuis son dépôt"
+    "Le projet doit appliquer chaque exigence du socle en lisant « livrer », « sa branche d'intégration » et « son étape
+     d'essai » au sens que leur donne sa nature : application, bibliothèque, ou projet qui s'utilise depuis son dépôt."
+    priority must
+
   REQ-COD-001 "Code sans historique des modifications" : ubiquitous
     source "Constraint: Code sans historique"
     :: "Exemples visés : « ajouté le… », « avant, on… », « remplace l'ancienne fonction », journal en tête de fichier,
@@ -301,13 +321,21 @@ requirements "Code et dépôt" scoped-to Code {
   REQ-COD-002 "Bibliothèques de l'organisation d'abord" : event-driven
     source "AC-913-01 à AC-913-04 ; Constraint: Réutilisation d'abord"
     :: "Une fonction écrite deux fois diverge : chaque projet corrige la sienne, et les utilisateurs voient deux
-        comportements. S'applique à une application comme à une bibliothèque qui en utilise une autre. L'ordre va de ce qui coûte le moins à
-        l'organisation à ce qui lui coûte le plus ; « conforme » veut dire qui tient les exigences du projet, socle compris. Une version locale
-        n'est pas une dérogation : c'est un reste à reprendre, que son issue empêche d'oublier"
-    "Quand un projet a besoin d'une fonction, il doit retenir la première de ces solutions qui convient : utiliser celle
-     qu'une bibliothèque de l'organisation propose, si elle est conforme ; sinon faire amender cette fonction dans sa bibliothèque ;
-     sinon en ajouter une nouvelle dans la bibliothèque de l'organisation dont elle relève ; et, en dernier recours seulement, l'écrire
-     dans le projet, avec une issue qui dit pourquoi et vers quelle bibliothèque la porter."
+        comportements. S'applique à une application comme à une bibliothèque qui en utilise une autre. L'ordre va de ce
+        qui coûte le moins à l'organisation à ce qui lui coûte le plus : utiliser la fonction d'une bibliothèque ; la
+        faire amender si elle n'est pas conforme ; en ajouter une à la bibliothèque dont elle relève ; et, en dernier
+        recours, l'écrire dans le projet (REQ-COD-003). « Conforme » veut dire qui tient les exigences du projet, socle
+        compris"
+    "Quand un projet a besoin d'une fonction qui relève d'une bibliothèque de l'organisation, il doit utiliser celle de
+     cette bibliothèque, au besoin amendée ou ajoutée pour lui."
+    priority must
+
+  REQ-COD-003 "Version locale suivie jusqu'à sa reprise" : unwanted
+    depends-on REQ-COD-002
+    source "AC-913-01 à AC-913-04 ; Constraint: Réutilisation d'abord"
+    :: "Une version locale n'est pas une dérogation : c'est un reste à reprendre, que son issue empêche d'oublier"
+    "Si un projet écrit lui-même une fonction qui relève d'une bibliothèque de l'organisation, alors il doit la suivre
+     par une issue qui dit pourquoi et vers quelle bibliothèque la porter."
     priority must
 
   REQ-DPT-007 "Même structure de dossiers dans chaque projet" : ubiquitous
@@ -330,11 +358,18 @@ requirements "Code et dépôt" scoped-to Code {
         Le découpage à l'intérieur de src/ (par plateforme, par exemple) se choisit dans la liaison technique du projet.
         Un dossier qu'un outil impose (.github, bench…) garde le nom que cet outil attend"
     "Le projet doit ranger son code livré dans src/, les fichiers livrés avec lui dans resources/, ses tests dans
-     test/<sorte>/ avec la même arborescence que src/, ceux écrits dans un autre langage que le sien dans
-     test/<langage>/, ses données de test dans test/resources/, ce qui est propre à une façon de le construire ou de le
-     lancer dans env/<nom>/, ses modèles dans specs/, sa documentation dans docs/ et ses scripts dans tools/, et ne doit
-     placer aucun test hors de test/, ni rien livrer de test/, ni livrer d'env/ autre chose que le dossier de
-     l'environnement où il est déployé ou de l'artefact livré."
+     test/<sorte>/ ou test/<langage>/, ses données de test dans test/resources/, ce qui est propre à une façon de le
+     construire ou de le lancer dans env/<nom>/, ses modèles dans specs/, sa documentation dans docs/ et ses scripts
+     dans tools/."
+    priority should
+
+  REQ-DPT-011 "Ni test ni autre environnement livré" : ubiquitous
+    depends-on REQ-DPT-007
+    source "Constraint: Structure commune ; Constraint: Livraison minimale"
+    :: "Le chemin d'un fichier dit s'il est livré : encore faut-il que la construction s'y tienne. Un projet qui s'utilise
+        depuis son dépôt y laisse ses tests, mais rien de ce qu'il exécute ou publie n'en vient"
+    "Le projet ne doit livrer aucun fichier de test/, ni d'env/ aucun autre dossier que celui de l'environnement où il
+     est déployé ou de l'artefact livré."
     priority should
 
   REQ-DPT-008 "Badges en tête du README" : ubiquitous
@@ -376,17 +411,24 @@ requirements "Code et dépôt" scoped-to Code {
     source "AC-911-01 à AC-911-05 ; Constraint: Conformité au socle"
     :: "Chaque exigence du socle qui s'applique au projet s'applique par défaut, dès son arrivée sur la branche main du
         socle, sans que le projet la cite. Le registre rend explicite ce qui est tenu, ce qui ne l'est pas encore et ce
-        qui est écarté, avec ses dates. Une preuve dit où regarder pour voir que l'exigence est tenue : un test, une étape
-        de la chaîne, un réglage de la forge, un fichier, ou à défaut la relecture faite et ce qu'elle a couvert ; sans
-        elle, une exigence classée tenue par habitude cache un écart. Est sans objet une exigence qui porte sur ce que le projet n'a pas (une dépendance
-        livrée, dans un projet qui n'en livre aucune), alors qu'une dérogation écarte une règle qui le concerne ; une exigence nouvelle ou modifiée se voit et se classe une à une. Chaque fichier
-        du socle dit en tête ceux qu'il inclut, et le contrôle affiche la chaîne complète : rien ne s'applique en
-        silence. Outil : le contrôle des dépendances
-        d'auto-build (bb deps-check, bb socle)"
-    "Le projet doit tenir un registre de conformité au socle, specs/socle.edn, qui nomme les fichiers du socle qu'il
-     adopte, et classe chaque exigence du socle qui s'applique à lui : tenue avec sa preuve, en écart avec l'issue qui le suit,
-     en dérogation avec sa raison et l'exigence du projet qui la pose, ou sans objet avec sa raison, avec son titre, la date de son classement et l'empreinte du
-     texte lu."
+        qui est écarté. Est sans objet une exigence qui porte sur ce que le projet n'a pas (une dépendance livrée, dans
+        un projet qui n'en livre aucune), alors qu'une dérogation écarte une règle qui le concerne. Chaque entrée porte
+        son titre, sa date et l'empreinte du texte lu : une exigence nouvelle ou modifiée se voit et se classe une à une.
+        Chaque fichier du socle dit en tête ceux qu'il inclut, et le contrôle affiche la chaîne complète : rien ne
+        s'applique en silence. Outil : le contrôle des dépendances d'auto-build (bb deps-check, bb socle)"
+    "Le projet doit tenir un registre de conformité, specs/socle.edn, qui nomme les fichiers du socle qu'il adopte et
+     classe chaque exigence qui s'applique à lui : tenue, en écart avec l'issue qui le suit, en dérogation avec sa raison
+     et l'exigence du projet qui la pose, ou sans objet avec sa raison."
+    priority must
+
+  REQ-DPT-012 "Preuve de chaque exigence tenue" : ubiquitous
+    depends-on REQ-DPT-004
+    source "AC-911-01 ; Constraint: Conformité au socle"
+    :: "Une exigence classée tenue par habitude cache un écart. La preuve dit où regarder : un test, une étape de la
+        chaîne, un réglage de la forge, un fichier. Ce qu'aucun contrôle ne montre se relit, et « relecture » seul ne
+        prouve rien : la date dit si elle a vieilli, ce qui a été lu dit ce qu'elle ne couvre pas"
+    "Le registre de conformité du projet doit donner, pour chaque exigence classée tenue, un test, une étape de la chaîne,
+     un réglage ou un fichier qui existe et la montre, ou à défaut la date d'une relecture et ce qu'elle a couvert."
     priority must
 
   REQ-DPT-009 "Branche d'intégration protégée" : unwanted
@@ -402,16 +444,29 @@ requirements "Code et dépôt" scoped-to Code {
     priority should
 
   REQ-DPT-005 "Dépôt propre en fin de travail" : event-driven
+    source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
+    :: "Une modification non commitée se perd, une branche morte trompe sur ce qui est vivant. Les branches du projet sont
+        sa branche d'intégration et celles qu'il publie (gh-pages). Outil : bb tidy d'auto-build"
+    "Quand un travail est déclaré terminé, le dépôt du projet ne doit avoir aucune modification non commitée, aucun
+     fichier non suivi, aucune remise de côté (stash), aucun commit non poussé, ni aucune branche autre que celles du
+     projet, en local comme sur le dépôt distant."
+    priority should
+
+  REQ-DPT-013 "Rien en attente de décision en fin de travail" : event-driven
     depends-on REQ-DPT-004
     source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
-    :: "Ce qui reste en cours s'oublie : une modification non commitée se perd, une branche morte trompe sur ce qui
-        est vivant, une issue ou une pull request ouverte attend une décision, une chaîne rouge cache le prochain
-        échec, une exigence du socle non classée ou en écart (REQ-DPT-004) est un travail qui reste. Les branches du projet sont sa branche d'intégration et celles qu'il publie (gh-pages). Outil : bb tidy
-        d'auto-build"
-    "Quand un travail est déclaré terminé, le dépôt du projet ne doit avoir aucune modification non commitée, aucun
-     fichier non suivi, aucune remise de côté (stash), aucun commit non poussé, aucune branche autre que celles du
-     projet, ni locale ni sur le dépôt distant, aucune issue ni pull request ouverte, aucune exigence du socle à
-     classer ni en écart, et la dernière exécution de chaque workflow sur sa branche d'intégration doit avoir réussi."
+    :: "Ce qui reste en cours s'oublie : une issue ou une pull request ouverte attend une décision, une exigence du socle
+        non classée ou en écart est un travail qui reste. Outil : bb tidy d'auto-build"
+    "Quand un travail est déclaré terminé, le projet ne doit avoir aucune issue ni pull request ouverte, ni aucune
+     exigence du socle à classer ou en écart."
+    priority should
+
+  REQ-DPT-014 "Chaîne verte en fin de travail" : event-driven
+    depends-on REQ-DPT-001
+    source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
+    :: "Une chaîne rouge cache le prochain échec. Outil : bb tidy d'auto-build"
+    "Quand un travail est déclaré terminé, la dernière exécution de chaque workflow du projet sur sa branche d'intégration
+     doit avoir réussi."
     priority should
 }
 
