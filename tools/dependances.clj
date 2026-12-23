@@ -17,9 +17,9 @@
    [clojure.string                 :as str])
   (:import (java.time Duration Instant)))
 
-(def versions ".github/tool-versions.env")
+(def versions "Les versions fixées des outils de la chaîne." ".github/tool-versions.env")
 
-(def specy-url "https://github.com/specy-ai/specy.git")
+(def specy-url "Le dépôt de specy." "https://github.com/specy-ai/specy.git")
 
 (def specy-npm "Le paquet npm de specy, dans son dépôt." "metamodels/src/langium/specy-domain")
 
@@ -52,11 +52,17 @@
 ;; ********************************************************************************
 
 (defn- dependances-maven
-  "Les dépendances Maven de l'outillage bb, transitives comprises."
+  "Les dépendances Maven de l'outillage bb et des alias de `deps.edn`, transitives comprises."
   []
   (let [tmp (fs/create-temp-dir)]
     (try (spit (str (fs/path tmp "deps.edn"))
-               (:out (process/shell {:out :string} "bb print-deps --format deps")))
+               (update (edn/read-string (:out (process/shell {:out :string}
+                                                             "bb print-deps --format deps")))
+                       :deps
+                       merge
+                       (into {}
+                             (mapcat (juxt :deps :extra-deps))
+                             (vals (:aliases (edn/read-string (slurp "deps.edn")))))))
          (vulns/listed-deps (:out (process/shell {:dir (str tmp)
                                                   :out :string}
                                                  "bb clojure -X:deps list :format :edn")))
@@ -168,10 +174,11 @@
       (println "specy reste à" actuel))))
 
 (defn mettre-a-jour
-  "Met à jour auto-build, les outils de la chaîne et specy. Avec `--security`, le tout dernier commit de specy n'attend
+  "Met à jour auto-build, les bibliothèques de `deps.edn`, les outils de la chaîne et specy. Avec `--security`, le tout dernier commit de specy n'attend
   pas les 7 jours s'il corrige une faille ; les autres outils attendent : une faille de l'un ne dispense pas les autres."
   [args]
   (when-let [echec (maintenance/update-pins level1-header ".")] (System/exit echec))
+  (when-let [echec (maintenance/upgrade-clojure-deps level1-header "." false)] (System/exit echec))
   (tool-versions/update-tool-versions level1-header ".")
   (maj-specy versions
              specy-url

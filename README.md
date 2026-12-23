@@ -131,21 +131,28 @@ Il signale, sans échouer, une exigence qui dépend (`depends-on`) d'une autre q
 `bb registre` contrôle le registre du socle, par rapport au socle de ce dépôt et non à son `main` : une exigence modifiée
 se voit dès sa branche. `bb socle` donne les entrées à y écrire.
 
-`bb test` teste ces outils, écrits dans `tools/`, par les tests de `test/unit/`. La chaîne d'intégration lance les trois à chaque changement
-poussé, avec le lint et le formatage, et des outils aux versions fixées dans `.github/tool-versions.env`.
+`bb test` teste ces outils, écrits dans `tools/`, par les tests de `test/unit/`. La chaîne d'intégration lance les trois à
+chaque changement poussé, avec le lint, le formatage et la documentation, et des outils aux versions fixées dans
+`.github/tool-versions.env`.
 
 ## Publier
 
-À chaque changement de `main`, le workflow « Publication » met les modèles en ligne, sur les pages GitHub du dépôt.
-L'adresse d'une exigence ne dépend que de son fichier et de son identifiant, par exemple
-<https://hephaistox.github.io/auto-socle/socle_depot-sysreq.html#REQ-LIV-005>. `bb specifications` écrit les mêmes pages
-dans `target/site`, avec la tâche `specs-site` d'auto-build.
+À chaque changement de `main`, le workflow « Publication » met la documentation en ligne, sur
+<https://hephaistox.github.io/auto-socle/>. `bb docs` écrit la même dans `target/site`. On y trouve :
+
+- **Topics** : cette présentation, puis chaque modèle, converti en Markdown et rangé par niveau. Une exigence citée mène à
+  sa définition ;
+- **Namespaces** : le code des contrôles, dans `tools/`, lu par codox, avec un lien vers chaque source.
+
+L'adresse d'une exigence ne dépend que de son fichier et de son identifiant :
+<https://hephaistox.github.io/auto-socle/socle_depot-sysreq.html#REQ-LIV-005>. Le Markdown de chaque modèle est livré à
+côté de sa page : <https://hephaistox.github.io/auto-socle/socle_depot-sysreq.md>.
 
 ## Tenir à jour
 
 La chaîne du socle tient ses outils à jour sans intervention :
 
-- `bb deps` met à jour auto-build, les outils de `.github/tool-versions.env` et specy, chaque lundi ; Dependabot, les
+- `bb deps` met à jour auto-build, codox (`deps.edn`), les outils de `.github/tool-versions.env` et specy, chaque lundi ; Dependabot, les
   étapes tierces des workflows ;
 - `bb failles` cherche les failles publiées des outils, à chaque push et chaque matin. Une faille est signalée sans faire
   échouer, et lance la mise à jour. Écartée après examen, elle se déclare avec sa raison dans `vulns-ignore.edn` ;

@@ -3,12 +3,17 @@
  :tasks
  {deps
   {:doc
-   "Met à jour auto-build, les outils de la chaîne et specy ; --security : specy sans attendre 7 jours s'il corrige une faille"
+   "Met à jour auto-build, les bibliothèques de deps.edn, les outils de la chaîne et specy ; --security : specy sans attendre 7 jours s'il corrige une faille"
    :requires ([dependances])
    :task (dependances/mettre-a-jour *command-line-args*)}
   deps-check {:doc "auto-build épinglé sur son dernier commit, exigé vers main"
               :requires ([dependances])
               :task (dependances/controler *command-line-args*)}
+  docs
+  {:doc
+   "Écrit la documentation dans target/site, que la chaîne publie : le code par codox, les modèles en Markdown"
+   :requires ([documentation])
+   :task (documentation/publier)}
   failles {:doc "Signale les failles critiques ou hautes des outils"
            :requires ([dependances])
            :task (dependances/failles)}
@@ -18,19 +23,10 @@
   socle {:doc "Exigences à classer dans specs/socle.edn, avec leur texte et l'entrée à écrire"
          :requires ([registre])
          :task (registre/a-classer)}
-  specifications
-  {:doc "Écrit les modèles du socle en pages web dans target/site, que la chaîne publie"
-   :requires ([auto-build.tasks.specs-site :as specs-site] [auto-build.echo :refer [level1-header]])
-   :task (System/exit (specs-site/specs-site level1-header
-                                             "."
-                                             (current-task)
-                                             {:specs-dir "."
-                                              :target-dir "target/site"
-                                              :site-title "Socle des projets"
-                                              :lang "fr"}))}
   test {:doc "Tests des outils du socle"
-        :requires ([clojure.test :as t] [dependances-test] [verifier-test])
-        :task (let [{:keys [fail error]} (t/run-tests 'dependances-test 'verifier-test)]
+        :requires ([clojure.test :as t] [dependances-test] [documentation-test] [verifier-test])
+        :task (let [{:keys [fail error]}
+                    (t/run-tests 'dependances-test 'documentation-test 'verifier-test)]
                 (when (pos? (+ fail error)) (System/exit 1)))}
   tidy {:doc "Travail terminé : rien de non commité ni non poussé, ni branche, issue ou PR en trop"
         :requires ([auto-build.tasks.tidy :as tidy] [auto-build.echo :refer [level1-header]])

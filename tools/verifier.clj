@@ -9,7 +9,9 @@
    [clojure.set      :as set]
    [clojure.string   :as str]))
 
-(def aucun-inclus "// Inclut : aucun autre fichier")
+(def aucun-inclus
+  "La première ligne d'un fichier qui n'en inclut aucun."
+  "// Inclut : aucun autre fichier")
 
 ;; ********************************************************************************
 ;; *** Lecture

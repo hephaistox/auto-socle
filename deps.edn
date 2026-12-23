@@ -1,0 +1,15 @@
+{:aliases
+ {:antq {:deps {com.github.liquidz/antq {:mvn/version "2.11.1276"}
+                org.slf4j/slf4j-nop {:mvn/version "2.0.20"}}
+         :main-opts ["-m" "antq.core"]}
+  :codox
+  {:exec-args
+   {:description
+    "Les politiques et exigences communes aux projets d'Hephaistox, et le code de leurs contrôles."
+    :metadata {:doc/format :markdown}
+    :name "Socle des projets"
+    :source-paths ["tools"]
+    :source-uri "https://github.com/hephaistox/auto-socle/blob/{git-commit}/{filepath}#L{line}"}
+   :exec-fn codox.main/generate-docs
+   :extra-deps {codox/codox {:mvn/version "0.10.8"}}}}
+ :paths ["tools"]}
