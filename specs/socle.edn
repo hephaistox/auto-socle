@@ -211,6 +211,13 @@
                   :raison "Le dépôt ne garde aucun fichier construit : target/ n'est pas suivi"
                   :le "2026-12-23"
                   :lu "6744ac2713db"}
+   "REQ-LIV-008"
+   {:titre "Documentation incomplète jamais publiée"
+    :statut :tenue
+    :preuve
+    "tools/documentation.clj : une conversion en échec arrête bb docs, avant la mise en ligne"
+    :le "2026-12-23"
+    :lu "98cbae1914b6"}
    "REQ-MAJ-001" {:titre "Mise à jour des dépendances"
                   :statut :tenue
                   :preuve "bb deps, lancé par dependencies.yml"
@@ -239,11 +246,13 @@
     "« Dependabot merge » et « Dependencies » ne font avancer main qu'après « Commit validation » réussie ; protection de main : contrôle exigé"
     :le "2026-12-23"
     :lu "849d16467596"}
-   "REQ-MAJ-006" {:titre "Mise à jour validée fusionnée sur la branche d'intégration"
-                  :statut :tenue
-                  :preuve "dependencies.yml et dependabot_merge.yml"
-                  :le "2026-12-22"
-                  :lu "6eabe56602bf"}
+   "REQ-MAJ-006"
+   {:titre "Mise à jour validée fusionnée sur la branche d'intégration"
+    :statut :tenue
+    :preuve
+    ".github/scripts/integrate.sh d'auto-build, appelé par « Dependencies » et « Dependabot merge » : main avance sur le commit vérifié"
+    :le "2026-12-23"
+    :lu "c365eb507e1f"}
    "REQ-MAJ-007" {:titre "Délai avant d'adopter une version externe"
                   :statut :tenue
                   :preuve
