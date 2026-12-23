@@ -35,6 +35,14 @@ requirements "Conception d'une bibliothèque" scoped-to ConceptionBibliotheque {
      s'exécuter sur chacune."
     priority must
 
+  REQ-BIB-015 "Hasard rejouable" : optional
+    depends-on REQ-BIB-002
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Sans graine fournie, un résultat ne se rejoue pas, un test échoue au hasard et deux plateformes ne se comparent pas"
+    "Là où un calcul de la bibliothèque tire au hasard, elle doit en recevoir la graine de l'appelant et rendre le même
+     résultat pour les mêmes entrées et la même graine, sur chaque plateforme qu'elle cible."
+    priority should
+
   REQ-BIB-003 "Appelée, jamais appelante" : ubiquitous
     source "Constraint: Bibliothèques réutilisables"
     :: "Une bibliothèque, pas un framework : le projet garde la main sur sa structure, et peut n'en prendre qu'une
@@ -116,7 +124,8 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
     source "Constraint: Versions éprouvées par les consommateurs"
     :: "Un consommateur qui épingle une version doit toujours obtenir le même code : une version déplacée change sous
         lui sans qu'il le sache. Une version ratée est corrigée par une nouvelle"
-    "Une version publiée de la bibliothèque ne doit jamais désigner un autre commit que celui de sa publication."
+    "Une version publiée de la bibliothèque ne doit jamais désigner un autre commit que celui de sa publication ; la forge
+     doit refuser de déplacer ou de supprimer son étiquette."
     priority must
 
   REQ-BIB-012 "Documentation de l'API de chaque version" : event-driven
