@@ -113,6 +113,19 @@
     "Protection de main : ni suppression ni réécriture, contrôle « socle » exigé, administrateurs compris"
     :le "2026-12-23"
     :lu "450e635280e5"}
+   "REQ-DPT-016"
+   {:titre "Socle cité, jamais copié"
+    :statut :tenue
+    :preuve
+    "bb verifier, dans bb gha : chaque exigence citée est définie dans ce dépôt, qui est le socle"
+    :le "2026-12-23"
+    :lu "c3a78940c012"}
+   "REQ-DPT-017"
+   {:titre "Exigence non classée bloquante"
+    :statut :tenue
+    :preuve "bb deps-check, dans bb gha, échoue sur une exigence non classée ou un écart sans issue"
+    :le "2026-12-23"
+    :lu "3199e28de748"}
    "REQ-EXP-002" {:titre "Licence des ressources livrées"
                   :statut :sans-objet
                   :raison
