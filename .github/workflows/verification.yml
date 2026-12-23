@@ -25,9 +25,9 @@ jobs:
       - name: Specy
         uses: ./.github/actions/specy
       - name: Lint
-        run: clj-kondo --lint tools test/unit bb.edn
+        run: clj-kondo --lint tools test/unit bb.edn deps.edn
       - name: Formatage
-        run: zprint '{:search-config? true}' -fc bb.edn specs/socle.edn tools/*.clj test/unit/*.clj
+        run: zprint '{:search-config? true}' -fc bb.edn deps.edn specs/socle.edn tools/*.clj test/unit/*.clj
       - name: Dépendances à jour pour main
         # Un changement proposé vise main : un auto-build en retard le fait échouer ; à un push il est signalé (REQ-MAJ-009)
         run: bb deps-check ${{ github.event_name != 'push' && 'main' || '' }}
@@ -35,9 +35,9 @@ jobs:
         run: bb test
       - name: Contrôles du socle
         run: bb verifier
-      - name: Pages des spécifications
-        # Celles que « Publication » mettra en ligne : une page impossible à écrire se voit avant la fusion (REQ-LIV-005)
-        run: bb specifications
+      - name: Documentation
+        # Celle que « Publication » mettra en ligne : une page impossible à écrire se voit avant la fusion (REQ-LIV-005)
+        run: bash .github/essayer.sh bb docs
       - name: Registre de conformité
         # Mal formé, il fait échouer ; une exigence à classer est signalée (REQ-DPT-004)
         run: bb registre

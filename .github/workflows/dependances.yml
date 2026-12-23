@@ -35,6 +35,7 @@ jobs:
           delete-branch: true
           add-paths: |
             bb.edn
+            deps.edn
             .github/tool-versions.env
           commit-message: 'Dépendances : mise à jour'
           title: 'Dépendances : mise à jour'

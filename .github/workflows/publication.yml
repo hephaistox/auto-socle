@@ -1,6 +1,6 @@
 name: Publication
-# À chaque changement de main, publie les modèles du socle en pages web, lisibles sans outil, sur les pages GitHub du
-# dépôt (REQ-LIV-005). « Fusion » la lance pour les mises à jour, dont la fusion ne déclenche aucun workflow.
+# À chaque changement de main, publie la documentation du socle sur les pages GitHub du dépôt : ses modèles en Markdown,
+# lisibles sans outil, et le code de ses contrôles, lu par codox (REQ-LIV-005). « Fusion » la lance pour les mises à jour, dont la fusion ne déclenche aucun workflow.
 on:
   push:
     branches: [main]
@@ -29,8 +29,8 @@ jobs:
         uses: ./.github/actions/outils
       - name: Specy
         uses: ./.github/actions/specy
-      - name: Pages des spécifications
-        run: bb specifications
+      - name: Documentation
+        run: bash .github/essayer.sh bb docs
       - name: Préparation des pages
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
