@@ -12,4 +12,7 @@
     :source-uri "https://github.com/hephaistox/auto-socle/blob/{git-commit}/{filepath}#L{line}"}
    :exec-fn codox.main/generate-docs
    :extra-deps {codox/codox {:mvn/version "0.10.8"}}}}
+ ;; Un miroir de Maven Central, qui freine moins les robots, puis l'original en secours (REQ-CHD-011)
+ :mvn/repos {"central" {:url "https://maven-central.storage-download.googleapis.com/maven2/"}
+             "maven-central" {:url "https://repo1.maven.org/maven2/"}}
  :paths ["tools"]}

@@ -54,15 +54,15 @@
 (defn- dependances-maven
   "Les dépendances Maven et git de l'outillage bb et des alias de `deps.edn`, transitives comprises."
   []
-  (let [tmp (fs/create-temp-dir)]
+  (let [tmp (fs/create-temp-dir)
+        {:keys [aliases]
+         :as deps-edn}
+        (edn/read-string (slurp "deps.edn"))]
     (try (spit (str (fs/path tmp "deps.edn"))
-               (update (edn/read-string (:out (process/shell {:out :string}
-                                                             "bb print-deps --format deps")))
-                       :deps
-                       merge
-                       (into {}
-                             (mapcat (juxt :deps :extra-deps))
-                             (vals (:aliases (edn/read-string (slurp "deps.edn")))))))
+               (-> (edn/read-string (:out (process/shell {:out :string}
+                                                         "bb print-deps --format deps")))
+                   (merge (select-keys deps-edn [:mvn/repos]))
+                   (update :deps merge (into {} (mapcat (juxt :deps :extra-deps)) (vals aliases)))))
          (vulns/listed-deps (:out (process/shell {:dir (str tmp)
                                                   :out :string}
                                                  "bb clojure -X:deps list :format :edn")))

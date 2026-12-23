@@ -1,4 +1,7 @@
 {:deps {com.github.hephaistox/auto-build {:git/sha "4407e6f8279a8e775df74fb2e1175b3468882bef"}}
+ ;; Un miroir de Maven Central, qui freine moins les robots, puis l'original en secours (REQ-CHD-011)
+ :mvn/repos {"central" {:url "https://maven-central.storage-download.googleapis.com/maven2/"}
+             "maven-central" {:url "https://repo1.maven.org/maven2/"}}
  :paths ["tools" "test/unit"]
  :tasks
  {deps

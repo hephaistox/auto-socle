@@ -41,4 +41,4 @@ runs:
       # télécharge de nouveau
       if: steps.cache.outputs.cache-hit != 'true'
       shell: bash
-      run: bash .github/essayer.sh clojure -P -X:codox
+      run: bash .github/essayer.sh clojure -Sdeps "$(bb print-deps --format deps)" -P -X:codox
