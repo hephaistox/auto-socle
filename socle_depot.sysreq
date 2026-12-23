@@ -26,6 +26,14 @@ requirements "Chaîne d'intégration" scoped-to ChaineIntegration {
      le lint et tous les tests automatisés."
     priority must
 
+  REQ-DPT-015 "Une seule tâche pour les contrôles" : ubiquitous
+    depends-on REQ-DPT-001
+    source "Constraint: Chaîne d'intégration reproductible"
+    :: "Un échec se reproduit sans pousser, et un contrôle ajouté ne manque ni sur le poste ni dans la chaîne"
+    "La chaîne d'intégration du projet doit lancer le formatage, le lint et les tests automatisés par une seule tâche du
+     projet, qu'un développeur peut lancer à l'identique sur son poste."
+    priority should
+
   REQ-CHD-011 "Téléchargements qui résistent aux refus passagers" : unwanted
     depends-on REQ-DPT-001
     source "Constraint: Chaîne d'intégration reproductible"
@@ -248,11 +256,12 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
         recherche sur ce qui va être livré, avec les vulnérabilités publiées ce jour-là. Celle d'un outil de
         développement, de test ou de la chaîne n'atteint aucun utilisateur : elle est signalée et corrigée par la mise à
         jour (REQ-MAJ-003), sans arrêter le projet. Une dépendance épinglée sur un commit et un outil livré en binaire
-        se cherchent aussi, par leur commit ou leur version ; celui qu'aucune base publique ne suit est nommé, pour
+        se cherchent aussi, par leur commit ou leur version ; une étape tierce aussi, car la forge peut ne pas alerter pour
+        celle que fixe un commit (REQ-CHD-012) ; celui qu'aucune base publique ne suit est nommé, pour
         qu'on sache que seule sa mise à jour le protège. Une alerte écartée après examen (REQ-SEC-014) ne fait pas échouer"
     "Quand un changement est poussé, la chaîne d'intégration du projet doit chercher les vulnérabilités publiées de
-     gravité critique ou haute de chacune de ses dépendances, transitives, dépendances git et outils de la chaîne
-     compris, échouer si une dépendance livrée en présente une qui n'est pas écartée, signaler les autres sans échouer,
+     gravité critique ou haute de chacune de ses dépendances, transitives, dépendances git, outils et étapes
+     tierces de la chaîne compris, échouer si une dépendance livrée en présente une qui n'est pas écartée, signaler les autres sans échouer,
      et nommer les outils qu'aucune base publique de vulnérabilités ne suit."
     priority must
 
@@ -260,8 +269,8 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
     depends-on REQ-MAJ-002, REQ-MAJ-003
     source "Constraint: Dépendances à jour"
     :: "Une mise à jour automatique ne doit pas casser le projet en silence"
-    "Si un contrôle de la chaîne d'intégration du projet échoue sur une mise à jour proposée, alors cette mise à jour
-     ne doit pas être fusionnée."
+    "Si un contrôle de la chaîne d'intégration du projet échoue, ou ne s'est pas exécuté, sur une mise à jour proposée,
+     alors cette mise à jour ne doit pas être fusionnée."
     priority must
 
   REQ-MAJ-006 "Mise à jour validée fusionnée sur la branche d'intégration" : event-driven
