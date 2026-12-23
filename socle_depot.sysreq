@@ -156,6 +156,17 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     "Quand un projet dont le dépôt est public est livré, sa chaîne doit publier ses spécifications, sous une forme
      lisible sans outil, à l'endroit où l'on cherche sa documentation."
     priority must
+
+  REQ-LIV-006 "Code documenté à chaque livraison" : event-driven
+    depends-on REQ-LIV-005
+    source "Constraint: Documentation alignée sur la livraison"
+    :: "Les spécifications disent ce que fait le projet, la documentation de son code comment il le fait : on les lit au
+        même endroit. Elle est tirée du code lui-même, donc jamais en retard sur lui. L'outil (codox en Clojure…) se
+        choisit dans la liaison technique de chaque projet. Une bibliothèque garde en plus celle de chaque version
+        (REQ-BIB-012 de socle_bibliotheque.sysreq). Sans objet pour un projet sans code"
+    "Quand un projet dont le dépôt est public est livré, sa chaîne doit publier, au même endroit que ses spécifications,
+     la documentation de son code, tirée de ce code et avec un lien vers chaque source."
+    priority should
 }
 
 // -----------------------------------------------------------------------------
@@ -348,16 +359,30 @@ requirements "Code et dépôt" scoped-to Code {
     source "AC-911-01 à AC-911-05 ; Constraint: Conformité au socle"
     :: "Chaque exigence du socle qui s'applique au projet s'applique par défaut, dès son arrivée sur la branche main du
         socle, sans que le projet la cite. Le registre rend explicite ce qui est tenu, ce qui ne l'est pas encore et ce
-        qui est écarté, avec ses dates ; est sans objet une exigence qui porte sur ce que le projet n'a pas (une dépendance
+        qui est écarté, avec ses dates. Une preuve dit où regarder pour voir que l'exigence est tenue : un test, une étape
+        de la chaîne, un réglage de la forge, un fichier, ou à défaut la relecture faite et ce qu'elle a couvert ; sans
+        elle, une exigence classée tenue par habitude cache un écart. Est sans objet une exigence qui porte sur ce que le projet n'a pas (une dépendance
         livrée, dans un projet qui n'en livre aucune), alors qu'une dérogation écarte une règle qui le concerne ; une exigence nouvelle ou modifiée se voit et se classe une à une. Chaque fichier
         du socle dit en tête ceux qu'il inclut, et le contrôle affiche la chaîne complète : rien ne s'applique en
         silence. Outil : le contrôle des dépendances
         d'auto-build (bb deps-check, bb socle)"
     "Le projet doit tenir un registre de conformité au socle, specs/socle.edn, qui nomme les fichiers du socle qu'il
-     adopte, et classe chaque exigence du socle qui s'applique à lui : tenue, en écart avec l'issue qui le suit,
+     adopte, et classe chaque exigence du socle qui s'applique à lui : tenue avec sa preuve, en écart avec l'issue qui le suit,
      en dérogation avec sa raison et l'exigence du projet qui la pose, ou sans objet avec sa raison, avec son titre, la date de son classement et l'empreinte du
      texte lu."
     priority must
+
+  REQ-DPT-009 "Branche d'intégration protégée" : unwanted
+    depends-on REQ-CHD-002
+    source "Constraint: Chaîne de livraison vérifiée ; Constraint: Chaîne d'intégration reproductible"
+    :: "Un historique réécrit perd des commits que d'autres projets épinglent. Quand une fusion sur cette branche livre
+        le projet (un projet qui s'utilise depuis son dépôt), rien d'autre ne retient un changement qui échoue. Une
+        application ou une bibliothèque, livrée plus tard, peut y recevoir un commit pas encore vérifié (REQ-CHD-002).
+        C'est un réglage de la forge, administrateurs compris. Une forge qui ne le permet pas pour ce dépôt (un dépôt
+        privé sur une offre gratuite) est un écart ou une dérogation, pas une exigence sans objet"
+    "Si un envoi supprime la branche d'intégration du projet ou en réécrit l'historique, ou, quand une fusion sur cette
+     branche livre le projet, y apporte un commit que sa chaîne n'a pas accepté, alors la forge doit le refuser."
+    priority should
 
   REQ-DPT-005 "Dépôt propre en fin de travail" : event-driven
     source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
