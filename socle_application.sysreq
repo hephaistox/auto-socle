@@ -13,7 +13,7 @@
 //             Informations légales (LEG), Compatibilité entre versions (CMP), Accessibilité (ACC),
 //             Livraison (LIV), Journaux et mesure (JRN), Exploitation (EXP), Performances (PRF),
 //             Chaîne de déploiement (CHD). Dans socle_depot.sysreq, pour tout projet : REQ-CHD-001 à 003, 011,
-//             012 et 015, REQ-MAJ-001 à 008, REQ-SEC-012 et 014, REQ-LIV-003, REQ-EXP-002, REQ-COD-001.
+//             012, 015 et 016, REQ-MAJ-001 à 008, REQ-SEC-012 et 014, REQ-LIV-003, REQ-EXP-002, REQ-COD-001.
 // Pour une application, « livrer » (socle_depot.sysreq) c'est déployer en production ; sa branche d'intégration est
 // la branche la ; son étape d'essai, l'environnement la (REQ-CHD-007).
 // Identifiants réservés, à ne pas attribuer : REQ-AFF-004 à 006.

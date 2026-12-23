@@ -28,9 +28,11 @@
         :task (let [{:keys [fail error]}
                     (t/run-tests 'dependances-test 'documentation-test 'verifier-test)]
                 (when (pos? (+ fail error)) (System/exit 1)))}
-  tidy {:doc "Travail terminé : rien de non commité ni non poussé, ni branche, issue ou PR en trop"
-        :requires ([auto-build.tasks.tidy :as tidy] [auto-build.echo :refer [level1-header]])
-        :task (System/exit (or (tidy/tidy level1-header "." "main" []) 0))}
+  tidy
+  {:doc
+   "Travail terminé : rien de non commité ni non poussé, ni branche, issue ou PR en trop, et conformité au socle"
+   :requires ([auto-build.tasks.tidy :as tidy] [auto-build.echo :refer [level1-header]])
+   :task (System/exit (or (tidy/tidy level1-header "." "main" []) 0))}
   verifier
   {:doc "Contrôle le socle : chaque fichier par specy, puis les références d'un fichier à l'autre"
    :requires ([verifier])

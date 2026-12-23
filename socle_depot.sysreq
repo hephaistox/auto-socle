@@ -55,6 +55,17 @@ requirements "Chaîne d'intégration" scoped-to ChaineIntegration {
     "La chaîne d'intégration du projet doit installer chacun de ses outils (compilateur, gestionnaire de dépendances,
      outils de contrôle) à une version fixée dans le dépôt du projet."
     priority must
+
+  REQ-CHD-016 "Droits minimaux de la chaîne" : ubiquitous
+    depends-on REQ-DPT-001
+    source "Constraint: Chaîne d'intégration reproductible ; Constraint: Sécurité"
+    :: "Une étape tierce ou une dépendance compromise agit avec les droits du jeton de la chaîne : en lecture seule, elle
+        ne peut ni pousser un commit, ni publier. Le réglage du dépôt donne la lecture par défaut, et chaque tâche de la
+        chaîne déclare les écritures dont elle a besoin, là où elles se relisent. Proposer un changement ou publier
+        demande d'écrire : c'est permis, dans la tâche qui le fait"
+    "La chaîne d'intégration du projet doit n'avoir par défaut que le droit de lire le dépôt, et ne donner un droit
+     d'écriture qu'à la tâche qui le déclare et qui en a besoin."
+    priority must
 }
 
 // -----------------------------------------------------------------------------
@@ -208,10 +219,13 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
     :: "Une dépendance vulnérable se voit dès qu'elle entre, pas seulement à la livraison : REQ-CHD-003 refait la
         recherche sur ce qui va être livré, avec les vulnérabilités publiées ce jour-là. Celle d'un outil de
         développement, de test ou de la chaîne n'atteint aucun utilisateur : elle est signalée et corrigée par la mise à
-        jour (REQ-MAJ-003), sans arrêter le projet. Une alerte écartée après examen (REQ-SEC-014) ne fait pas échouer"
+        jour (REQ-MAJ-003), sans arrêter le projet. Une dépendance épinglée sur un commit et un outil livré en binaire
+        se cherchent aussi, par leur commit ou leur version ; celui qu'aucune base publique ne suit est nommé, pour
+        qu'on sache que seule sa mise à jour le protège. Une alerte écartée après examen (REQ-SEC-014) ne fait pas échouer"
     "Quand un changement est poussé, la chaîne d'intégration du projet doit chercher les vulnérabilités publiées de
-     gravité critique ou haute de chacune de ses dépendances, transitives et outils compris, échouer si une dépendance
-     livrée en présente une qui n'est pas écartée, et signaler les autres sans échouer."
+     gravité critique ou haute de chacune de ses dépendances, transitives, dépendances git et outils de la chaîne
+     compris, échouer si une dépendance livrée en présente une qui n'est pas écartée, signaler les autres sans échouer,
+     et nommer les outils qu'aucune base publique de vulnérabilités ne suit."
     priority must
 
   REQ-MAJ-005 "Mise à jour vérifiée avant d'être fusionnée" : unwanted
@@ -345,8 +359,11 @@ requirements "Code et dépôt" scoped-to Code {
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Sécurité"
     :: "Clés d'API, mots de passe, clés de signature, jetons de la chaîne : un secret dans un dépôt, une page web, une
         application distribuée ou une bibliothèque publiée est public. La chaîne lit les siens dans les secrets de la
-        forge"
-    "Le projet ne doit placer aucun secret dans son dépôt, dans ce qu'il livre ni dans ce qu'il envoie à un client."
+        forge. Un secret poussé reste dans l'historique, et doit être révoqué : le contrôle a lieu avant qu'il arrive,
+        pas après. Sur GitHub, la protection des envois (push protection) ; là où la forge ne la propose pas (un dépôt
+        privé sur une offre gratuite), un contrôle avant l'envoi, sur le poste"
+    "Le projet ne doit placer aucun secret dans son dépôt, dans ce qu'il livre ni dans ce qu'il envoie à un client, et
+     un contrôle automatique doit refuser l'envoi d'un secret reconnu avant qu'il arrive dans son dépôt."
     priority must
 
   REQ-DPT-003 "Dépendances utilisées seulement" : ubiquitous
@@ -385,15 +402,16 @@ requirements "Code et dépôt" scoped-to Code {
     priority should
 
   REQ-DPT-005 "Dépôt propre en fin de travail" : event-driven
+    depends-on REQ-DPT-004
     source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
     :: "Ce qui reste en cours s'oublie : une modification non commitée se perd, une branche morte trompe sur ce qui
         est vivant, une issue ou une pull request ouverte attend une décision, une chaîne rouge cache le prochain
-        échec. Les branches du projet sont sa branche d'intégration et celles qu'il publie (gh-pages). Outil : bb tidy
+        échec, une exigence du socle non classée ou en écart (REQ-DPT-004) est un travail qui reste. Les branches du projet sont sa branche d'intégration et celles qu'il publie (gh-pages). Outil : bb tidy
         d'auto-build"
     "Quand un travail est déclaré terminé, le dépôt du projet ne doit avoir aucune modification non commitée, aucun
      fichier non suivi, aucune remise de côté (stash), aucun commit non poussé, aucune branche autre que celles du
-     projet, ni locale ni sur le dépôt distant, aucune issue ni pull request ouverte, et la dernière exécution de chaque
-     workflow sur sa branche d'intégration doit avoir réussi."
+     projet, ni locale ni sur le dépôt distant, aucune issue ni pull request ouverte, aucune exigence du socle à
+     classer ni en écart, et la dernière exécution de chaque workflow sur sa branche d'intégration doit avoir réussi."
     priority should
 }
 

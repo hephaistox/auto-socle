@@ -239,7 +239,8 @@ product "Politiques de l'organisation" {
         acceptance-criteria {
           AC-912-01 "Je vois tout ce qui reste en cours : modification non commitée, fichier non suivi, remise de côté,
                      commit non poussé, branche autre que celles du projet en local ou sur le dépôt distant, issue ou pull
-                     request ouverte, dernière exécution d'un workflow sur la branche d'intégration qui n'a pas réussi"
+                     request ouverte, dernière exécution d'un workflow sur la branche d'intégration qui n'a pas réussi,
+                     exigence du socle à classer ou en écart"
           AC-912-02 "Le dépôt n'est déclaré propre que s'il n'y a rien de tout cela"
         }
       }
@@ -381,8 +382,8 @@ product "Politiques de l'organisation" {
 
   constraint "Chaîne d'intégration reproductible" {
     statement "Chaque changement poussé sur le dépôt d'un projet est vérifié par une chaîne automatisée (formatage, lint,
-               tests), dont les outils sont à version fixée dans le dépôt et dont les téléchargements résistent aux
-               refus passagers. Les outils relèvent de la liaison technique de chaque projet"
+               tests), dont les outils sont à version fixée dans le dépôt, dont les téléchargements résistent aux
+               refus passagers et dont chaque tâche n'a que les droits dont elle a besoin. Les outils relèvent de la liaison technique de chaque projet"
     source technical
   }
 
@@ -412,7 +413,7 @@ product "Politiques de l'organisation" {
 
   constraint "Dépôt propre" {
     statement "Un travail terminé ne laisse rien en cours dans le dépôt : tout est commité, poussé et intégré, rien
-               n'attend une décision, et la chaîne est verte"
+               n'attend une décision, le projet est conforme au socle, et la chaîne est verte"
     source organizational
   }
 
@@ -443,8 +444,8 @@ product "Politiques de l'organisation" {
   }
 
   constraint "Versions éprouvées par les consommateurs" {
-    statement "Les projets de l'organisation suivent la branche main de leurs bibliothèques, et ne la reprennent qu'une
-               fois leurs propres contrôles réussis : un commit de bibliothèque n'a d'effet qu'éprouvé par eux. Il
+    statement "Les projets de l'organisation suivent la branche main de leurs bibliothèques, et n'en livrent un
+               commit qu'une fois leurs propres contrôles réussis sur lui. Il
                devient version candidate quand rien ne la bloque dans le dépôt de la bibliothèque, puis version finale, la
                seule que suivent les autres utilisateurs, quand tous ces projets l'ont validé ; une version publiée ne change
                jamais"

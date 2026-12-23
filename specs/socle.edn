@@ -42,6 +42,13 @@
     "Protection de main : le changement est vérifié sur sa branche, à jour de main, avant d'être fusionné"
     :le "2026-12-22"
     :lu "b9fe6d0c5f66"}
+   "REQ-CHD-016"
+   {:titre "Droits minimaux de la chaîne"
+    :statut :tenue
+    :preuve
+    "Réglage du dépôt : jeton en lecture par défaut ; chaque tâche qui écrit déclare ses droits dans .github/workflows"
+    :le "2026-12-23"
+    :lu "07a60e6388bc"}
    "REQ-COD-001" {:titre "Code sans historique des modifications"
                   :statut :tenue
                   :preuve "Relecture"
@@ -77,8 +84,8 @@
    "REQ-DPT-005" {:titre "Dépôt propre en fin de travail"
                   :statut :tenue
                   :preuve "bb tidy"
-                  :le "2026-12-22"
-                  :lu "8a79c29ac284"}
+                  :le "2026-12-23"
+                  :lu "7869291217df"}
    "REQ-DPT-006" {:titre "Images livrées sans donnée personnelle cachée"
                   :statut :sans-objet
                   :raison "Le socle ne livre que des modèles et des textes : aucune image"
@@ -145,8 +152,8 @@
    "REQ-MAJ-004" {:titre "Failles cherchées à chaque changement"
                   :statut :tenue
                   :preuve "failles.yml, à chaque push ; test dependances-test/a-corriger"
-                  :le "2026-12-22"
-                  :lu "6ee54855932b"}
+                  :le "2026-12-23"
+                  :lu "e67a6e11e3f8"}
    "REQ-MAJ-005" {:titre "Mise à jour vérifiée avant d'être fusionnée"
                   :statut :tenue
                   :preuve "fusion.yml ne fusionne qu'après « Vérification » ; protection de main"
@@ -177,9 +184,10 @@
                   :lu "61054d0cd02c"}
    "REQ-SEC-012" {:titre "Aucun secret exposé"
                   :statut :tenue
-                  :preuve "Recherche de secrets de GitHub, active sur le dépôt"
-                  :le "2026-12-22"
-                  :lu "a5bc6c4b751c"}
+                  :preuve
+                  "Recherche de secrets et protection des envois de GitHub, actives sur le dépôt"
+                  :le "2026-12-23"
+                  :lu "8fb0e5bc3d27"}
    "REQ-SEC-014"
    {:titre "Pas de dépendance vulnérable livrée"
     :statut :sans-objet

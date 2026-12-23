@@ -52,7 +52,7 @@
 ;; ********************************************************************************
 
 (defn- dependances-maven
-  "Les dépendances Maven de l'outillage bb et des alias de `deps.edn`, transitives comprises."
+  "Les dépendances Maven et git de l'outillage bb et des alias de `deps.edn`, transitives comprises."
   []
   (let [tmp (fs/create-temp-dir)]
     (try (spit (str (fs/path tmp "deps.edn"))
@@ -68,9 +68,15 @@
                                                  "bb clojure -X:deps list :format :edn")))
          (finally (fs/delete-tree tmp)))))
 
-(defn- failles-maven
+(defn- outils-de-la-chaine
+  "Les outils de `versions` : `:covered`, à chercher dans OSV.dev, et `:not-covered`, ceux qu'il ne suit pas."
   []
-  (for [[[nom version] ids] (vulns/osv-ids (sort (dependances-maven)))
+  (vulns/chain-tools (tool-versions/occurrences (slurp versions))))
+
+(defn- failles-osv
+  "Les failles des dépendances Maven et git, et des `outils` de la chaîne."
+  [outils]
+  (for [[[nom version] ids] (vulns/osv-ids (sort (into (dependances-maven) outils)))
         id ids]
     {:dep (str nom " " version)
      :id id
@@ -101,19 +107,24 @@
           trouvees))
 
 (defn failles
-  "Signale les failles critiques ou hautes des dépendances. Dans GitHub Actions, la sortie `trouvees` dit s'il y en a :
+  "Signale les failles critiques ou hautes des dépendances et des outils de la chaîne, et nomme les outils qu'OSV.dev ne
+  suit pas (REQ-MAJ-004). Dans GitHub Actions, la sortie `trouvees` dit s'il y en a :
   la chaîne lance alors la mise à jour (REQ-MAJ-003)."
   []
   (let [ecartees
         (if (fs/exists? "vulns-ignore.edn") (edn/read-string (slurp "vulns-ignore.edn")) {})
-        maven (future (doall (failles-maven)))
+        {:keys [covered not-covered]} (outils-de-la-chaine)
+        osv (future (doall (failles-osv covered)))
         npm (failles-specy (ref-specy (slurp versions)))
-        graves (a-corriger (concat @maven npm) ecartees)
+        graves (a-corriger (concat @osv npm) ecartees)
         prefixe (if (= "true" (System/getenv "GITHUB_ACTIONS")) "::warning::" "Faille - ")]
     (doseq [{:keys [dep id advisory]} graves]
       (println
        (str prefixe
             (str/join " " [id (vulns/severity advisory) "dans" dep ":" (get advisory "summary")]))))
+    (when (seq not-covered)
+      (println "Non suivis par OSV.dev, protégés par leurs seules mises à jour :"
+               (str/join ", " (map #(str/join " " %) not-covered))))
     (println (count graves) "faille(s) critique(s) ou haute(s) dans les outils")
     (when-let [sortie (System/getenv "GITHUB_OUTPUT")]
       (spit sortie (str "trouvees=" (boolean (seq graves)) "\n") :append true))
