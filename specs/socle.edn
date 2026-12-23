@@ -49,18 +49,24 @@
     "Réglage du dépôt : jeton en lecture par défaut ; chaque tâche qui écrit déclare ses droits dans .github/workflows"
     :le "2026-12-23"
     :lu "07a60e6388bc"}
-   "REQ-COD-001" {:titre "Code sans historique des modifications"
-                  :statut :tenue
-                  :preuve "Relecture"
-                  :le "2026-12-22"
-                  :lu "bc96822f00fb"}
-   "REQ-COD-002"
-   {:titre "Bibliothèques de l'organisation d'abord"
+   "REQ-COD-001"
+   {:titre "Code sans historique des modifications"
     :statut :tenue
     :preuve
-    "Relecture : tools/ appelle auto-build pour la conversion, le registre, les mises à jour et les failles"
-    :le "2026-12-22"
-    :lu "a5fd653cfd45"}
+    "Relecture du 2026-12-23 : recherche des tournures d'historique dans les modèles, tools/, test/, bb.edn, .github/ et README.md"
+    :le "2026-12-23"
+    :lu "bc96822f00fb"}
+   "REQ-COD-002" {:titre "Bibliothèques de l'organisation d'abord"
+                  :statut :ecart
+                  :issue 33
+                  :le "2026-12-23"
+                  :lu "efa04c48422f"}
+   "REQ-COD-003" {:titre "Version locale suivie jusqu'à sa reprise"
+                  :statut :tenue
+                  :preuve
+                  "Issue #33 : fonctions de tools/documentation.clj à porter dans auto-build"
+                  :le "2026-12-23"
+                  :lu "ff8c512ca632"}
    "REQ-DPT-001" {:titre "Chaque changement vérifié"
                   :statut :tenue
                   :preuve "verification.yml, à chaque push : lint, formatage, bb test"
@@ -71,21 +77,23 @@
                   :preuve "LICENSE"
                   :le "2026-12-22"
                   :lu "167d8b21514b"}
-   "REQ-DPT-003" {:titre "Dépendances utilisées seulement"
-                  :statut :tenue
-                  :preuve "Relecture de bb.edn et de deps.edn"
-                  :le "2026-12-22"
-                  :lu "6e1ec0036c51"}
+   "REQ-DPT-003"
+   {:titre "Dépendances utilisées seulement"
+    :statut :tenue
+    :preuve
+    "Relecture du 2026-12-23 de bb.edn (auto-build) et de deps.edn (antq pour bb deps, codox pour bb docs)"
+    :le "2026-12-23"
+    :lu "6e1ec0036c51"}
    "REQ-DPT-004" {:titre "Conformité au socle tenue à jour"
                   :statut :tenue
                   :preuve "bb registre, dans verification.yml"
                   :le "2026-12-23"
-                  :lu "8675a7e37f42"}
+                  :lu "bc22d03ddbeb"}
    "REQ-DPT-005" {:titre "Dépôt propre en fin de travail"
                   :statut :tenue
                   :preuve "bb tidy"
                   :le "2026-12-23"
-                  :lu "7869291217df"}
+                  :lu "ea545825bf1d"}
    "REQ-DPT-006" {:titre "Images livrées sans donnée personnelle cachée"
                   :statut :sans-objet
                   :raison "Le socle ne livre que des modèles et des textes : aucune image"
@@ -94,16 +102,18 @@
    "REQ-DPT-007"
    {:titre "Même structure de dossiers dans chaque projet"
     :statut :tenue
-    :preuve "Relecture"
+    :preuve "Relecture du 2026-12-23 des dossiers : tools/, test/unit/, specs/"
     :raison
     "Scripts dans tools/, tests dans test/unit/. Les modèles à la racine sont ce que le socle livre, lus là par chaque projet : ils ne décrivent pas le dépôt"
-    :le "2026-12-22"
-    :lu "e6192b83454c"}
-   "REQ-DPT-008" {:titre "Badges en tête du README"
-                  :statut :tenue
-                  :preuve "README.md, relu"
-                  :le "2026-12-22"
-                  :lu "e9140f6a603f"}
+    :le "2026-12-23"
+    :lu "10f75f547a0e"}
+   "REQ-DPT-008"
+   {:titre "Badges en tête du README"
+    :statut :tenue
+    :preuve
+    "README.md, relu le 2026-12-23 : badges des quatre workflows, documentation, wiki, discussions"
+    :le "2026-12-23"
+    :lu "e9140f6a603f"}
    "REQ-DPT-009"
    {:titre "Branche d'intégration protégée"
     :statut :tenue
@@ -111,6 +121,35 @@
     "Protection de main : ni suppression ni réécriture, contrôle « socle » exigé, administrateurs compris"
     :le "2026-12-23"
     :lu "450e635280e5"}
+   "REQ-DPT-010"
+   {:titre "Termes du socle lus selon la nature du projet"
+    :statut :tenue
+    :preuve
+    "Relecture du 2026-12-23 : specs/socle.edn n'adopte que socle_depot.sysreq, et aucune exigence n'y est sans objet faute de livraison"
+    :le "2026-12-23"
+    :lu "c62989abf9ca"}
+   "REQ-DPT-011" {:titre "Ni test ni autre environnement livré"
+                  :statut :tenue
+                  :preuve
+                  "publication.yml ne publie que target/site : les modèles et le code de tools/"
+                  :le "2026-12-23"
+                  :lu "a541eb864c0d"}
+   "REQ-DPT-012" {:titre "Preuve de chaque exigence tenue"
+                  :statut :tenue
+                  :preuve
+                  "Relecture du 2026-12-23 de specs/socle.edn : chaque exigence tenue a sa preuve"
+                  :le "2026-12-23"
+                  :lu "c908baca838f"}
+   "REQ-DPT-013" {:titre "Rien en attente de décision en fin de travail"
+                  :statut :tenue
+                  :preuve "bb tidy"
+                  :le "2026-12-23"
+                  :lu "ac49ba409f85"}
+   "REQ-DPT-014" {:titre "Chaîne verte en fin de travail"
+                  :statut :tenue
+                  :preuve "bb tidy"
+                  :le "2026-12-23"
+                  :lu "d5939549943c"}
    "REQ-EXP-002" {:titre "Licence des ressources livrées"
                   :statut :sans-objet
                   :raison
@@ -182,6 +221,11 @@
                   :preuve "bb deps-check main, dans verification.yml"
                   :le "2026-12-22"
                   :lu "61054d0cd02c"}
+   "REQ-MAJ-010" {:titre "Mise à jour en retard reprise"
+                  :statut :tenue
+                  :preuve "fusion.yml : gh pr update-branch, puis « Vérification » relancée"
+                  :le "2026-12-23"
+                  :lu "f0e1bebbb795"}
    "REQ-SEC-012" {:titre "Aucun secret exposé"
                   :statut :tenue
                   :preuve

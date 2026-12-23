@@ -57,7 +57,7 @@ Par exemple :
 - une application web avec comptes adopte `socle_application_web.sysreq` et `socle_comptes.sysreq` ;
 - un projet qui s'utilise depuis son dépôt, comme un outillage, adopte `socle_depot.sysreq` seul.
 
-`socle_depot.sysreq` emploie trois termes que chaque nature de projet précise :
+`socle_depot.sysreq` emploie trois termes que chaque nature de projet précise (REQ-DPT-010) :
 
 | Terme                    | Application                      | Bibliothèque                                                                                          | Projet utilisé depuis son dépôt (outillage, spécifications, ce socle) |
 |--------------------------|----------------------------------|-------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|
@@ -77,7 +77,7 @@ Un projet n'adopte que les fichiers du socle qui le concernent, et ceux qu'ils i
 exigence de ces fichiers, présente ou à venir, s'applique à lui dès qu'elle arrive sur `main`, sans qu'il la cite.
 
 Il tient un registre de conformité, `specs/socle.edn` (REQ-DPT-004) : les fichiers qu'il adopte (`:adopte`), puis chaque
-exigence qui s'applique à lui, classée `:tenue` (avec sa preuve, `:preuve`), `:ecart` (avec l'issue qui le suit), `:derogation` (avec sa raison,
+exigence qui s'applique à lui, classée `:tenue` (avec sa preuve, `:preuve`, REQ-DPT-012), `:ecart` (avec l'issue qui le suit), `:derogation` (avec sa raison,
 `:raison`, et l'exigence du projet qui la pose, `:par`) ou `:sans-objet` (avec sa raison, `:raison`) : le registre liste ainsi les dérogations et leurs raisons. Une exigence qu'il ne tient pas encore est un écart, pas une dérogation ; une exigence qui porte sur ce que
 le projet n'a pas est sans objet. Le contrôle des
 dépendances d'auto-build signale, une par une, chaque exigence nouvelle, modifiée ou déplacée jusqu'à ce qu'elle soit
