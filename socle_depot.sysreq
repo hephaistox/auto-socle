@@ -131,11 +131,12 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
   REQ-SEC-014 "Pas de dépendance vulnérable livrée" : ubiquitous
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Sécurité"
     :: "La plupart des failles exploitées viennent de bibliothèques connues et non mises à jour ; une bibliothèque
-        vulnérable les transmet à tous ses consommateurs. Une alerte écartée après examen (elle ne s'applique pas, ou
+        vulnérable les transmet à tous ses consommateurs. Une dépendance rangée parmi les outils de développement, mais dont
+        le code arrive chez l'utilisateur, est livrée. Une alerte écartée après examen (elle ne s'applique pas, ou
         n'a pas encore de correctif) est déclarée par le projet avec sa raison, et retirée dès que la dépendance est
         mise à jour"
-    "Le projet ne doit être livré avec aucune dépendance présentant une vulnérabilité publiée de gravité critique ou
-     haute."
+    "Le projet ne doit être livré avec aucune dépendance, déclarée ou compilée dans un fichier qu'il livre, présentant
+     une vulnérabilité publiée de gravité critique ou haute."
     priority should
 
   REQ-EXP-002 "Licence des ressources livrées" : ubiquitous
@@ -143,8 +144,8 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     :: "Une police, une image ou une icône reprise sans droit expose l'éditeur, et chaque projet qui la reprend. La
         liste se tient dans le dépôt : une ressource qu'on ajoute s'y ajoute, une ressource qui ne sert plus en sort.
         Les sources de données d'une application : REQ-EXP-012 de socle_application.sysreq"
-    "Le projet ne doit livrer que des polices, images et icônes dont la licence autorise l'usage qu'il en fait, y
-     compris commercial, et doit tenir la liste de ces ressources avec leur provenance et leur licence."
+    "Le projet ne doit livrer que des polices, images, icônes, sons et voix dont la licence autorise l'usage qu'il en
+     fait, y compris commercial, et doit tenir la liste de ces ressources avec leur provenance et leur licence."
     priority must
 
   REQ-DPT-006 "Images livrées sans donnée personnelle cachée" : ubiquitous

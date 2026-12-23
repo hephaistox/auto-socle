@@ -113,12 +113,13 @@
     "Protection de main : ni suppression ni réécriture, contrôle « socle » exigé, administrateurs compris"
     :le "2026-12-23"
     :lu "450e635280e5"}
-   "REQ-EXP-002" {:titre "Licence des ressources livrées"
-                  :statut :sans-objet
-                  :raison
-                  "Le socle ne livre que des modèles et des textes : ni police, ni image, ni icône"
-                  :le "2026-12-22"
-                  :lu "e42007c3754d"}
+   "REQ-EXP-002"
+   {:titre "Licence des ressources livrées"
+    :statut :sans-objet
+    :raison
+    "Le socle ne livre que des modèles et des textes : ni police, ni image, ni icône, ni son"
+    :le "2026-12-23"
+    :lu "0f47f21d5184"}
    "REQ-LIV-003"
    {:titre "Pas de dépendance inutile livrée"
     :statut :sans-objet
@@ -196,9 +197,10 @@
    "REQ-SEC-014"
    {:titre "Pas de dépendance vulnérable livrée"
     :statut :sans-objet
-    :raison "Le socle ne livre que des modèles et des textes : aucune dépendance n'en fait partie"
-    :le "2026-12-22"
-    :lu "fd38f6369120"}
+    :raison
+    "Le socle ne livre que des modèles et des textes : aucune dépendance n'en fait partie, même compilée"
+    :le "2026-12-23"
+    :lu "cdd3b3af54fa"}
    "REQ-STR-001"
    {:titre "Tests par propriété pour ce qui vaut pour toute entrée"
     :statut :tenue
