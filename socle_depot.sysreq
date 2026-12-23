@@ -149,6 +149,15 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
      compris commercial, et doit tenir la liste de ces ressources avec leur provenance et leur licence."
     priority must
 
+  REQ-EXP-015 "Liste des ressources contrôlée par la chaîne" : unwanted
+    depends-on REQ-EXP-002
+    source "Constraint: Licence déclarée"
+    :: "Une liste tenue à la main prend du retard sans que personne ne le voie. Le contrôle voit une ressource absente de
+        la liste, pas une provenance fausse"
+    "Si une ressource livrée que vise REQ-EXP-002 n'est pas dans la liste du projet, alors sa chaîne d'intégration doit
+     échouer."
+    priority should
+
   REQ-DPT-006 "Images livrées sans donnée personnelle cachée" : ubiquitous
     source "Constraint: RGPD ; Constraint: Chaîne de livraison vérifiée"
     :: "Une photo de téléphone porte la position de la prise de vue et le numéro de l'appareil dans ses métadonnées, que

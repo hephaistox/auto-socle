@@ -171,6 +171,12 @@
                   "Le socle ne livre que des modèles et des textes : ni police, ni image, ni icône"
                   :le "2026-12-22"
                   :lu "e42007c3754d"}
+   "REQ-EXP-015" {:titre "Liste des ressources contrôlée par la chaîne"
+                  :statut :sans-objet
+                  :raison
+                  "Le socle ne livre que des modèles et des textes : ni police, ni image, ni icône"
+                  :le "2026-12-23"
+                  :lu "45ff8d52dc11"}
    "REQ-LIV-003"
    {:titre "Pas de dépendance inutile livrée"
     :statut :sans-objet
