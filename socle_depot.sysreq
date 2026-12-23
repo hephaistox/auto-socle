@@ -59,6 +59,15 @@ requirements "Chaîne d'intégration" scoped-to ChaineIntegration {
     "La chaîne d'intégration du projet doit n'avoir par défaut que le droit de lire le dépôt, et ne donner un droit
      d'écriture qu'à la tâche qui le déclare et qui en a besoin."
     priority must
+
+  REQ-CHD-019 "Programmes d'exécution fixés et suivis" : ubiquitous
+    depends-on REQ-CHD-012, REQ-MAJ-001, REQ-MAJ-004
+    source "Constraint: Dépendances à jour ; Constraint: Sécurité"
+    :: "Un programme installé à la main sur la machine reçoit parfois des secrets et n'apparaît dans aucun contrôle.
+        Sans objet quand l'hébergeur le fournit"
+    "Le projet doit déclarer, à une version fixée dans son dépôt, chaque programme installé à part dont il a besoin pour
+     s'exécuter, et sa chaîne doit le tenir à jour et en chercher les failles comme pour ses autres dépendances."
+    priority must
 }
 
 // -----------------------------------------------------------------------------
@@ -303,9 +312,13 @@ requirements "Code et dépôt" scoped-to Code {
         Sa branche d'intégration, où arrivent les changements validés, est la pour une application, main sinon.
         Son étape d'essai, où une version sert avant d'être livrée, est l'environnement la d'une application, la
         version candidate d'une bibliothèque, que ses consommateurs internes éprouvent, ou la branche du changement,
-        vérifiée par sa chaîne, d'un projet qui s'utilise depuis son dépôt"
+        vérifiée par sa chaîne, d'un projet qui s'utilise depuis son dépôt.
+        Un service interne, qui tourne pour les seuls exploitants, adopte socle_depot.sysreq seul : le livrer, c'est le
+        mettre à jour là où il tourne ; sa branche d'intégration est main, et son étape d'essai un lancement sans effet
+        de la version à livrer"
     "Le projet doit appliquer chaque exigence du socle en lisant « livrer », « sa branche d'intégration » et « son étape
-     d'essai » au sens que leur donne sa nature : application, bibliothèque, ou projet qui s'utilise depuis son dépôt."
+     d'essai » au sens que leur donne sa nature : application, bibliothèque, projet qui s'utilise depuis son dépôt, ou service
+     interne."
     priority must
 
   REQ-COD-001 "Code sans historique des modifications" : ubiquitous
@@ -442,6 +455,14 @@ requirements "Code et dépôt" scoped-to Code {
     "Si un envoi supprime la branche d'intégration du projet ou en réécrit l'historique, ou, quand une fusion sur cette
      branche livre le projet, y apporte un commit que sa chaîne n'a pas accepté, alors la forge doit le refuser."
     priority should
+
+  REQ-DPT-018 "Commit non accepté signalé" : unwanted
+    depends-on REQ-DPT-001, REQ-DPT-009
+    source "Constraint: Chaîne d'intégration reproductible"
+    :: "Ne pas revérifier un commit déjà accepté est utile, mais ôte tout filet là où la forge ne protège pas la branche"
+    "Si un commit que sa chaîne n'a pas accepté arrive sur la branche d'intégration du projet, alors la chaîne doit le
+     vérifier et signaler son échec."
+    priority must
 
   REQ-DPT-005 "Dépôt propre en fin de travail" : event-driven
     source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
