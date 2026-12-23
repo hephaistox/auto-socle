@@ -1,4 +1,4 @@
-{:deps {com.github.hephaistox/auto-build {:git/sha "9f9b9deddc00295a27179bc1ba8e7fce6af67781"}}
+{:deps {com.github.hephaistox/auto-build {:git/sha "d69580fa3a9e33819c3fb27d0f86c60d9866fff1"}}
  :paths ["tools" "test/unit"]
  :tasks
  {bp {:doc "Tests rapides avant de pousser, lancés par claude-ship"
