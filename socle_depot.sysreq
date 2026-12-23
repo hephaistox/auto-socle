@@ -279,7 +279,8 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
         qu'on sache que seule sa mise à jour le protège. Une alerte écartée après examen (REQ-SEC-014) ne fait pas échouer"
     "Quand un changement est poussé, la chaîne d'intégration du projet doit chercher les vulnérabilités publiées de
      gravité critique ou haute de chacune de ses dépendances, transitives, dépendances git, outils et étapes
-     tierces de la chaîne compris, échouer si une dépendance livrée en présente une qui n'est pas écartée, signaler les autres sans échouer,
+     tierces de la chaîne compris, échouer si une dépendance livrée en présente une qui n'est pas écartée, signaler les
+     autres sans échouer,
      et nommer les outils qu'aucune base publique de vulnérabilités ne suit."
     priority must
 
@@ -371,8 +372,8 @@ requirements "Code et dépôt" scoped-to Code {
         mettre à jour là où il tourne ; sa branche d'intégration est main, et son étape d'essai un lancement sans effet
         de la version à livrer"
     "Le projet doit appliquer chaque exigence du socle en lisant « livrer », « sa branche d'intégration » et « son étape
-     d'essai » au sens que leur donne sa nature : application, bibliothèque, projet qui s'utilise depuis son dépôt, ou service
-     interne."
+     d'essai » au sens que leur donne sa nature : application, bibliothèque, projet qui s'utilise depuis son dépôt, ou
+     service interne."
     priority must
 
   REQ-COD-001 "Code sans historique des modifications" : ubiquitous
@@ -419,15 +420,16 @@ requirements "Code et dépôt" scoped-to Code {
         ressources, livré seulement avec elle : un environnement où il tourne (prod, la, local), un artefact qu'il
         produit en plus de lui-même (le jar d'un démonstrateur), un lancement jamais livré (catalogue). Ce qui est
         construit n'est pas rangé là : il va dans le dossier de sortie, hors du dépôt ;
-        specs/ : les modèles Specy et le registre de conformité au socle ;
+        specs/ : les modèles Specy qui décrivent le projet et le registre de conformité au socle ; un modèle qui est ce
+        que le projet livre se range là où ceux qui l'utilisent le lisent ;
         docs/ : la documentation et ses images ;
         tools/ : les scripts du projet.
         Le découpage à l'intérieur de src/ (par plateforme, par exemple) se choisit dans la liaison technique du projet.
         Un dossier qu'un outil impose (.github, bench…) garde le nom que cet outil attend"
     "Le projet doit ranger son code livré dans src/, les fichiers livrés avec lui dans resources/, ses tests dans
      test/<sorte>/ ou test/<langage>/, ses données de test dans test/resources/, ce qui est propre à une façon de le
-     construire ou de le lancer dans env/<nom>/, ses modèles dans specs/, sa documentation dans docs/ et ses scripts
-     dans tools/."
+     construire ou de le lancer dans env/<nom>/, les modèles qui le décrivent dans specs/, sa documentation dans docs/ et
+     ses scripts dans tools/."
     priority should
 
   REQ-DPT-011 "Ni test ni autre environnement livré" : ubiquitous
