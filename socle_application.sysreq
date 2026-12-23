@@ -174,10 +174,11 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
     source "Constraint: Sécurité"
     :: "Chaque point d'entrée déclare un schéma (types, formats, bornes, longueurs, nombre d'éléments) ;
         la coercition ne convertit que sans perte (« 42 » en 42, jamais « 42abc ») ; un champ non prévu
-        est refusé, ce qui empêche de modifier un champ protégé en l'ajoutant à la requête"
+        est refusé, ce qui empêche de modifier un champ protégé en l'ajoutant à la requête. Les messageries et les
+        réseaux sociaux ajoutent leurs paramètres aux liens partagés (fbclid, utm_…) : les refuser fermerait la page"
     "L'application doit, avant tout traitement, valider chaque donnée reçue contre le schéma de son point d'entrée,
      la convertir sans perte vers le type attendu, et rejeter la requête si une donnée est non conforme
-     ou non prévue par ce schéma."
+     ou non prévue par ce schéma, sauf un paramètre d'adresse non prévu d'une lecture publique, qu'elle doit ignorer."
     priority must
 
   REQ-SEC-005 "Protection contre les injections" : ubiquitous

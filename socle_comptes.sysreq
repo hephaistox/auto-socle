@@ -111,6 +111,15 @@ requirements "Données personnelles du compte" scoped-to Compte {
      et si elles sont les siennes, hors actions proposées par les liens envoyés par e-mail à leur titulaire."
     priority must
 
+  REQ-CPT-035 "Identifiant interne et adresse e-mail jamais montrés à un tiers" : ubiquitous
+    depends-on REQ-CPT-001
+    source "Constraint: RGPD"
+    :: "L'identifiant interne relie les journaux (REQ-JRN-001) et le suivi d'effacement (REQ-CPT-031) à une personne :
+        public, il leur ôte leur pseudonymat"
+    "L'application ne doit faire figurer l'identifiant interne d'un utilisateur dans aucune page ni aucune réponse, ni
+     son adresse e-mail dans une page ou une réponse destinée à quelqu'un d'autre que lui ou un exploitant habilité."
+    priority must
+
   REQ-CPT-017 "Demande de suppression depuis l'application" : event-driven
     source "AC-909-01"
     :: "Exercer son droit à l'effacement sans écrire au support"

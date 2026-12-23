@@ -130,6 +130,15 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
      exécution."
     priority must
 
+  REQ-LIV-007 "Fichier construit fidèle à ses sources" : unwanted
+    depends-on REQ-DPT-001
+    source "Constraint: Chaîne de livraison vérifiée"
+    :: "Un fichier construit gardé au dépôt est livré tel quel : sans contrôle, on livre un code qui n'est plus celui des
+        sources. Une mise à jour automatique (REQ-MAJ-001) qui change une version reconstruit aussi le fichier"
+    "Si un fichier construit, gardé au dépôt, ne correspond plus aux sources et aux versions dont il est issu, alors la
+     chaîne d'intégration du projet doit échouer."
+    priority must
+
   REQ-SEC-014 "Pas de dépendance vulnérable livrée" : ubiquitous
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Sécurité"
     :: "La plupart des failles exploitées viennent de bibliothèques connues et non mises à jour ; une bibliothèque

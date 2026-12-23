@@ -72,7 +72,8 @@ requirements "Sobriété" scoped-to Sobriete {
   REQ-SOB-003 "Poids du JavaScript" : ubiquitous
     source "Constraint: Sobriété numérique"
     :: "Le JavaScript est la ressource la plus coûteuse à télécharger et à exécuter, surtout sur un téléphone ancien"
-    "L'application doit limiter à 50 Ko compressés le JavaScript chargé par chacune de ses pages."
+    "L'application doit limiter à 50 Ko compressés le JavaScript chargé par chacune de ses pages, y compris
+     celui qu'elle charge pendant son utilisation."
     priority should
 
   REQ-SOB-005 "Score d'écoconception" : ubiquitous
@@ -153,9 +154,10 @@ requirements "Référencement" scoped-to Referencement {
 
   REQ-REF-004 "Plan du site" : ubiquitous
     source "Constraint: Indexabilité naturelle"
-    :: "Faire découvrir aux moteurs toutes les pages publiques, y compris celles peu liées entre elles"
+    :: "Faire découvrir aux moteurs toutes les pages publiques, y compris celles peu liées entre elles. Un plan ne
+        sert à rien si ses pages demandent à ne pas être indexées ; un site pas encore ouvert au public y déroge"
     "L'application doit publier un plan du site lisible par les moteurs de recherche qui liste
-     toutes ses pages publiques."
+     toutes ses pages publiques, et n'exclure de l'indexation aucune des pages qu'il liste."
     priority should
 
   REQ-REF-005 "Pages privées exclues de l'indexation" : ubiquitous
