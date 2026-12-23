@@ -307,6 +307,17 @@ requirements "Code et dépôt" scoped-to Code {
      l'environnement où il est déployé ou de l'artefact livré."
     priority should
 
+  REQ-DPT-008 "Badges en tête du README" : ubiquitous
+    source "Constraint: État du projet visible"
+    :: "On voit sans rien ouvrir si le projet est en bon état, et l'on trouve où lire et où demander. Un badge d'état est
+        celui que la chaîne tient à jour, pour la branche d'intégration ou la dernière version livrée : jamais un état
+        écrit à la main. Exemples : tests, dépendances, failles, mise à jour, publication. Un workflow sans état propre au projet, comme celui qui fusionne
+        les propositions des robots, n'a pas besoin du sien. Documentation : les pages publiées, ou les spécifications du
+        dépôt quand il est privé (REQ-LIV-005). Discussions : celles du projet, ou celles de l'organisation s'il n'en a pas"
+    "Le README du projet doit présenter en tête un badge d'état pour chaque workflow de sa chaîne qui le vérifie, le met à
+     jour ou le livre, et un badge qui mène à sa documentation, au wiki de l'organisation et aux discussions."
+    priority should
+
   REQ-DPT-002 "Licence déclarée" : ubiquitous
     source "Constraint: Licence déclarée"
     :: "Sans licence, personne ne peut réutiliser le projet ; une bibliothèque doit dire sous quelles conditions ses

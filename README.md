@@ -1,5 +1,14 @@
 # Socle des projets
 
+[![Vérification](https://github.com/hephaistox/auto-socle/actions/workflows/verification.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/verification.yml)
+[![Failles](https://github.com/hephaistox/auto-socle/actions/workflows/failles.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/failles.yml)
+[![Dépendances](https://github.com/hephaistox/auto-socle/actions/workflows/dependances.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/dependances.yml)
+[![Publication](https://github.com/hephaistox/auto-socle/actions/workflows/publication.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/publication.yml)
+
+[![Documentation](https://img.shields.io/badge/documentation-blue.svg)](https://hephaistox.github.io/auto-socle/)
+[![Wiki Hephaistox](https://img.shields.io/badge/wiki-hephaistox-blue.svg)](https://github.com/hephaistox/hephaistox/wiki)
+[![Discussions](https://img.shields.io/badge/discussions-blue.svg)](https://github.com/hephaistox/hephaistox/discussions)
+
 Politiques et exigences communes aux projets de l'organisation, applications et bibliothèques, sans référence à aucun
 d'eux. Elles se lisent sans outil sur <https://hephaistox.github.io/auto-socle/>, à jour de `main`.
 
