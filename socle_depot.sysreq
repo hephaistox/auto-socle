@@ -168,6 +168,14 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
      lisible sans outil, à l'endroit où l'on cherche sa documentation."
     priority must
 
+  REQ-LIV-008 "Documentation incomplète jamais publiée" : unwanted
+    depends-on REQ-LIV-005
+    source "Constraint: Documentation alignée sur la livraison"
+    :: "Une publication amputée remplace la bonne sans que personne ne le voie"
+    "Si une spécification du projet ne peut pas être convertie, alors sa chaîne doit échouer et laisser en ligne la
+     documentation déjà publiée."
+    priority should
+
   REQ-LIV-006 "Code documenté à chaque livraison" : event-driven
     depends-on REQ-LIV-005
     source "Constraint: Documentation alignée sur la livraison"
@@ -242,9 +250,10 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
     :: "Pas de relecture, même pour une version majeure : il y a trop de mises à jour pour les relire, et un changelog
         ne dit pas leur impact, les tests le disent (pour une bibliothèque, ceux de ses consommateurs, REQ-BIB-006).
         L'alerte est l'échec d'un contrôle ; les dépendances épinglées gardent chaque fusion visible et réversible.
+        Une fusion qui réécrit le commit en crée un que rien n'a vérifié.
         Elle n'est livrée que comme tout autre changement, après l'étape d'essai (REQ-CHD-015)"
     "Quand tous les contrôles de la chaîne du projet réussissent sur une mise à jour proposée automatiquement, la
-     chaîne doit la fusionner sans intervention sur sa branche d'intégration."
+     chaîne doit, sans intervention, faire avancer sa branche d'intégration sur le commit même qui a été vérifié."
     priority must
 
   REQ-MAJ-007 "Délai avant d'adopter une version externe" : ubiquitous
