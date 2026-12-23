@@ -56,6 +56,14 @@ requirements "Chaîne d'intégration" scoped-to ChaineIntegration {
      outils de contrôle) à une version fixée dans le dépôt du projet."
     priority must
 
+  REQ-CHD-018 "Outil téléchargé contrôlé par son empreinte" : unwanted
+    depends-on REQ-CHD-012
+    source "Constraint: Chaîne d'intégration reproductible ; Constraint: Sécurité"
+    :: "Un numéro de version ne protège pas d'une archive remplacée chez son éditeur, l'empreinte si"
+    "Si l'empreinte d'un outil que la chaîne d'intégration du projet télécharge comme fichier diffère de celle fixée dans
+     le dépôt, alors la chaîne ne doit pas l'installer."
+    priority should
+
   REQ-CHD-016 "Droits minimaux de la chaîne" : ubiquitous
     depends-on REQ-DPT-001
     source "Constraint: Chaîne d'intégration reproductible ; Constraint: Sécurité"

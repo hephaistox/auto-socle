@@ -49,6 +49,13 @@
     "Réglage du dépôt : jeton en lecture par défaut ; chaque tâche qui écrit déclare ses droits dans .github/workflows"
     :le "2026-12-23"
     :lu "07a60e6388bc"}
+   "REQ-CHD-018"
+   {:titre "Outil téléchargé contrôlé par son empreinte"
+    :statut :sans-objet
+    :raison
+    "La chaîne installe ses outils par des étapes tierces et des paquets : elle ne télécharge elle-même aucun outil comme fichier"
+    :le "2026-12-23"
+    :lu "6b8f306d7edd"}
    "REQ-COD-001" {:titre "Code sans historique des modifications"
                   :statut :tenue
                   :preuve "Relecture"

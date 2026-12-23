@@ -242,6 +242,19 @@ requirements "Sécurité du serveur" scoped-to SecuriteServeur {
      requête, chemin, version de logiciel)."
     priority must
 
+  REQ-SEC-023 "Secrets comparés en temps constant" : ubiquitous
+    source "Constraint: Sécurité"
+    :: "La durée d'une comparaison ordinaire dépend du nombre de caractères justes, et révèle le secret peu à peu"
+    "L'application doit comparer en temps constant tout secret, jeton ou mot de passe reçu à la valeur attendue."
+    priority must
+
+  REQ-SEC-024 "Accès réservé fermé sans son secret" : state-driven
+    source "Constraint: Sécurité"
+    :: "Une variable d'environnement oubliée ne doit pas rendre public ce qu'elle protégeait"
+    "Tant que le secret qui protège un accès réservé n'est pas défini, l'application doit refuser cet accès, comme si
+     son adresse n'existait pas."
+    priority must
+
   REQ-SEC-021 "Valeurs de production hors d'un dépôt public" : unwanted
     depends-on REQ-SEC-012
     source "Constraint: Sécurité"
@@ -865,9 +878,11 @@ requirements "Journaux et mesure" scoped-to JournauxMesure {
   REQ-JRN-004 "Contenu exclu des journaux" : ubiquitous
     source "Constraint: Traçabilité et mesure"
     :: "Un journal qui fuit ne doit ouvrir aucun compte ni révéler de vie privée ; les adresses de page
-        peuvent contenir un jeton (REQ-SWB-009 de socle_web.sysreq)"
+        peuvent contenir un jeton (REQ-SWB-009 de socle_web.sysreq), et le message d'une exception citer la
+        valeur reçue ou l'adresse d'un destinataire"
     "L'application ne doit inscrire dans ses journaux ni secret, ni jeton, ni adresse e-mail, ni texte saisi,
-     ni contenu de requête ou de réponse."
+     ni contenu de requête ou de réponse, et doit y inscrire une exception par son type et sa pile, sans son message
+     ni ses données."
     priority must
 
   REQ-JRN-005 "Durée de conservation des journaux" : ubiquitous
