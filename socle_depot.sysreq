@@ -498,6 +498,23 @@ requirements "Code et dépôt" scoped-to Code {
      un réglage ou un fichier qui existe et la montre, ou à défaut la date d'une relecture et ce qu'elle a couvert."
     priority must
 
+  REQ-DPT-016 "Socle cité, jamais copié" : ubiquitous
+    depends-on REQ-DPT-004
+    source "Constraint: Conformité au socle"
+    :: "Une copie prend du retard sur ce qui s'applique ; une citation d'une exigence disparue ne veut plus rien dire. Le
+        socle lui-même n'est pas une copie"
+    "Le projet ne doit contenir aucune copie du socle, et chaque exigence du socle que ses spécifications citent doit
+     exister sur la branche main du socle."
+    priority must
+
+  REQ-DPT-017 "Exigence non classée bloquante" : unwanted
+    depends-on REQ-DPT-004
+    source "Constraint: Conformité au socle"
+    :: "Un registre que rien ne contrôle prend du retard en silence"
+    "Si une exigence du socle qui s'applique au projet n'est pas classée dans son registre, ou si un écart n'y nomme pas
+     l'issue qui le suit, alors sa chaîne d'intégration doit échouer."
+    priority must
+
   REQ-DPT-009 "Branche d'intégration protégée" : unwanted
     depends-on REQ-CHD-002
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Chaîne d'intégration reproductible"

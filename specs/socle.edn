@@ -170,6 +170,19 @@
                   :preuve "bb gha, seule tâche de commit_validation.yml"
                   :le "2026-12-23"
                   :lu "ff3966f5d923"}
+   "REQ-DPT-016"
+   {:titre "Socle cité, jamais copié"
+    :statut :tenue
+    :preuve
+    "bb verifier, dans bb gha : chaque exigence citée est définie dans ce dépôt, qui est le socle"
+    :le "2026-12-23"
+    :lu "c3a78940c012"}
+   "REQ-DPT-017"
+   {:titre "Exigence non classée bloquante"
+    :statut :tenue
+    :preuve "bb deps-check, dans bb gha, échoue sur une exigence non classée ou un écart sans issue"
+    :le "2026-12-23"
+    :lu "3199e28de748"}
    "REQ-DPT-018"
    {:titre "Commit non accepté signalé"
     :statut :tenue
