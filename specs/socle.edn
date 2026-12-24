@@ -75,14 +75,16 @@
     :statut :ecart
     :issue 33
     :raison
-    "tools/documentation.clj écrit les ancres, les liens et le sommaire des modèles en Markdown, un travail proche d'auto-build.tasks.specs-site, qui ne le fait qu'en HTML"
+    "Le socle vient en premier et ne devrait dépendre d'aucun projet : ses tâches (bb.edn, tools/), sa chaîne (.github/workflows) et un test appellent encore la bibliothèque d'outillage, auto-build. Les fonctions de tools/documentation.clj restent ici : rien n'est à porter"
     :le "2026-12-24"
-    :lu "efa04c48422f"}
-   "REQ-COD-003" {:titre "Version locale suivie jusqu'à sa reprise"
-                  :statut :tenue
-                  :preuve "Issue 33 (tools/documentation.clj), à porter dans auto-build"
-                  :le "2026-12-24"
-                  :lu "ff8c512ca632"}
+    :lu "4f6a0b3f1c7b"}
+   "REQ-COD-003"
+   {:titre "Version locale suivie jusqu'à sa reprise"
+    :statut :sans-objet
+    :raison
+    "Aucun projet n'est placé avant le socle : aucune fonction écrite ici ne relève d'une bibliothèque qui le précède (REQ-COD-002)"
+    :le "2026-12-24"
+    :lu "638070d39d9a"}
    "REQ-DPT-001"
    {:titre "Chaque changement vérifié"
     :statut :tenue
@@ -106,13 +108,13 @@
                   :statut :tenue
                   :preuve "bb deps-check, dans bb gha : registre comparé au socle de ce dépôt"
                   :le "2026-12-24"
-                  :lu "bc22d03ddbeb"}
+                  :lu "48f72225f9f6"}
    "REQ-DPT-005"
    {:titre "Dépôt propre en fin de travail"
     :statut :tenue
     :preuve "bb tidy (auto-build.tasks.tidy) contrôle chaque clause ; à lancer en fin de travail"
     :le "2026-12-24"
-    :lu "ea545825bf1d"}
+    :lu "d1a68f39aea5"}
    "REQ-DPT-006" {:titre "Images livrées sans donnée personnelle cachée"
                   :statut :sans-objet
                   :raison "Le socle ne livre que des modèles et des textes : aucune image"
@@ -161,13 +163,13 @@
    "REQ-DPT-013" {:titre "Rien en attente de décision en fin de travail"
                   :statut :tenue
                   :preuve "bb tidy"
-                  :le "2026-12-23"
-                  :lu "ac49ba409f85"}
+                  :le "2026-12-24"
+                  :lu "eeebf414c9b4"}
    "REQ-DPT-014" {:titre "Chaîne verte en fin de travail"
                   :statut :tenue
                   :preuve "bb tidy"
-                  :le "2026-12-23"
-                  :lu "d5939549943c"}
+                  :le "2026-12-24"
+                  :lu "b45956a55856"}
    "REQ-DPT-015" {:titre "Une seule tâche pour les contrôles"
                   :statut :tenue
                   :preuve "bb gha, seule tâche de commit_validation.yml"

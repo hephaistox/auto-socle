@@ -407,7 +407,8 @@ product "Politiques de l'organisation" {
 
   constraint "Réutilisation d'abord" {
     statement "Tout projet, application ou bibliothèque, utilise d'abord ce que les bibliothèques de l'organisation proposent, les
-               amende ou les complète au besoin, et n'écrit une version locale qu'en dernier recours"
+               amende ou les complète au besoin, et n'écrit une version locale qu'en dernier recours. Il ne dépend que des projets
+               placés avant lui : l'ordre des dépendances est total, sans boucle"
     source organizational
   }
 

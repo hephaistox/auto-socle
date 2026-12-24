@@ -404,17 +404,24 @@ requirements "Code et dépôt" scoped-to Code {
         qui coûte le moins à l'organisation à ce qui lui coûte le plus : utiliser la fonction d'une bibliothèque ; la
         faire amender si elle n'est pas conforme ; en ajouter une à la bibliothèque dont elle relève ; et, en dernier
         recours, l'écrire dans le projet (REQ-COD-003). « Conforme » veut dire qui tient les exigences du projet, socle
-        compris"
-    "Quand un projet a besoin d'une fonction qui relève d'une bibliothèque de l'organisation, il doit utiliser celle de
-     cette bibliothèque, au besoin amendée ou ajoutée pour lui."
+        compris.
+        Les projets de l'organisation sont totalement ordonnés : chacun ne dépend que de ceux placés avant lui, sinon une
+        modification reviendrait sur le projet d'où elle part. Le socle vient en premier, puis l'outil qui regroupe les
+        projets, puis la bibliothèque d'outillage, puis les autres. Dépendre, c'est épingler un projet, lancer ses outils
+        dans sa chaîne, en recopier des fichiers ou en citer les exigences. Une fonction qui relève d'une bibliothèque
+        placée après le projet s'écrit donc dans le projet : ce n'est ni un écart, ni une version locale à reprendre"
+    "Le projet ne doit dépendre que de projets de l'organisation placés avant lui dans l'ordre des dépendances ; quand il
+     a besoin d'une fonction qui relève d'une bibliothèque placée avant lui, il doit utiliser celle de cette
+     bibliothèque, au besoin amendée ou ajoutée pour lui."
     priority must
 
   REQ-COD-003 "Version locale suivie jusqu'à sa reprise" : unwanted
     depends-on REQ-COD-002
     source "AC-913-01 à AC-913-04 ; Constraint: Réutilisation d'abord"
     :: "Une version locale n'est pas une dérogation : c'est un reste à reprendre, que son issue empêche d'oublier"
-    "Si un projet écrit lui-même une fonction qui relève d'une bibliothèque de l'organisation, alors il doit la suivre
-     par une issue qui dit pourquoi et vers quelle bibliothèque la porter."
+    "Si un projet écrit lui-même une fonction qui relève d'une bibliothèque de l'organisation placée avant lui dans
+     l'ordre des dépendances (REQ-COD-002), alors il doit la suivre par une issue qui dit pourquoi et vers quelle
+     bibliothèque la porter."
     priority must
 
   REQ-DPT-007 "Même structure de dossiers dans chaque projet" : ubiquitous
@@ -495,7 +502,7 @@ requirements "Code et dépôt" scoped-to Code {
         un projet qui n'en livre aucune), alors qu'une dérogation écarte une règle qui le concerne. Chaque entrée porte
         son titre, sa date et l'empreinte du texte lu : une exigence nouvelle ou modifiée se voit et se classe une à une.
         Chaque fichier du socle dit en tête ceux qu'il inclut, et le contrôle affiche la chaîne complète : rien ne
-        s'applique en silence. Outil : le contrôle des dépendances d'auto-build (bb deps-check, bb socle)"
+        s'applique en silence"
     "Le projet doit tenir un registre de conformité, specs/socle.edn, qui nomme les fichiers du socle qu'il adopte et
      classe chaque exigence qui s'applique à lui : tenue, en écart avec l'issue qui le suit, en dérogation avec sa raison
      et l'exigence du projet qui la pose, ou sans objet avec sa raison."
@@ -551,7 +558,7 @@ requirements "Code et dépôt" scoped-to Code {
   REQ-DPT-005 "Dépôt propre en fin de travail" : event-driven
     source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
     :: "Une modification non commitée se perd, une branche morte trompe sur ce qui est vivant. Les branches du projet sont
-        sa branche d'intégration et celles qu'il publie (gh-pages). Outil : bb tidy d'auto-build"
+        sa branche d'intégration et celles qu'il publie (gh-pages)"
     "Quand un travail est déclaré terminé, le dépôt du projet ne doit avoir aucune modification non commitée, aucun
      fichier non suivi, aucune remise de côté (stash), aucun commit non poussé, ni aucune branche autre que celles du
      projet, en local comme sur le dépôt distant."
@@ -561,7 +568,7 @@ requirements "Code et dépôt" scoped-to Code {
     depends-on REQ-DPT-004
     source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
     :: "Ce qui reste en cours s'oublie : une issue ou une pull request ouverte attend une décision, une exigence du socle
-        non classée ou en écart est un travail qui reste. Outil : bb tidy d'auto-build"
+        non classée ou en écart est un travail qui reste"
     "Quand un travail est déclaré terminé, le projet ne doit avoir aucune issue ni pull request ouverte, ni aucune
      exigence du socle à classer ou en écart."
     priority should
@@ -569,7 +576,7 @@ requirements "Code et dépôt" scoped-to Code {
   REQ-DPT-014 "Chaîne verte en fin de travail" : event-driven
     depends-on REQ-DPT-001
     source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
-    :: "Une chaîne rouge cache le prochain échec. Outil : bb tidy d'auto-build"
+    :: "Une chaîne rouge cache le prochain échec"
     "Quand un travail est déclaré terminé, la dernière exécution de chaque workflow du projet sur sa branche d'intégration
      doit avoir réussi."
     priority should
