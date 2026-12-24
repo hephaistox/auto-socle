@@ -108,7 +108,7 @@
                   :statut :tenue
                   :preuve "bb deps-check, dans bb gha : registre comparé au socle de ce dépôt"
                   :le "2026-12-24"
-                  :lu "48f72225f9f6"}
+                  :lu "8ad7326104ae"}
    "REQ-DPT-005"
    {:titre "Dépôt propre en fin de travail"
     :statut :tenue

@@ -498,8 +498,14 @@ requirements "Code et dépôt" scoped-to Code {
     source "AC-911-01 à AC-911-05 ; Constraint: Conformité au socle"
     :: "Chaque exigence du socle qui s'applique au projet s'applique par défaut, dès son arrivée sur la branche main du
         socle, sans que le projet la cite. Le registre rend explicite ce qui est tenu, ce qui ne l'est pas encore et ce
-        qui est écarté. Est sans objet une exigence qui porte sur ce que le projet n'a pas (une dépendance livrée, dans
-        un projet qui n'en livre aucune), alors qu'une dérogation écarte une règle qui le concerne. Chaque entrée porte
+        qui est écarté. La première question est : le projet a-t-il ce sur quoi porte l'exigence (une dépendance livrée,
+        un champ de saisie, une fonction écrite sur place) ? S'il ne l'a pas, elle est sans objet, que cette absence
+        tienne à sa nature ou à son état du jour ; la raison dit ce qui manque, et l'exigence se reclasse quand la chose
+        apparaît. S'il l'a, elle est tenue, en écart ou en dérogation, et la preuve d'une exigence tenue montre comment
+        cette chose respecte la règle. Seule exception : quand l'exigence interdit la chose elle-même (une demande de
+        consentement, un historique dans le code), son absence est le respect de la règle, et l'exigence est tenue. Une
+        dérogation écarte une règle qui concerne le projet. Deux projets dans la même situation ont le même statut.
+        Chaque entrée porte
         son titre, sa date et l'empreinte du texte lu : une exigence nouvelle ou modifiée se voit et se classe une à une.
         Chaque fichier du socle dit en tête ceux qu'il inclut, et le contrôle affiche la chaîne complète : rien ne
         s'applique en silence"
