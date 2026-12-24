@@ -43,3 +43,22 @@ jobs:
             echo "::warning::Un téléchargement a été refusé, nouvel essai dans $((essai * 30)) s"
             sleep $((essai * 30))
           done
+  resultat:
+    # Pour la proposition d'un robot, vérifiée par un lancement à la main : GitHub ne compte pas ce contrôle pour la
+    # protection de main, qui refuserait le commit. Son résultat est donc inscrit sur le commit (REQ-MAJ-006). Séparé de
+    # « socle », qui exécute les outils et ne peut rien écrire ; ne démarre que s'il a réussi.
+    needs: socle
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      (github.ref_name == 'mise-a-jour' || startsWith(github.ref_name, 'dependabot/'))
+    permissions:
+      statuses: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Inscrire le résultat sur le commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" --silent -f state=success -f context=socle \
+            -f description='« Commit validation » a réussi' -f target_url="$LIEN"
