@@ -72,12 +72,11 @@
     :lu "bc96822f00fb"}
    "REQ-COD-002"
    {:titre "Bibliothèques de l'organisation d'abord"
-    :statut :ecart
-    :issue 33
+    :statut :sans-objet
     :raison
-    "Le socle vient en premier et ne devrait dépendre d'aucun projet : ses tâches (bb.edn, tools/), sa chaîne (.github/workflows) et un test appellent encore la bibliothèque d'outillage, auto-build. Les fonctions de tools/documentation.clj restent ici : rien n'est à porter"
+    "Le socle ne dépend d'aucun projet de l'organisation : deps.edn n'en déclare aucun ; auto-build, dans bb.edn, est l'outillage qui le contrôle et le livre"
     :le "2026-12-24"
-    :lu "4f6a0b3f1c7b"}
+    :lu "98139dc91bd3"}
    "REQ-COD-003"
    {:titre "Version locale suivie jusqu'à sa reprise"
     :statut :sans-objet

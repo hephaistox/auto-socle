@@ -407,8 +407,10 @@ requirements "Code et dépôt" scoped-to Code {
         compris.
         Les projets de l'organisation sont totalement ordonnés : chacun ne dépend que de ceux placés avant lui, sinon une
         modification reviendrait sur le projet d'où elle part. Le socle vient en premier, puis l'outil qui regroupe les
-        projets, puis la bibliothèque d'outillage, puis les autres. Dépendre, c'est épingler un projet, lancer ses outils
-        dans sa chaîne, en recopier des fichiers ou en citer les exigences. Une fonction qui relève d'une bibliothèque
+        projets, puis la bibliothèque d'outillage, puis les autres. Dépendre, c'est déclarer un projet parmi les
+        dépendances de son code (deps.edn). L'outillage qui construit, contrôle et livre un projet n'en est pas une :
+        l'épingler dans bb.edn, lancer ses tâches ou recopier ses workflows ne compte pas dans cet ordre, et tous les
+        projets, le socle compris, partagent le même. Une fonction qui relève d'une bibliothèque
         placée après le projet s'écrit donc dans le projet : ce n'est ni un écart, ni une version locale à reprendre"
     "Le projet ne doit dépendre que de projets de l'organisation placés avant lui dans l'ordre des dépendances ; quand il
      a besoin d'une fonction qui relève d'une bibliothèque placée avant lui, il doit utiliser celle de cette
