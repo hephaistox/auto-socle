@@ -97,6 +97,31 @@ requirements "Connexion" scoped-to Compte {
 }
 
 // -----------------------------------------------------------------------------
+// Paramètres — réunis sur la page de profil
+// -----------------------------------------------------------------------------
+
+requirements "Paramètres du compte" scoped-to Compte {
+  prd-source "organisation.prd"
+
+  REQ-CPT-036 "Paramètres réunis sur la page de profil" : state-driven
+    source "AC-914-01, AC-914-02"
+    :: "Un seul endroit où chercher, et des écrans sans réglages : mode d'affichage et langue, consentements aux e-mails
+        facultatifs, et tout paramètre à venir. Un visiteur non connecté, qui n'a pas de profil, garde le choix du mode sur chaque
+        écran (REQ-AFF-001 de socle_application.sysreq)"
+    "Tant qu'un utilisateur est connecté, l'application doit réunir tous ses paramètres, mode d'affichage et langue compris, sur sa
+     page de profil, accessible d'un geste depuis chaque écran, et n'en proposer aucun sur les autres écrans."
+    priority must
+
+  REQ-CPT-037 "Paramètres gardés avec le compte" : event-driven
+    depends-on REQ-CPT-036
+    source "AC-914-03"
+    :: "Régler une fois, pour tous ses appareils, sans traceur de plus"
+    "Quand un utilisateur connecté change un paramètre, l'application doit l'enregistrer avec son compte et l'appliquer sur tous ses
+     appareils."
+    priority must
+}
+
+// -----------------------------------------------------------------------------
 // Données personnelles — accès, export, effacement
 // -----------------------------------------------------------------------------
 

@@ -203,10 +203,11 @@ requirements "Langues, adresses et pages communes" scoped-to LanguesEtAdresses {
     depends-on REQ-REF-006
     source "Constraint: Pas de consentement aux cookies"
     :: "Un visiteur lit l'application dans sa langue sans avoir à la choisir ; un choix explicite, gardé dans le
-        traceur de préférences (REQ-TRC-002), l'emporte ; sans traceur, rien n'est demandé au visiteur"
-    "Là où l'application propose plusieurs langues, l'application doit servir à un visiteur la langue de son
-     traceur de préférences s'il en a une, sinon la première de ses langues que demande son navigateur, sinon sa
-     langue par défaut."
+        traceur de préférences (REQ-TRC-002) ou, une fois connecté, avec son compte (REQ-CPT-037 de socle_comptes.sysreq),
+        l'emporte ; sans choix, rien n'est demandé au visiteur"
+    "Là où l'application propose plusieurs langues, l'application doit servir à un visiteur la langue gardée avec son
+     compte s'il est connecté et en a choisi une, sinon celle de son traceur de préférences s'il en a une, sinon la première de
+     ses langues que demande son navigateur, sinon sa langue par défaut."
     priority must
 
   REQ-LAN-002 "Adresse sans langue" : event-driven

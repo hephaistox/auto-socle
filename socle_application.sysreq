@@ -28,9 +28,10 @@ requirements "Affichage" scoped-to Affichage {
 
   REQ-AFF-001 "Choix du mode d'affichage" : ubiquitous
     source "AC-901-01"
-    :: "Lire confortablement de jour comme de nuit ; « automatique » laisse décider l'appareil"
-    "L'application doit permettre à tout utilisateur, connecté ou non, de choisir sur chaque écran
-     entre les modes d'affichage clair, sombre et automatique."
+    :: "Lire confortablement de jour comme de nuit ; « automatique » laisse décider l'appareil. Un utilisateur connecté
+        choisit sur sa page de profil, avec ses autres paramètres (REQ-CPT-036 de socle_comptes.sysreq)"
+    "L'application doit permettre à tout utilisateur de choisir entre les modes d'affichage clair, sombre et automatique,
+     sur chaque écran tant qu'il n'est pas connecté."
     priority should
 
   REQ-AFF-002 "Mode automatique" : state-driven
@@ -65,8 +66,9 @@ requirements "Traceurs et services tiers" scoped-to Traceurs {
   REQ-TRC-002 "Mémorisation des préférences d'affichage" : event-driven
     depends-on REQ-TRC-001
     source "Constraint: Pas de consentement aux cookies"
-    :: "Retrouver sa langue et son mode d'une visite à l'autre, connecté ou non"
-    "Quand un utilisateur choisit une langue ou un mode d'affichage autre que ceux par défaut, l'application
+    :: "Retrouver sa langue et son mode d'une visite à l'autre ; connecté, ils sont gardés avec son compte (REQ-CPT-037 de
+        socle_comptes.sysreq)"
+    "Quand un utilisateur non connecté choisit une langue ou un mode d'affichage autre que ceux par défaut, l'application
      doit enregistrer ce choix dans le traceur de préférences d'affichage."
     priority should
 

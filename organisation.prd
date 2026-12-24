@@ -64,9 +64,9 @@ product "Politiques de l'organisation" {
       US-901 "En tant qu'utilisateur, je veux choisir un affichage clair ou sombre,
               afin de lire confortablement selon le moment et mon appareil." {
         acceptance-criteria {
-          AC-901-01 "Je peux choisir le mode clair, sombre ou automatique sur chaque écran"
+          AC-901-01 "Non connecté, je peux choisir le mode clair, sombre ou automatique sur chaque écran ; connecté, sur ma page de profil"
           AC-901-02 "Par défaut, le mode est automatique : l'affichage suit le réglage de mon appareil"
-          AC-901-03 "Mon choix est conservé sur mon appareil, connecté ou non, dans le traceur de préférences d'affichage"
+          AC-901-03 "Mon choix est conservé : non connecté, sur mon appareil, dans le traceur de préférences d'affichage ; connecté, avec mon compte"
           AC-901-04 "Le texte reste lisible dans les deux modes"
         }
       }
@@ -159,6 +159,14 @@ product "Politiques de l'organisation" {
         acceptance-criteria {
           AC-908-01 "Je reste connecté sur un appareil pendant au moins 90 jours sans me reconnecter"
           AC-908-02 "Je peux me déconnecter d'un appareil à tout moment"
+        }
+      }
+      US-914 "En tant qu'utilisateur connecté, je veux trouver tous mes paramètres au même endroit,
+              afin de les régler une fois pour tous mes appareils." {
+        acceptance-criteria {
+          AC-914-01 "Ma page de profil réunit tous mes paramètres, mode d'affichage et langue compris"
+          AC-914-02 "J'y arrive d'un geste depuis chaque écran, où aucun paramètre n'est répété"
+          AC-914-03 "Un paramètre changé sur un appareil vaut sur tous les autres"
         }
       }
       US-909 "En tant qu'utilisateur, je veux supprimer mon compte,
