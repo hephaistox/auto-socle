@@ -18,12 +18,12 @@ jobs:
       actions: write
     runs-on: ubuntu-24.04
     steps:
-      - name: Script d'intégration, celui qu'auto-build partage
+      - name: Copie du dépôt
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: hephaistox/auto-build
-          ref: main
+      - name: Outils
+        uses: ./.github/actions/outils
       - name: Intégrer la proposition vérifiée
+        # Par le script d'auto-build, à la version que fixe bb.edn (REQ-CHD-012)
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.event.workflow_run.head_branch }}
@@ -32,4 +32,4 @@ jobs:
           pr=$(gh pr list -R "$GITHUB_REPOSITORY" --head "$BRANCH" --author 'app/dependabot' --state open \
                  --json number,headRefOid -q ".[] | select(.headRefOid == \"$SHA\") | .number")
           if [ -z "$pr" ]; then echo "Aucune proposition ouverte de Dependabot sur $BRANCH à $SHA"; exit 0; fi
-          .github/scripts/integrate.sh "$pr"
+          bb -m auto-build.tasks.integrate "$pr"

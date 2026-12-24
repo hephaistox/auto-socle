@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       security:
-        description: Correctif de sécurité, lancé par « Vulnerabilities » - specy n'attend pas 7 jours s'il corrige une faille
+        description: Correctif de sécurité, lancé par « Vulnerabilities » - la version qui corrige une faille n'attend pas 7 jours
         type: boolean
         default: false
 concurrency:
@@ -52,13 +52,13 @@ jobs:
       actions: write
     runs-on: ubuntu-24.04
     steps:
-      - name: Script d'intégration, celui qu'auto-build partage
+      - name: Copie du dépôt
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: hephaistox/auto-build
-          ref: main
+      - name: Outils
+        uses: ./.github/actions/outils
       - name: Vérifier la mise à jour, puis avancer main
+        # Par le script d'auto-build, à la version que fixe bb.edn (REQ-CHD-012)
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ needs.proposer.outputs.numero }}
-        run: .github/scripts/integrate.sh "$PR"
+        run: bb -m auto-build.tasks.integrate "$PR"

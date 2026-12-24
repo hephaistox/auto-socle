@@ -1,7 +1,9 @@
 name: Vulnerabilities
-# À chaque push et chaque matin, cherche les failles publiées des outils et de leurs dépendances (REQ-MAJ-004). Le socle
-# ne livre aucune dépendance : elles sont signalées sans faire échouer. Sur main, elles lancent « Dependencies »
-# (REQ-MAJ-003). Celles des étapes tierces sont suivies par Dependabot.
+# À chaque push et chaque matin, cherche les failles publiées des outils, de leurs dépendances et des étapes tierces des
+# workflows (REQ-MAJ-004). Ce sont des outils : elles sont signalées sans faire échouer. Chaque matin, celle d'un outil
+# dont le correctif est publié lance « Dependencies », qui propose la version corrigée sans attendre 7 jours. Aucun robot
+# ne peut changer un workflow (REQ-MAJ-008) : la correction d'une étape tierce est proposée dans une issue, avec la ligne
+# à écrire (REQ-MAJ-003).
 on:
   push:
     branches: ['**']
@@ -14,16 +16,58 @@ jobs:
       contents: read
       actions: write
     runs-on: ubuntu-24.04
+    outputs:
+      etapes: ${{ steps.failles.outputs.steps }}
     steps:
       - name: Copie du dépôt
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Outils
         uses: ./.github/actions/outils
-      - name: Failles des outils
+      - name: Failles des outils et des étapes tierces
         id: failles
         run: bash .github/essayer.sh bb vulns
       - name: Proposer une version corrigée
-        if: steps.failles.outputs.trouvees == 'true' && github.ref_name == 'main'
+        # Le matin seulement pour un outil : un push la relancerait à chaque commit tant que le correctif n'est pas adopté
+        if: >-
+          (failure() && github.ref_name == 'main') ||
+          (success() && github.event_name == 'schedule' && steps.failles.outputs.fix == 'true')
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run dependencies.yml --ref main -f security=true
+  etapes:
+    # Tient à jour l'issue des étapes tierces à corriger, et la ferme quand il n'en reste aucune
+    needs: failles
+    if: always() && github.ref_name == 'main' && needs.failles.outputs.etapes != ''
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Copie du dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Outils
+        if: needs.failles.outputs.etapes == 'true'
+        uses: ./.github/actions/outils
+      - name: Issue des étapes tierces à corriger
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETAPES: ${{ needs.failles.outputs.etapes }}
+        run: |
+          titre="Étapes tierces de la chaîne à corriger"
+          numero=$(gh issue list --state open --search "in:title \"$titre\"" --json number,title \
+                     -q ".[] | select(.title == \"$titre\") | .number" | head -1)
+          if [ "$ETAPES" != true ]; then
+            [ -z "$numero" ] || gh issue close "$numero" \
+              --comment "Aucune étape tierce n'a plus de faille publiée critique ou haute."
+            exit 0
+          fi
+          bb -m auto-build.tasks.vulns > "$RUNNER_TEMP/etapes.md"
+          { echo "Étapes tierces des workflows qui ont une faille publiée, critique ou haute. Aucun robot ne peut les"
+            echo "changer (REQ-MAJ-008) : la ligne à écrire est donnée pour chacune."
+            echo
+            cat "$RUNNER_TEMP/etapes.md"; } > "$RUNNER_TEMP/corps.md"
+          if [ -n "$numero" ]; then
+            gh issue edit "$numero" --body-file "$RUNNER_TEMP/corps.md"
+          else
+            gh issue create --title "$titre" --body-file "$RUNNER_TEMP/corps.md"
+          fi

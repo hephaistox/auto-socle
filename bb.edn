@@ -1,4 +1,7 @@
-{:deps {com.github.hephaistox/auto-build {:git/sha "d69580fa3a9e33819c3fb27d0f86c60d9866fff1"}}
+{:deps {com.github.hephaistox/auto-build {:git/sha "050d0b30076aa61809fc4584efa1dfc6054e284d"}}
+ ;; Un miroir de Maven Central, qui freine moins les robots, puis l'original en secours (REQ-CHD-011)
+ :mvn/repos {"central" {:url "https://maven-central.storage-download.googleapis.com/maven2/"}
+             "maven-central" {:url "https://repo1.maven.org/maven2/"}}
  :paths ["tools" "test/unit"]
  :tasks
  {bp {:doc "Tests rapides avant de pousser, lancés par claude-ship"
@@ -13,9 +16,12 @@
                                   :checks ["Commit validation" "Vulnerabilities"]}))}
   deps
   {:doc
-   "Met à jour auto-build, les bibliothèques de deps.edn, les outils de la chaîne et specy ; --security : specy sans attendre 7 jours s'il corrige une faille"
-   :requires ([dependances])
-   :task (dependances/mettre-a-jour *command-line-args*)}
+   "Met à jour auto-build, les bibliothèques de deps.edn, les outils de la chaîne et specy ; --security : la version qui corrige une faille n'attend pas 7 jours"
+   :requires ([auto-build.echo :refer [level1-header]]
+              [auto-build.tasks.maintenance :as maintenance])
+   :task (System/exit (maintenance/upgrade level1-header
+                                           "."
+                                           (boolean (some #{"--security"} *command-line-args*))))}
   deps-check
   {:doc
    "auto-build épinglé sur son dernier commit, exigé vers main, et chaque exigence du socle traitée dans specs/socle.edn, sur le dernier commit"
@@ -46,9 +52,10 @@
          :requires ([registre])
          :task (registre/a-classer)}
   test {:doc "Tests des outils du socle"
-        :requires ([clojure.test :as t] [dependances-test] [documentation-test] [verifier-test])
+        :requires
+        ([chaine-test] [clojure.test :as t] [dependances-test] [documentation-test] [verifier-test])
         :task (let [{:keys [fail error]}
-                    (t/run-tests 'dependances-test 'documentation-test 'verifier-test)]
+                    (t/run-tests 'chaine-test 'dependances-test 'documentation-test 'verifier-test)]
                 (when (pos? (+ fail error)) (System/exit 1)))}
   tidy
   {:doc
@@ -63,6 +70,7 @@
   {:doc "Contrôle le socle : chaque fichier par specy, puis les références d'un fichier à l'autre"
    :requires ([verifier])
    :task (verifier/lancer ".")}
-  vulns {:doc "Signale les failles critiques ou hautes des outils"
-         :requires ([dependances])
-         :task (dependances/failles)}}}
+  vulns {:doc
+         "Signale les failles critiques ou hautes des outils et des étapes tierces de la chaîne"
+         :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.vulns :as vulns])
+         :task (System/exit (vulns/vulns level1-header "."))}}}

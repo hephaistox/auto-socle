@@ -161,10 +161,14 @@ côté de sa page : <https://hephaistox.github.io/auto-socle/socle_depot-sysreq.
 La chaîne du socle tient ses outils à jour sans intervention :
 
 - `bb deps` met à jour auto-build, codox (`deps.edn`), les outils de `.github/tool-versions.env` et specy, chaque lundi ; Dependabot, les
-  étapes tierces des workflows ;
-- `bb vulns` cherche les failles publiées des outils et de leurs dépendances, à chaque push et chaque matin, et nomme
-  les outils qu'aucune base publique ne suit. Une faille est signalée sans faire
-  échouer, et lance la mise à jour. Écartée après examen, elle se déclare avec sa raison dans `vulns-ignore.edn` ;
+  étapes tierces des workflows. Une version externe est adoptée une fois publiée depuis 7 jours ;
+- `bb vulns` cherche les failles publiées des outils, de leurs dépendances et des étapes tierces des workflows, à chaque
+  push et chaque matin, et nomme les outils qu'aucune base publique ne suit. Une faille est signalée sans faire échouer,
+  sauf celle de Clojure lui-même, qu'auto-build compte comme livré. Écartée après examen, elle se déclare avec sa raison
+  dans `vulns-ignore.edn` ;
+- chaque matin, une faille dont le correctif est publié lance `bb deps --security`, qui adopte la version corrigée sans
+  attendre 7 jours. Celle d'une étape tierce, qu'aucun robot ne peut changer, ouvre l'issue « Étapes tierces de la
+  chaîne à corriger », avec la ligne à écrire ;
 - `bb deps-check` refuse vers `main` un auto-build qui n'est pas sur son dernier commit : `bb deps` le remet à jour.
   Un specy en retard n'est qu'un avertissement ;
 - `main` avance sur une mise à jour une fois ses contrôles réussis, par les workflows « Dependencies » et
