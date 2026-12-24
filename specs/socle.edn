@@ -243,6 +243,13 @@
                   "La documentation du socle ne présente aucun exemple de code comme exécutable"
                   :le "2026-12-23"
                   :lu "4e6dacaf7698"}
+   "REQ-LIV-010"
+   {:titre "Parcours de livraison commun"
+    :statut :tenue
+    :preuve
+    "Relecture du 2026-12-24, parcours « Outillage » : bb claude-ship ({:kind :tool} dans bb.edn) pousse une branche, attend « Commit validation » et « Vulnerabilities », puis avance main sur le même commit ; la protection de main refuse un commit non validé ; documentation.yml publie ensuite"
+    :le "2026-12-24"
+    :lu "2f87c9377b7a"}
    "REQ-MAJ-001" {:titre "Mise à jour des dépendances"
                   :statut :tenue
                   :preuve "bb deps, lancé par dependencies.yml"

@@ -99,10 +99,10 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
   REQ-BIB-016 "Consommateurs internes déclarés" : ubiquitous
     depends-on REQ-BIB-006
     source "Constraint: Versions éprouvées par les consommateurs"
-    :: "Un consommateur oublié n'est attendu par personne (REQ-BIB-009), et rien ne le signale. Celui qui est une
-        application se lit sur sa branche d'intégration, la"
-    "La bibliothèque doit tenir la liste de tous ses consommateurs internes, avec la branche d'intégration de chacun, et
-     donner la raison de chacun de ceux que sa version finale n'attend pas."
+    :: "Un consommateur oublié n'est attendu par personne (REQ-BIB-009), et rien ne le signale. Une application y
+        compte comme une bibliothèque, et un dépôt privé comme un dépôt public"
+    "La bibliothèque doit tenir la liste de tous ses consommateurs internes, et donner la raison de chacun de ceux que
+     sa version finale n'attend pas."
     priority should
 
   REQ-BIB-008 "Version candidate publiée seulement quand rien ne la bloque dans le dépôt" : unwanted
@@ -123,10 +123,12 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
     source "Constraint: Versions éprouvées par les consommateurs"
     :: "Les consommateurs externes suivent les versions publiées, pas main. La version finale est le commit de la
         version candidate, sans modification : un commit arrivé depuis sur la branche d'intégration, que les
-        consommateurs internes épinglent à sa place, demande une nouvelle version candidate"
+        consommateurs internes épinglent à sa place, demande une nouvelle version candidate. Un consommateur se lit sur sa
+        branche main, qu'il soit une bibliothèque ou une application : pour une application, main est la production, et
+        son environnement la ne suffit pas (REQ-LIV-010 de socle_depot.sysreq)"
     "Si le commit à publier comme version finale n'est pas celui d'une version candidate publiée, ou si un
-     consommateur interne de la bibliothèque ne l'épingle pas sur sa branche d'intégration, avec des contrôles réussis,
-     alors la version finale de la bibliothèque ne doit pas être publiée."
+     consommateur interne de la bibliothèque, application comprise, ne l'épingle pas sur sa branche main, avec des
+     contrôles réussis, alors la version finale de la bibliothèque ne doit pas être publiée."
     priority should
 
   REQ-BIB-010 "Version égale à un commit validé" : unwanted

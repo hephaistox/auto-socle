@@ -69,6 +69,10 @@ Par exemple :
 Un projet qui s'utilise depuis son dépôt n'est ni déployé ni publié en versions, mais il est livré : il ne classe pas une
 exigence de livraison sans objet pour cette raison.
 
+Le parcours d'un commit, pour chaque nature de projet, est décrit par la page
+[Du commit local à la production](https://hephaistox.github.io/monorepo/livraison.html). Elle fait foi (REQ-LIV-010) : une
+exigence du socle qui la contredirait serait à corriger.
+
 Le socle s'applique à lui-même : il adopte `socle_depot.sysreq`, seul, car il ne livre ni code ni version. Son registre
 est `specs/socle.edn`.
 

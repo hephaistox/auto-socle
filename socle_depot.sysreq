@@ -137,6 +137,17 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     "La chaîne du projet ne doit livrer qu'une version déjà éprouvée par son étape d'essai, sans modification depuis."
     priority should
 
+  REQ-LIV-010 "Parcours de livraison commun" : ubiquitous
+    depends-on REQ-CHD-001, REQ-CHD-002, REQ-CHD-015, REQ-DPT-010
+    source "Constraint: Chaîne de livraison vérifiée"
+    :: "La page « Du commit local à la production », publiée avec la documentation de l'organisation, dit pour chaque
+        nature de projet les étapes d'un commit, qui les fait, les commandes, les accords demandés et ce qui se passe en
+        cas d'échec. Elle fait foi : si une autre exigence du socle la contredit, c'est cette exigence qui est à corriger.
+        Un projet que la page ne range nulle part y est à ajouter"
+    "Le projet doit livrer selon le parcours que la page « Du commit local à la production » décrit pour sa nature : mêmes
+     étapes, dans le même ordre, avec les mêmes commandes et les mêmes accords."
+    priority must
+
   REQ-LIV-003 "Pas de dépendance inutile livrée" : ubiquitous
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Livraison minimale"
     :: "Outils de compilation et de test, bibliothèques non utilisées à l'exécution : autant de failles possibles en
