@@ -152,6 +152,8 @@ product "Politiques de l'organisation" {
           AC-907-02 "Si l'adresse vérifiée par ce fournisseur est celle d'un compte déjà créé par lien e-mail, je retrouve ce compte"
           AC-907-03 "L'application ne demande à ce fournisseur que mon adresse e-mail et mon nom"
           AC-907-04 "Le bouton m'indique qu'en l'utilisant j'accepte les conditions de ce fournisseur, avec un lien vers ces conditions"
+          AC-907-05 "Si l'adresse de mon compte chez ce fournisseur change, je retrouve mon compte"
+          AC-907-06 "Si j'abandonne mon inscription en cours de route, l'application ne garde rien de moi"
         }
       }
       US-908 "En tant qu'utilisateur, je veux rester connecté sur mon appareil,
@@ -159,6 +161,7 @@ product "Politiques de l'organisation" {
         acceptance-criteria {
           AC-908-01 "Je reste connecté sur un appareil pendant au moins 90 jours sans me reconnecter"
           AC-908-02 "Je peux me déconnecter d'un appareil à tout moment"
+          AC-908-03 "Une nouvelle version de l'application ne me déconnecte pas"
         }
       }
       US-914 "En tant qu'utilisateur connecté, je veux trouver tous mes paramètres au même endroit,

@@ -68,6 +68,24 @@ requirements "Connexion" scoped-to Compte {
      par ce fournisseur au compte associé à l'adresse e-mail que celui-ci a vérifiée, en le créant s'il n'existe pas."
     priority should
 
+  REQ-CPT-038 "Adresse changée chez le fournisseur d'identité" : unwanted
+    depends-on REQ-CPT-012, REQ-CPT-020
+    source "AC-907-05"
+    :: "L'identifiant que donne le fournisseur ne change pas, l'adresse si : sans lui, l'utilisateur se retrouverait avec un second
+        compte, vide. L'adresse passe d'abord (REQ-CPT-012)"
+    "Si aucun compte n'a l'adresse e-mail vérifiée par un fournisseur d'identité, mais qu'un compte a déjà été relié à l'identifiant
+     que ce fournisseur donne à l'utilisateur, alors l'application doit le connecter à ce compte et y enregistrer la nouvelle adresse."
+    priority should
+
+  REQ-CPT-039 "Inscription en cours" : state-driven
+    source "AC-907-06"
+    :: "Une application peut demander quelque chose avant de créer le compte, un nom affiché par exemple : la personne est reconnue
+        sans être encore un utilisateur. Une inscription abandonnée ne laisse aucune donnée personnelle (RGPD, art. 5), sans
+        attendre qu'une autre commence. Même durée que le traceur temporaire (REQ-TRC-008 de socle_application.sysreq)"
+    "Tant qu'une personne dont l'identité est vérifiée n'a pas terminé son inscription, l'application doit garder ses données à part
+     des comptes, et les supprimer dès que le compte est créé, et au plus tard 10 minutes après la vérification."
+    priority must
+
   REQ-CPT-013 "Données demandées au fournisseur d'identité" : ubiquitous
     source "AC-907-03"
     :: "Minimisation des données (RGPD, art. 5)"
@@ -87,6 +105,22 @@ requirements "Connexion" scoped-to Compte {
     :: "Suivre un lien reçu par e-mail ne doit pas demander de se reconnecter"
     "L'application doit maintenir un utilisateur connecté sur un appareil pendant au moins 90 jours
      depuis sa dernière utilisation, sauf déconnexion."
+    priority must
+
+  REQ-CPT-040 "Sessions conservées d'une version à l'autre" : event-driven
+    depends-on REQ-CPT-015
+    source "AC-908-03"
+    :: "Des sessions gardées dans la seule mémoire du serveur se perdraient à chaque livraison"
+    "Quand une nouvelle version de l'application est livrée ou que son serveur redémarre, l'application doit conserver les sessions
+     ouvertes."
+    priority must
+
+  REQ-CPT-041 "Jetons gardés sous forme d'empreinte" : ubiquitous
+    source "Constraint: Sécurité"
+    :: "Qui lit la base ou une de ses sauvegardes ne doit pas pouvoir se connecter à la place d'un utilisateur. Un jeton tiré au
+        hasard et assez long se contente d'une empreinte simple, sans sel"
+    "L'application ne doit garder, côté serveur, que l'empreinte des jetons qui ouvrent une session, confirment une connexion ou
+     reprennent une inscription."
     priority must
 
   REQ-CPT-016 "Déconnexion" : event-driven
