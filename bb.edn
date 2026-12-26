@@ -1,19 +1,15 @@
-{:deps {com.github.hephaistox/auto-build {:git/sha "baa0b386b44bb58972d7db1ee552d29b1964a7bf"}}
+{:deps {com.github.hephaistox/auto-build {:git/sha "517da28997345100055ea311f9ef7019788dbf76"}}
  ;; Un miroir de Maven Central, qui freine moins les robots, puis l'original en secours (REQ-CHD-011)
  :mvn/repos {"central" {:url "https://maven-central.storage-download.googleapis.com/maven2/"}
              "maven-central" {:url "https://repo1.maven.org/maven2/"}}
  :paths ["tools" "test/unit"]
  :tasks
- {bp {:doc "Tests rapides avant de pousser, lancés par claude-ship"
+ {:init (def parcours
+          "Le parcours d'un commit, lu par la et prod"
+          {:kind :tool
+           :checks ["Commit validation" "Vulnerabilities"]})
+  bp {:doc "Tests rapides avant de pousser, lancés par la"
       :task (do (shell "bb format") (shell "bb lint") (shell "bb test"))}
-  claude-ship
-  {:doc
-   "Livre le travail : un seul commit, testé, vérifié sur une branche, puis main avance sur ce même commit"
-   :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.ship :as ship])
-   :task (System/exit (ship/ship level1-header
-                                 "."
-                                 {:kind :tool
-                                  :checks ["Commit validation" "Vulnerabilities"]}))}
   deps
   {:doc
    "Met à jour auto-build, les bibliothèques de deps.edn, les outils de la chaîne et specy ; --security : la version qui corrige une faille n'attend pas 7 jours"
@@ -42,12 +38,32 @@
   gha {:doc
        "Tous les contrôles, exactement ce que lance « Commit validation » : un nouveau s'ajoute ici"
        :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.gha :as gha])
-       :task (System/exit (gha/gha
-                           level1-header
-                           "."
-                           ["bb lint" "bb test" "bb verifier" "bb deps-check main" "bb docs"]))}
+       :task (System/exit
+              (gha/gha
+               level1-header
+               "."
+               ["bb lint" "bb test" "bb verifier" "bb deps-check main" "bb resources" "bb docs"]))}
+  la
+  {:doc
+   "Livre le travail : un seul commit, testé, vérifié sur une branche, puis main avance sur ce même commit"
+   :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.ship :as ship])
+   :task (System/exit (ship/ship level1-header "." parcours))}
   lint {:doc "Contrôle le code avec clj-kondo"
         :task (shell "clj-kondo --lint tools test/unit bb.edn deps.edn")}
+  local
+  {:doc
+   "Essai à la main avant de livrer : la documentation, telle qu'elle sera publiée, dans le navigateur"
+   :task (do (shell "bb docs") (shell "open target/site/index.html"))}
+  prod
+  {:doc
+   "Version : `bb prod 1.2.3` pose une étiquette sur le commit courant, déjà sur main, vérifié et essayé"
+   :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.ship :as ship])
+   :task (System/exit (ship/promote level1-header "." parcours))}
+  resources
+  {:doc
+   "Refuse une image, une police ou un son qui n'est pas dans la liste de README.md, avec sa provenance et sa licence"
+   :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.resources :as resources])
+   :task (System/exit (resources/resources level1-header "." {:lists ["README.md"]}))}
   socle {:doc "Exigences à classer dans specs/socle.edn, avec leur texte et l'entrée à écrire"
          :requires ([registre])
          :task (registre/a-classer)}
@@ -62,10 +78,6 @@
    "Travail terminé : rien de non commité ni non poussé, ni branche, issue ou PR en trop, et conformité au socle"
    :requires ([auto-build.tasks.tidy :as tidy] [auto-build.echo :refer [level1-header]])
    :task (System/exit (or (tidy/tidy level1-header "." "main" []) 0))}
-  try
-  {:doc
-   "Essai à la main avant de livrer : la documentation, telle qu'elle sera publiée, dans le navigateur"
-   :task (do (shell "bb docs") (shell "open target/site/index.html"))}
   verifier
   {:doc "Contrôle le socle : chaque fichier par specy, puis les références d'un fichier à l'autre"
    :requires ([verifier])

@@ -250,13 +250,12 @@
                   :lu "0f47f21d5184"}
    "REQ-EXP-015"
    {:titre "Provenance et licence écrites pour chaque ressource livrée"
-    :statut :ecart
-    :issue 45
-    :le "2026-12-26"
-    :detail
-    "Aucune image, police ni son livré aujourd'hui, mais bb resources n'existe pas : rien n'arrêterait le premier ajouté sans provenance"
+    :statut :tenue
+    :preuve
+    "bb resources, dans bb gha, avec README.md comme liste ; test chaine-test/ressources-listees"
     :raison
     "Pour chaque image, police ou son livré, on sait d'où il vient et de quel droit on l'utilise : bb resources, dans bb gha, échoue quand un fichier n'est pas dans la liste qui le dit"
+    :le "2026-12-26"
     :lu "9f2d35a3cf18"}
    "REQ-LIV-001"
    {:titre "Pas de sources ni de fichiers de développement"
@@ -325,7 +324,7 @@
    {:titre "Parcours de livraison commun"
     :statut :tenue
     :preuve
-    "Relecture du 2026-12-24, parcours « Outillage » : bb claude-ship ({:kind :tool} dans bb.edn) pousse une branche, attend « Commit validation » et « Vulnerabilities », puis avance main sur le même commit ; la protection de main refuse un commit non validé ; documentation.yml publie ensuite"
+    "Relecture du 2026-12-24, parcours « Outillage » : bb la ({:kind :tool} dans bb.edn) pousse une branche, attend « Commit validation » et « Vulnerabilities », puis avance main sur le même commit ; la protection de main refuse un commit non validé ; documentation.yml publie ensuite"
     :raison
     "Le projet suit les étapes que la page décrit pour sa nature, avec les commandes communes d'auto-build"
     :le "2026-12-24"
@@ -423,7 +422,7 @@
     :statut :tenue
     :preuve "Recherche de secrets et protection des envois de GitHub, actives sur le dépôt"
     :raison
-    "Aucun secret dans le dépôt ni dans ce qui est livré, et un secret reconnu est refusé avant d'arriver sur GitHub : par bb claude-ship, et par GitHub quand le dépôt est public"
+    "Aucun secret dans le dépôt ni dans ce qui est livré, et un secret reconnu est refusé avant d'arriver sur GitHub : par bb la, et par GitHub quand le dépôt est public"
     :le "2026-12-23"
     :lu "8fb0e5bc3d27"}
    "REQ-SEC-014" {:titre "Pas de dépendance vulnérable livrée"

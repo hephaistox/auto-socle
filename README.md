@@ -112,9 +112,10 @@ bibliothèques, de toute interface et de tout code web, et REQ-SWB-021 pour un c
 
 ## Évoluer
 
-- Le socle n'a ni version ni étiquette : sa branche `main` fait foi.
+- La branche `main` du socle fait foi : aucun projet ne s'épingle sur une version. `bb prod 1.2.3` peut poser une étiquette
+  sur un commit de `main` déjà essayé, comme simple repère.
 - Il se modifie dans son propre dépôt, jamais depuis un projet, et `main` n'accepte qu'un commit à jour et
-  vérifié par la chaîne, administrateurs compris. `bb claude-ship -m "…"` le pousse sur une branche, attend sa
+  vérifié par la chaîne, administrateurs compris. `bb la -m "…"` le pousse sur une branche, attend sa
   vérification, puis avance `main` sur ce même commit, sans pull request.
 - Aucun projet n'embarque le socle, ni en sous-module ni en copie : ses specs citent les exigences sous la forme
   `socle:REQ-…`, et le contrôle des dépendances de chaque projet vérifie que chacune
@@ -145,7 +146,10 @@ se voit dès sa branche. `bb socle` donne les entrées à y écrire.
 `bb test` teste ces outils, écrits dans `tools/`, par les tests de `test/unit/`. `bb gha` les lance tous, avec le lint,
 le formatage et la documentation : c'est exactement ce que fait la chaîne d'intégration à chaque changement poussé,
 avec des outils aux versions fixées dans `.github/tool-versions.env`. `bb bp` n'en lance que les rapides : `bb format`,
-`bb lint` et `bb test`. `bb try` ouvre la documentation telle qu'elle sera publiée.
+`bb lint` et `bb test`. `bb local` ouvre la documentation telle qu'elle sera publiée.
+
+`bb resources`, lancé par `bb gha`, refuse une image, une icône, une police ou un son qui n'est pas dans la liste de ce README,
+par son chemin, avec sa provenance et sa licence (REQ-EXP-015). Le dépôt n'en livre aucun : la liste est vide.
 
 ## Publier
 

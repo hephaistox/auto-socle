@@ -38,3 +38,9 @@
       (is (not= "https://repo1.maven.org/maven2/" (get-in (depots "bb.edn") ["central" :url])))
       (is (= "https://repo1.maven.org/maven2/"
              (get-in (depots "bb.edn") ["maven-central" :url]))))))
+
+(deftest ressources-listees
+  (testing "REQ-EXP-015 la chaîne refuse un média absent de la liste des provenances et licences"
+    (let [{:syms [gha resources]} (:tasks (edn/read-string (slurp "bb.edn")))]
+      (is (some #{"bb resources"} (flatten (:task gha))))
+      (is (some #{{:lists ["README.md"]}} (tree-seq coll? seq (:task resources)))))))
