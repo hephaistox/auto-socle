@@ -120,16 +120,15 @@ product "Politiques de l'organisation" {
     }
   }
 
-  feature FEAT-903 "Compte : connexion sans mot de passe" {
+  feature FEAT-903 "Compte : connexion" {
     summary "Créer un compte et se connecter avec un lien envoyé par e-mail ou avec un fournisseur d'identité externe,
-             sans jamais créer de mot de passe"
+             sans avoir à créer de mot de passe ; une application peut proposer le mot de passe en plus"
     persona "Utilisateur"
     value-proposition "Retrouver ses données sur tous ses appareils,
-                       sans mot de passe à inventer ni à retenir"
+                       sans mot de passe obligatoire à inventer ni à retenir"
     priority must
     status proposed
     non-goals {
-      "Gérer des mots de passe (création, oubli, réinitialisation)"
       "Partager un compte entre plusieurs personnes d'un même foyer"
     }
     stories {
@@ -140,7 +139,7 @@ product "Politiques de l'organisation" {
           AC-906-02 "Le lien n'est utilisable qu'une fois et expire au bout de 15 minutes"
           AC-906-03 "La première connexion confirmée depuis le lien crée mon compte et prouve que j'ai accès à cette boîte ;
                      les suivants me connectent à ce même compte"
-          AC-906-04 "Aucun mot de passe ne m'est jamais demandé"
+          AC-906-04 "Je peux me connecter sans mot de passe ; si l'application m'en propose un, elle n'en garde que l'empreinte"
           AC-906-05 "Si le lien a expiré, l'application me propose d'en recevoir un nouveau"
           AC-906-06 "Le lien ouvre une page où je confirme ma connexion d'un appui ; l'ouvrir ne suffit pas à le consommer"
         }
@@ -168,15 +167,16 @@ product "Politiques de l'organisation" {
               afin de les régler une fois pour tous mes appareils." {
         acceptance-criteria {
           AC-914-01 "Ma page de profil réunit tous mes paramètres, mode d'affichage et langue compris"
-          AC-914-02 "J'y arrive d'un geste depuis chaque écran, où aucun paramètre n'est répété"
+          AC-914-02 "J'y arrive depuis chaque écran, où aucun paramètre n'est répété"
           AC-914-03 "Un paramètre changé sur un appareil vaut sur tous les autres"
+          AC-914-04 "Mon avatar, en haut à droite de chaque écran, ouvre un court menu : voir mon profil, me déconnecter"
         }
       }
       US-909 "En tant qu'utilisateur, je veux supprimer mon compte,
               afin que l'application ne garde plus mes données." {
         acceptance-criteria {
           AC-909-01 "Je peux demander la suppression de mon compte depuis l'application"
-          AC-909-02 "Mes données personnelles sont effacées dans un délai de 30 jours"
+          AC-909-02 "Mes données personnelles sont effacées dans un délai de 30 jours, sauf celles que la loi oblige à garder"
           AC-909-03 "Si je me connecte avant que mon compte soit effacé, l'application m'avertit qu'il est en cours de suppression"
           AC-909-04 "D'ici là, je peux consulter et exporter mes données encore présentes et arrêter les e-mails, mais rien modifier d'autre"
           AC-909-05 "Une suppression confirmée ne peut pas être annulée, et j'en suis prévenu avant de confirmer"
@@ -354,8 +354,8 @@ product "Politiques de l'organisation" {
   }
 
   constraint "Chaîne de livraison vérifiée" {
-    statement "Chaque projet ne livre, en déployant une application en production, en publiant une version d'une
-               bibliothèque ou en fusionnant un changement d'un projet qui s'utilise depuis son dépôt, que par sa
+    statement "Chaque projet ne livre, en déployant une application en production, ou en faisant arriver un commit
+               sur la branche main d'une bibliothèque ou d'un projet qui s'utilise depuis son dépôt, que par sa
                chaîne automatisée, une version testée et déjà essayée, sans dépendance inutile ni vulnérable, sans
                secret, et sans ressource dont la licence ne le permet pas"
     source organizational

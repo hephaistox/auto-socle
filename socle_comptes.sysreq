@@ -8,7 +8,7 @@
 // Identifiants réservés, à ne pas attribuer : REQ-CPT-002, 010 et 021.
 
 // -----------------------------------------------------------------------------
-// Connexion — sans mot de passe
+// Connexion — par lien, par fournisseur d'identité, ou par mot de passe si l'application le propose
 // -----------------------------------------------------------------------------
 
 requirements "Connexion" scoped-to Compte {
@@ -16,9 +16,11 @@ requirements "Connexion" scoped-to Compte {
 
   REQ-CPT-007 "Envoi du lien de connexion" : event-driven
     source "AC-906-01"
-    :: "Connexion sans mot de passe : l'accès à la boîte e-mail prouve l'identité"
+    :: "Connexion sans mot de passe à retenir : l'accès à la boîte e-mail prouve l'identité. L'utilisateur
+        attend devant l'écran. Le délai va de la demande à la remise au serveur d'envoi : l'arrivée dans la boîte dépend
+        ensuite de la messagerie de l'utilisateur"
     "Quand un utilisateur demande à se connecter avec une adresse e-mail, l'application doit envoyer
-     à cette adresse un lien de connexion dans un délai d'une minute."
+     à cette adresse un lien de connexion en moins de 10 secondes."
     priority must
 
   REQ-CPT-008 "Lien à usage unique" : unwanted
@@ -38,10 +40,14 @@ requirements "Connexion" scoped-to Compte {
      au compte associé à l'adresse e-mail du lien, en le créant s'il n'existe pas."
     priority must
 
-  REQ-CPT-011 "Aucun mot de passe" : ubiquitous
+  REQ-CPT-011 "Mot de passe gardé sous forme d'empreinte" : optional
     source "AC-906-04"
-    :: "Pas de mot de passe à retenir, et aucun mot de passe à protéger"
-    "L'application ne doit jamais demander ni conserver de mot de passe pour un compte utilisateur."
+    :: "Le mot de passe est un choix de l'application : sans lui, elle n'a rien à protéger. Beaucoup de personnes
+        reprennent le même partout : une base volée ne doit pas le livrer. Un mot de passe se devine par essais, alors
+        qu'un jeton est tiré au hasard : l'empreinte simple de REQ-CPT-041 ne suffit pas, il faut une fonction lente faite
+        pour cela (Argon2id par exemple)"
+    "Là où l'application propose la connexion par mot de passe, elle ne doit garder d'un mot de passe que son empreinte,
+     calculée avec un sel propre à chaque compte par une fonction conçue pour les mots de passe."
     priority must
 
   REQ-CPT-018 "Limitation des demandes de lien" : unwanted
@@ -80,7 +86,8 @@ requirements "Connexion" scoped-to Compte {
   REQ-CPT-039 "Inscription en cours" : state-driven
     source "AC-907-06"
     :: "Une application peut demander quelque chose avant de créer le compte, un nom affiché par exemple : la personne est reconnue
-        sans être encore un utilisateur. Une inscription abandonnée ne laisse aucune donnée personnelle (RGPD, art. 5), sans
+        sans être encore un utilisateur. Une table des inscriptions en cours, par exemple, retient ce qu'il faut sans encombrer
+        celle des utilisateurs, qui n'a que de vrais comptes. Une inscription abandonnée ne laisse aucune donnée personnelle (RGPD, art. 5), sans
         attendre qu'une autre commence. Même durée que le traceur temporaire (REQ-TRC-008 de socle_application.sysreq)"
     "Tant qu'une personne dont l'identité est vérifiée n'a pas terminé son inscription, l'application doit garder ses données à part
      des comptes, et les supprimer dès que le compte est créé, et au plus tard 10 minutes après la vérification."
@@ -138,18 +145,24 @@ requirements "Paramètres du compte" scoped-to Compte {
   prd-source "organisation.prd"
 
   REQ-CPT-036 "Paramètres réunis sur la page de profil" : state-driven
-    source "AC-914-01, AC-914-02"
+    depends-on REQ-CPT-016
+    source "AC-914-01, AC-914-02, AC-914-04"
     :: "Un seul endroit où chercher, et des écrans sans réglages : mode d'affichage et langue, consentements aux e-mails
-        facultatifs, et tout paramètre à venir. Un visiteur non connecté, qui n'a pas de profil, garde le choix du mode sur chaque
-        écran (REQ-AFF-001 de socle_application.sysreq)"
-    "Tant qu'un utilisateur est connecté, l'application doit réunir tous ses paramètres, mode d'affichage et langue compris, sur sa
-     page de profil, accessible d'un geste depuis chaque écran, et n'en proposer aucun sur les autres écrans."
+        facultatifs, et tout paramètre à venir. L'avatar dit qu'on est connecté, toujours à la même place. Son menu reste
+        court : les actions principales seulement, les autres sont sur la page de profil. Un visiteur non connecté, qui n'a
+        pas de profil, garde le choix du mode sur chaque écran (REQ-AFF-001 de socle_application.sysreq)"
+    "Tant qu'un utilisateur est connecté, l'application doit montrer son avatar en haut à droite de chaque écran, et
+     l'avatar, une fois activé, doit ouvrir un court menu des actions principales, dont voir son profil et se déconnecter.
+     Elle doit réunir tous ses paramètres, mode d'affichage et langue compris, sur sa page de profil, et n'en proposer aucun
+     sur les autres écrans."
     priority must
 
   REQ-CPT-037 "Paramètres gardés avec le compte" : event-driven
     depends-on REQ-CPT-036
     source "AC-914-03"
-    :: "Régler une fois, pour tous ses appareils, sans traceur de plus"
+    :: "Régler une fois, pour tous ses appareils, sans traceur de plus. Seul un compte créé garde des paramètres : tant que
+        l'inscription est en cours, ses données restent dans une table à part, sans rien écrire dans celle des utilisateurs
+        (REQ-CPT-039)"
     "Quand un utilisateur connecté change un paramètre, l'application doit l'enregistrer avec son compte et l'appliquer sur tous ses
      appareils."
     priority must
@@ -190,10 +203,11 @@ requirements "Données personnelles du compte" scoped-to Compte {
     source "AC-909-02"
     :: "Droit à l'effacement (RGPD, art. 17), réponse dans un délai d'un mois (art. 12). La décision vient de la demande
         de l'utilisateur (REQ-CPT-017) ou de l'inactivité (REQ-CPT-005). L'application précise dans son .sysreq
-        les données propres à son métier ; journaux : REQ-JRN-005 et REQ-JRN-010 de socle_application.sysreq"
+        les données propres à son métier et celles que la loi oblige à garder (une facture, 10 ans) ; journaux : REQ-JRN-005 et REQ-JRN-010 de socle_application.sysreq"
     "Quand la suppression d'un compte est décidée, l'application doit effacer, ou anonymiser de façon irréversible,
      toutes les données personnelles de l'utilisateur dans tous ses composants dans un délai de 30 jours,
-     hors journal de sécurité, suivi de l'effacement (REQ-CPT-031) et export remis (REQ-CPT-033)."
+     hors journal de sécurité, suivi de l'effacement (REQ-CPT-031), export remis (REQ-CPT-033) et données que la loi
+     oblige à garder, jusqu'au terme du délai légal."
     priority must
 
   REQ-CPT-024 "Connexion pendant la suppression" : complex
@@ -255,11 +269,12 @@ requirements "Données personnelles du compte" scoped-to Compte {
      pendant 7 jours, que son compte existe encore ou non."
     priority must
 
-  REQ-CPT-034 "Suppression de l'export" : event-driven
+  REQ-CPT-034 "Suppression du fichier d'export" : event-driven
     depends-on REQ-CPT-033
     source "Constraint: RGPD"
-    :: "Un export est une copie complète des données : il ne doit pas survivre à son usage"
-    "Quand 7 jours se sont écoulés depuis qu'un export est prêt, l'application doit le supprimer."
+    :: "Le fichier d'export est une copie complète des données : il ne doit pas survivre à son usage. Seule cette copie est
+        supprimée : les données du compte, et ce que la loi oblige à garder (factures), suivent leur propre durée (REQ-CPT-003)"
+    "Quand 7 jours se sont écoulés depuis qu'un export est prêt, l'application doit en supprimer le fichier."
     priority must
 
   REQ-CPT-031 "Suivi d'effacement sans donnée personnelle" : event-driven

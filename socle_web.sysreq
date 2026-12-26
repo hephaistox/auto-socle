@@ -50,9 +50,11 @@ requirements "Sobriété" scoped-to Sobriete {
   REQ-SOB-004 "Code chargé utile" : ubiquitous
     source "Constraint: Sobriété numérique"
     :: "Version vérifiable de « ne pas tout mettre dans un seul fichier » : chaque page ne charge que son code ;
-        mesurable avec l'outil de couverture du navigateur"
+        mesurable avec l'outil de couverture du navigateur. Se mesure sur ce que la production sert, une fois le JavaScript
+        compilé et minifié : la version de développement, bien plus lourde, ne dit rien de ce que charge un visiteur. Un
+        code servi sans être compilé ni minifié se mesure tel quel"
     "Le projet doit utiliser, sur chaque page où son code web est chargé, au moins 70 % du code JavaScript et CSS
-     qu'il y fait charger."
+     qu'il y fait charger, mesuré sur la version de production, JavaScript compilé et minifié."
     priority should
 }
 

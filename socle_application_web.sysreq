@@ -223,7 +223,8 @@ requirements "Langues, adresses et pages communes" scoped-to LanguesEtAdresses {
     depends-on REQ-REF-001
     source "Constraint: Indexabilité naturelle"
     :: "Des liens, des favoris et les moteurs de recherche gardent les anciennes adresses : les perdre, c'est
-        perdre leurs visiteurs et le référencement acquis"
+        perdre leurs visiteurs et le référencement acquis. Une adresse jamais diffusée, que personne n'a pu garder, n'est pas
+        visée"
     "Quand l'adresse d'une page publique change, l'application doit rediriger définitivement l'ancienne adresse
      vers la nouvelle."
     priority must
@@ -263,13 +264,15 @@ requirements "Langues, adresses et pages communes" scoped-to LanguesEtAdresses {
      le statut 500 et une page d'erreur dans la langue de REQ-LAN-001, sans aucun détail de l'erreur."
     priority must
 
-  REQ-LAN-008 "Méthode ou format refusé" : unwanted
+  REQ-LAN-008 "Page d'erreur pour une méthode ou un format HTTP refusé" : unwanted
     depends-on REQ-LAN-001
     source "Constraint: Indexabilité naturelle"
-    :: "Un outil doit recevoir le bon statut, un humain une explication, et un moteur ne rien indexer"
-    "Si une adresse n'accepte pas la méthode demandée, ou qu'aucun format ne convient au client, alors
-     l'application doit répondre avec le statut 405 ou 406 et une courte page, exclue de l'indexation, qui
-     l'explique dans la langue de REQ-LAN-001."
+    :: "Un outil doit recevoir le bon statut, un humain une explication, et un moteur ne rien indexer. Méthode refusée : un
+        envoi (POST) à une page qui se lit seulement ; format refusé : du JSON demandé à une page qui n'existe qu'en HTML.
+        Les données reçues, elles, sont validées et converties selon REQ-SEC-004 de socle_application.sysreq"
+    "Si une requête HTTP demande à une adresse une méthode qu'elle n'accepte pas, ou un format qu'elle ne sait pas
+     produire, alors l'application doit répondre avec le statut 405 pour la méthode, 406 pour le format, et une courte page
+     d'erreur, exclue de l'indexation, qui explique le refus dans la langue de REQ-LAN-001."
     priority should
 
   REQ-LAN-009 "Éléments communs à toutes les pages" : ubiquitous
@@ -421,7 +424,7 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
 
   REQ-SWB-014 "Fichiers explicitement publiés" : unwanted
     source "Constraint: Livraison minimale"
-    :: "Deuxième barrière derrière REQ-LIV-001 de socle_application.sysreq : un fichier déployé par erreur (historique
+    :: "Deuxième barrière derrière REQ-LIV-001 de socle_depot.sysreq : un fichier déployé par erreur (historique
         de versions, configuration, sauvegarde) reste inaccessible ; pas de listage de répertoire"
     "Si une requête vise un fichier que l'application n'a pas explicitement publié, alors l'application
      doit répondre comme si ce fichier n'existait pas."
@@ -463,10 +466,11 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
     :: "Un réseau mobile coupe des requêtes : l'utilisateur ne doit ni rester sans réponse ni perdre ce qu'il a
         saisi. Ne vaut que pour un envoi sans effet s'il est répété (REQ-CMP-007, REQ-CMP-008). Le délai de la
         page dépasse la durée maximale de traitement du serveur (REQ-SEC-008 de socle_application.sysreq) : le
-        serveur a répondu, ou abandonné, avant que la page ne retente"
+        serveur a répondu, ou abandonné, avant que la page ne retente. L'attente croissante laisse à un réseau ou à un
+        serveur en peine le temps de se rétablir"
     "Si l'envoi d'un formulaire n'aboutit pas dans le délai que l'application fixe, ou échoue côté serveur, alors
-     la page doit le retenter au plus le nombre de fois que l'application fixe, puis dire à l'utilisateur que
-     l'envoi a échoué, en gardant sa saisie et en indiquant un autre moyen de joindre l'organisation."
+     la page doit le retenter au plus le nombre de fois que l'application fixe, en attendant avant chaque nouvel
+     essai, de plus en plus longtemps, puis dire à l'utilisateur que l'envoi a échoué, en gardant sa saisie et en indiquant un autre moyen de joindre l'organisation."
     priority should
 
   REQ-SWB-019 "Accusé de réception d'un formulaire public" : unwanted

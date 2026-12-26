@@ -5,10 +5,11 @@
 // l'organisation qui en dépendent ; « ses consommateurs externes », les autres.
 // S'ajoute à socle_depot.sysreq. Une bibliothèque qui livre du code web adopte socle_bibliotheque_web.sysreq ;
 // une autre interface, socle_installee.sysreq ou socle_interface.sysreq (README.md). Le socle ne cite aucun projet.
-// Contextes : Conception d'une bibliothèque (BIB-001 à 005), Consommateurs et versions (BIB-006, 008 à 012).
-// Pour une bibliothèque, « livrer » (socle_depot.sysreq) c'est publier une version ; sa branche d'intégration
-// est la branche main ; son étape d'essai, sa version candidate, un commit de main que ses consommateurs internes éprouvent
-// (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009).
+// Contextes : Conception d'une bibliothèque (BIB-001 à 005), Catalogue des fonctionnalités (BWB),
+// Consommateurs et versions (BIB-006, 008 à 012).
+// Pour une bibliothèque, « livrer » (socle_depot.sysreq) c'est faire arriver un commit vérifié sur main, sa branche
+// d'intégration ; son étape d'essai, la branche du changement, vérifiée par sa chaîne (REQ-DPT-010).
+// Publier une version vient ensuite, pour ses consommateurs externes (REQ-BIB-008 à REQ-BIB-011).
 // L'ordre : version candidate, validation par tous les consommateurs internes, rien de bloquant dans le dépôt, version.
 // Identifiant réservé, à ne pas attribuer : REQ-BIB-007.
 
@@ -72,6 +73,28 @@ requirements "Conception d'une bibliothèque" scoped-to ConceptionBibliotheque {
     "La bibliothèque doit valider les paramètres d'un objet quand elle le construit, et non à chacun de ses usages,
      et dire, pour un paramètre refusé, lequel est invalide et ce qui était attendu, sans donner la valeur d'un secret."
     priority should
+}
+
+// -----------------------------------------------------------------------------
+// Catalogue des fonctionnalités — chacune visible sans application cliente
+// -----------------------------------------------------------------------------
+// L'outil (devcards, Storybook, Portfolio…) se choisit dans la liaison technique de chaque bibliothèque.
+
+requirements "Catalogue des fonctionnalités" scoped-to CatalogueComposants {
+  prd-source "organisation.prd"
+
+  REQ-BWB-001 "Chaque fonctionnalité visible dans un catalogue" : optional
+    depends-on REQ-BIB-003
+    source "Constraint: Bibliothèques réutilisables"
+    :: "Une fonctionnalité qu'on ne voit qu'une fois montée dans une application se développe et se relit à
+        l'aveugle : un catalogue de démonstration, comme devcards, montre chacune seule, dans ses états
+        (vide, chargé, en erreur, clair et sombre…), à qui développe la bibliothèque comme à qui l'adopte. Vaut pour un
+        composant web comme pour un calcul dont le résultat se dessine : une distribution, un réseau, une simulation. La
+        chaîne le construit à chaque changement, pour qu'il ne prenne pas de retard sur le code"
+    "Là où une fonctionnalité de la bibliothèque donne un résultat qui se voit, composant, dessin ou graphique, la
+     bibliothèque doit la montrer, dans chacun de ses états significatifs, dans un catalogue de démonstration que sa chaîne
+     d'intégration construit et qui s'ouvre sans application cliente."
+    priority must
 }
 
 // -----------------------------------------------------------------------------

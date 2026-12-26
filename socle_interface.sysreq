@@ -187,8 +187,11 @@ requirements "Accessibilité" scoped-to Accessibilite {
 
   REQ-ACC-009 "Étiquette des champs" : ubiquitous
     source "Constraint: Accessibilité"
-    :: "WCAG 3.3.2 ; un texte qui disparaît à la saisie ne suffit pas"
-    "L'interface du projet doit associer à chaque champ de saisie une étiquette visible en permanence."
+    :: "WCAG 3.3.2 ; un texte qui disparaît à la saisie ne suffit pas. Dans l'en-tête, une étiquette à côté du mode et de la
+        langue alourdit chaque page : le choix affiché dit seul de quoi il s'agit (« Mode sombre », « Français »)"
+    "L'interface du projet doit associer à chaque champ de saisie une étiquette visible en permanence, sauf aux listes du
+     mode d'affichage et de la langue placées dans l'en-tête : la leur doit être lue par les liseurs d'écran sans être
+     affichée, et chacun de leurs choix doit nommer le mode ou la langue."
     priority must
 
   REQ-ACC-010 "Erreurs de saisie" : unwanted
@@ -242,9 +245,11 @@ requirements "Accessibilité" scoped-to Accessibilite {
   REQ-ACC-017 "Médias" : optional
     source "Constraint: Accessibilité"
     :: "WCAG 1.2.1, 1.2.2 et 1.2.5 ; une vidéo muette n'a rien à sous-titrer : un texte qui dit ce qu'elle montre suffit.
+        Un son seul (voix, récit) exclut qui n'entend pas : le même texte, écrit, suffit.
         Les médias des services tiers relèvent de leur fournisseur"
-    "Là où l'interface du projet diffuse ses propres vidéos, elle doit fournir des sous-titres et une audiodescription
-     pour une vidéo qui a une piste sonore, et une description textuelle, reliée à la vidéo, pour une vidéo muette."
+    "Là où l'interface du projet diffuse ses propres vidéos ou ses propres sons, elle doit fournir des sous-titres et une audiodescription
+     pour une vidéo qui a une piste sonore, une description textuelle, reliée à la vidéo, pour une vidéo muette, et un
+     texte qui dit la même chose pour un son seul."
     priority must
 
   REQ-ACC-018 "Animations réduites" : state-driven

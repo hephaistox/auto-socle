@@ -110,8 +110,7 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     source "Constraint: Chaîne de livraison vérifiée"
     :: "La stratégie de test est celle du bloc « Stratégie de test » ; la chaîne garantit qu'elle est appliquée. Ne vise
         que la livraison : l'étape d'essai, qui sert à essayer, peut recevoir une version dont les tests ne sont pas
-        terminés (un hébergeur qui déploie la dès qu'elle est poussée, un commit sur la branche main d'une
-        bibliothèque) ; elle n'en livre que ce qui les a réussis"
+        terminés (un hébergeur qui déploie la dès qu'elle est poussée) ; elle n'en livre que ce qui les a réussis"
     "Si un test automatisé du projet échoue, ou n'est pas encore terminé, sur une version, alors sa chaîne ne doit pas
      livrer cette version."
     priority must
@@ -121,8 +120,9 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     source "Constraint: Chaîne de livraison vérifiée"
     :: "Vérifie mécaniquement REQ-LIV-003 et REQ-SEC-014 sur le contenu qui sera livré, avec les vulnérabilités publiées au
         moment du contrôle. Le commit est contrôlé avant d'arriver sur la branche d'intégration, puis livré tel quel, sans
-        l'être de nouveau. Une application contrôle aussi ses fichiers déployés (REQ-CHD-014
-        de socle_application.sysreq)"
+        l'être de nouveau. Pour les vulnérabilités, un commit qui ne touche pas aux dépendances s'en tient à la recherche
+        déjà faite (REQ-MAJ-004). Les fichiers installés :
+        REQ-LIV-001"
     "Si un commit contient un outil ou une dépendance livrés mais inutiles à l'exécution, ou une dépendance livrée présentant
      une vulnérabilité publiée de gravité critique ou haute au moment de son contrôle, alors la chaîne du projet ne doit
      pas l'accepter sur la branche d'intégration."
@@ -132,8 +132,10 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     depends-on REQ-CHD-002
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Versions éprouvées par les consommateurs"
     :: "On n'expose à tous que ce qui a déjà servi quelque part. L'étape d'essai d'une application est son
-        environnement la (REQ-CHD-007) ; celle d'une bibliothèque, sa version candidate, un commit de sa branche d'intégration que ses
-        consommateurs internes éprouvent (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009)"
+        environnement la (REQ-CHD-007) ; celle d'un site statique qui n'en a pas, l'essai, sur un serveur local, de la
+        copie même qui sera mise en ligne ; celle d'une bibliothèque ou d'un projet qui s'utilise depuis son dépôt, la
+        branche du changement, vérifiée par sa chaîne. Une bibliothèque n'y ajoute un numéro de version qu'après
+        l'essai de ses consommateurs internes (REQ-BIB-009)"
     "La chaîne du projet ne doit livrer qu'une version déjà éprouvée par son étape d'essai, sans modification depuis."
     priority should
 
@@ -148,6 +150,28 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
      étapes, dans le même ordre, avec les mêmes commandes et les mêmes accords."
     priority must
 
+  REQ-LIV-001 "Pas de sources ni de fichiers de développement" : optional
+    depends-on REQ-DPT-010
+    source "Constraint: Livraison minimale ; Constraint: Chaîne de livraison vérifiée"
+    :: "Vise une application, déployée, et un service interne, mis à jour sur la machine où il tourne ; une bibliothèque ou
+        un projet qui s'utilise depuis son dépôt n'est installé nulle part. Sources d'origine, correspondances vers les
+        sources (source maps), tests, jeux de données, documentation interne, outils de la chaîne, historique de versions.
+        Un fichier interprété tel quel (page, script, programme) n'est pas visé. Le contrôle porte sur ce qui sera
+        réellement installé, pas sur les sources. Les outils et dépendances livrés : REQ-CHD-003"
+    "Là où le projet est installé pour tourner, il ne doit inclure dans ce qui est installé aucun fichier source ou de
+     développement qui n'est pas nécessaire à son exécution, et sa chaîne doit refuser une version qui en contient."
+    priority must
+
+  REQ-LIV-002 "Pas d'asset inutilisé" : optional
+    depends-on REQ-DPT-010
+    source "Constraint: Livraison minimale"
+    :: "Images, polices, styles, scripts, traductions. Complète REQ-SOB-004 de socle_web.sysreq, qui porte
+        sur ce qu'une page charge et non sur ce qui est installé. Les assets de la version précédente peuvent rester
+        le temps d'un déploiement (REQ-CMP-002 de socle_application.sysreq)"
+    "Là où le projet est installé pour tourner, il ne doit inclure dans ce qui est installé aucun asset qu'aucune de ses
+     fonctions n'utilise."
+    priority must
+
   REQ-LIV-003 "Pas de dépendance inutile livrée" : ubiquitous
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Livraison minimale"
     :: "Outils de compilation et de test, bibliothèques non utilisées à l'exécution : autant de failles possibles en
@@ -155,6 +179,15 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
         de développement ou de test n'en fait pas partie"
     "Le projet ne doit inclure dans ce qu'il livre aucune dépendance ni aucun outil qui n'est pas nécessaire à son
      exécution."
+    priority must
+
+  REQ-LIV-004 "Pas de fonction de test en production" : optional
+    depends-on REQ-DPT-010
+    source "Constraint: Livraison minimale"
+    :: "Horloge réglable et services simulés (REQ-TST-005 et REQ-TST-004 de socle_application.sysreq), comptes de test, pages
+        de débogage. L'essai sans effet qui précède la mise à jour d'un service interne (REQ-DPT-010) n'en est pas une"
+    "Là où le projet est installé pour tourner, il ne doit offrir en production aucune fonction, aucun compte ni aucun
+     accès réservé au développement ou à l'environnement la."
     priority must
 
   REQ-LIV-007 "Fichier construit fidèle à ses sources" : unwanted
@@ -188,21 +221,26 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
      fait, y compris commercial, et doit tenir la liste de ces ressources avec leur provenance et leur licence."
     priority must
 
-  REQ-EXP-015 "Liste des ressources contrôlée par la chaîne" : unwanted
+  REQ-EXP-015 "Provenance et licence écrites pour chaque ressource livrée" : unwanted
     depends-on REQ-EXP-002
     source "Constraint: Licence déclarée"
-    :: "Une liste tenue à la main prend du retard sans que personne ne le voie. Le contrôle voit une ressource absente de
-        la liste, pas une provenance fausse"
-    "Si une ressource livrée que vise REQ-EXP-002 n'est pas dans la liste du projet, alors sa chaîne d'intégration doit
-     échouer."
+    :: "La liste de REQ-EXP-002 dit, pour chaque image, icône, police ou son, d'où il vient et de quel droit on l'utilise.
+        Elle sert le jour où un auteur réclame, où une licence change, ou quand un autre projet veut reprendre le fichier :
+        sans elle, il faut retrouver de mémoire l'origine d'un fichier ajouté il y a deux ans. Tenue à la main, elle prend du
+        retard sans que personne ne le voie : la chaîne refuse donc le fichier qui n'y est pas, au moment où celui qui
+        l'ajoute sait encore d'où il vient. Le contrôle voit une ressource absente de la liste, pas une provenance fausse"
+    "Si une image, une icône, une police, un son ou une voix que le projet livre n'est pas dans sa liste des provenances et
+     licences (REQ-EXP-002), alors sa chaîne d'intégration doit échouer."
     priority should
 
-  REQ-DPT-006 "Images livrées sans donnée personnelle cachée" : ubiquitous
+  REQ-DPT-006 "Fichiers livrés sans donnée personnelle cachée" : ubiquitous
     source "Constraint: RGPD ; Constraint: Chaîne de livraison vérifiée"
     :: "Une photo de téléphone porte la position de la prise de vue et le numéro de l'appareil dans ses métadonnées, que
-        chacun peut lire une fois l'image publiée. Le nom de l'auteur, que sa licence peut demander, reste permis"
-    "Le projet ne doit livrer aucune image dont les métadonnées contiennent une position géographique, un identifiant
-     d'appareil ou le nom d'une personne autre que son auteur."
+        chacun peut lire une fois l'image publiée ; une icône, une vidéo, une police ou un son en portent aussi. Le nom de
+        l'auteur, que sa licence peut demander, reste permis. Un projet qui n'a aucun de ces fichiers tient l'exigence :
+        elle vaudra pour le premier qu'il ajoutera"
+    "Le projet ne doit livrer aucune image, icône, vidéo, police ni aucun son dont les métadonnées contiennent une
+     position géographique, un identifiant d'appareil ou le nom d'une personne autre que son auteur."
     priority must
 
   REQ-LIV-005 "Spécifications publiées à chaque livraison" : event-driven
@@ -280,17 +318,23 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
      changement qui la passe à une version corrigée."
     priority must
 
-  REQ-MAJ-004 "Failles cherchées à chaque changement" : event-driven
+  REQ-MAJ-004 "Failles cherchées à chaque changement des dépendances et chaque matin" : event-driven
     depends-on REQ-SEC-014
     source "Constraint: Sécurité"
-    :: "Une dépendance vulnérable se voit dès qu'elle entre, pas seulement à la livraison : REQ-CHD-003 refait la
-        recherche sur ce qui va être livré, avec les vulnérabilités publiées ce jour-là. Celle d'un outil de
+    :: "Une dépendance vulnérable se voit dès qu'elle entre. Un changement qui ne touche à aucun fichier de dépendances
+        n'en fait pas entrer : la chaîne n'a pas à refaire la recherche, et le dit réussi aussitôt, pour que ce qui attend
+        ce résultat ne reste pas bloqué. Se juge sur tout ce qui sépare la branche de la branche d'intégration, pas sur le
+        dernier envoi : sinon un second envoi cacherait l'échec du premier. Dans le doute, la recherche se fait. Les
+        fichiers de dépendances sont ceux qui les déclarent ou les verrouillent, ceux qui fixent les outils et les étapes
+        de la chaîne, et la liste des alertes écartées. Une faille publiée depuis sur une dépendance déjà là est trouvée
+        par la recherche du matin. Celle d'un outil de
         développement, de test ou de la chaîne n'atteint aucun utilisateur : elle est signalée et corrigée par la mise à
         jour (REQ-MAJ-003), sans arrêter le projet. Une dépendance épinglée sur un commit et un outil livré en binaire
         se cherchent aussi, par leur commit ou leur version ; une étape tierce aussi, car la forge peut ne pas alerter pour
         celle que fixe un commit (REQ-CHD-012) ; celui qu'aucune base publique ne suit est nommé, pour
         qu'on sache que seule sa mise à jour le protège. Une alerte écartée après examen (REQ-SEC-014) ne fait pas échouer"
-    "Quand un changement est poussé, la chaîne d'intégration du projet doit chercher les vulnérabilités publiées de
+    "Quand un changement poussé touche à un fichier de dépendances du projet, et chaque matin sur sa branche
+     d'intégration, la chaîne d'intégration du projet doit chercher les vulnérabilités publiées de
      gravité critique ou haute de chacune de ses dépendances, transitives, dépendances git, outils et étapes
      tierces de la chaîne compris, échouer si une dépendance livrée en présente une qui n'est pas écartée, signaler les
      autres sans échouer,
@@ -372,15 +416,19 @@ requirements "Code et dépôt" scoped-to Code {
     source "Constraint: Conformité au socle"
     :: "Ces termes décident de ce qui s'applique : définis dans une exigence, leur changement se voit dans chaque
         registre. Tout projet utilisé est livré, donc aucune exigence de livraison n'est sans objet au motif qu'il
-        n'est ni déployé ni publié. La nature se lit dans les fichiers adoptés : ceux d'une application, ceux d'une
+        n'est ni déployé ni publié, sauf celles qui ne visent qu'un projet installé pour tourner (REQ-LIV-001,
+        REQ-LIV-002 et REQ-LIV-004). La nature se lit dans les fichiers adoptés : ceux d'une application, ceux d'une
         bibliothèque, ou socle_depot.sysreq seul pour un projet qui s'utilise depuis son dépôt (outillage,
         spécifications).
-        Livrer, c'est déployer une application en production, publier une version d'une bibliothèque, ou
-        fusionner un changement sur la branche d'intégration d'un projet qui s'utilise depuis son dépôt.
+        Livrer une application, c'est la déployer en production. Livrer une bibliothèque ou un projet qui s'utilise
+        depuis son dépôt, c'est faire arriver un commit vérifié sur sa branche d'intégration : les autres projets en
+        dépendent dès lors, que cette dépendance soit écrite dans leur code (deps.edn) ou non (le socle, l'outillage).
+        Le numéro de version d'une bibliothèque se pose ensuite sur l'un de ces commits, pour ses utilisateurs
+        externes, selon ses propres exigences (REQ-BIB-008 à REQ-BIB-011).
         Sa branche d'intégration, où arrivent les changements validés, est la pour une application, main sinon.
-        Son étape d'essai, où une version sert avant d'être livrée, est l'environnement la d'une application, la
-        version candidate d'une bibliothèque, un commit de main que ses consommateurs internes éprouvent, ou la branche du changement,
-        vérifiée par sa chaîne, d'un projet qui s'utilise depuis son dépôt.
+        Son étape d'essai, où une version sert avant d'être livrée, est l'environnement la d'une application, ou
+        la branche du changement, vérifiée par sa chaîne, d'une bibliothèque ou d'un projet qui s'utilise depuis son
+        dépôt.
         Un service interne, qui tourne pour les seuls exploitants, adopte socle_depot.sysreq seul : le livrer, c'est le
         mettre à jour là où il tourne ; sa branche d'intégration est main, et son étape d'essai un lancement sans effet
         de la version à livrer"
@@ -549,8 +597,9 @@ requirements "Code et dépôt" scoped-to Code {
     depends-on REQ-CHD-002
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Chaîne d'intégration reproductible"
     :: "Un historique réécrit perd des commits que d'autres projets épinglent. Quand une fusion sur cette branche livre
-        le projet (un projet qui s'utilise depuis son dépôt), rien d'autre ne retient un changement qui échoue. Une
-        application ou une bibliothèque, livrée plus tard, peut y recevoir un commit pas encore vérifié (REQ-CHD-002).
+        le projet (une bibliothèque, un projet qui s'utilise depuis son dépôt), rien d'autre ne retient un changement
+        qui échoue : les autres projets le prennent aussitôt. Une application, livrée plus tard, peut y recevoir un
+        commit pas encore vérifié (REQ-CHD-002).
         C'est un réglage de la forge, administrateurs compris. Une forge qui ne le permet pas pour ce dépôt (un dépôt
         privé sur une offre gratuite) est un écart ou une dérogation, pas une exigence sans objet"
     "Si un envoi supprime la branche d'intégration du projet ou en réécrit l'historique, ou, quand une fusion sur cette
