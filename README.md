@@ -112,8 +112,8 @@ bibliothèques, de toute interface et de tout code web, et REQ-SWB-021 pour un c
 
 ## Évoluer
 
-- La branche `main` du socle fait foi : aucun projet ne s'épingle sur une version. `bb prod 1.2.3` peut poser une étiquette
-  sur un commit de `main` déjà essayé, comme simple repère.
+- La branche `main` du socle fait foi : les projets en prennent toujours la dernière version. Une étiquette, posée par
+  `bb prod 1.2.3`, n'est qu'un repère.
 - Il se modifie dans son propre dépôt, jamais depuis un projet, et `main` n'accepte qu'un commit à jour et
   vérifié par la chaîne, administrateurs compris. `bb la -m "…"` le pousse sur une branche, attend sa
   vérification, puis avance `main` sur ce même commit, sans pull request.
