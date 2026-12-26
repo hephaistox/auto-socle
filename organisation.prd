@@ -451,7 +451,7 @@ product "Politiques de l'organisation" {
     statement "Une bibliothèque écrit une fois son code indépendant de la technologie, se comporte de même et se teste
                sur chaque plateforme qu'elle cible, est appelée par le projet sans lui imposer sa structure, ne garde
                aucun état propre, valide ses paramètres à la construction et publie la documentation de son API à chaque
-               version"
+               changement de sa branche d'intégration"
     source organizational
   }
 

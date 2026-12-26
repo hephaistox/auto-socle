@@ -158,12 +158,13 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
      doit refuser de déplacer ou de supprimer son étiquette."
     priority must
 
-  REQ-BIB-012 "Documentation de l'API de chaque version" : event-driven
+  REQ-BIB-012 "Documentation de l'API à jour avec la branche d'intégration" : event-driven
     depends-on REQ-LIV-005
-    source "Constraint: Bibliothèques réutilisables"
-    :: "Un consommateur lit l'API de la version qu'il épingle, pas celle de la branche main. Ses spécifications sont
-        publiées avec elle (REQ-LIV-005)"
-    "Quand une version de la bibliothèque est publiée, sa chaîne doit publier la documentation de son API pour cette
-     version."
+    source "Constraint: Bibliothèques réutilisables ; décision d'Anthony Caumond du 2026-12-26"
+    :: "Les projets de l'organisation épinglent un commit de la branche d'intégration, et une bibliothèque sans première
+        version n'aurait aucune documentation. Publier prend du temps et ne conditionne rien : ni la livraison, ni la
+        mise à jour des projets qui en dépendent, ne l'attendent. Ses spécifications sont publiées avec elle (REQ-LIV-005)"
+    "Quand un commit validé arrive sur la branche d'intégration de la bibliothèque, sa chaîne doit publier la documentation
+     de son API pour ce commit, sans qu'aucune autre étape ne l'attende."
     priority must
 }
