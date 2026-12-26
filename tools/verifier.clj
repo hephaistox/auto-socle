@@ -218,20 +218,29 @@
         (concat (fs/glob dossier "*.{prd,sysreq,domain,arch,synth}")
                 [(fs/path dossier "README.md")])))
 
-(defn- valide-par-specy?
-  [dossier nom]
-  (zero? (:exit (process/shell {:continue true
-                                :dir dossier}
-                               "specy"
-                               "validate"
-                               nom))))
+(defn- refuses-par-specy
+  "Ceux des `noms` de `dossier` que specy refuse. Ils sont lus en parallèle, car specy met plus de temps à démarrer qu'à
+  lire un fichier, et ce qu'il en dit est affiché fichier par fichier, dans l'ordre."
+  [dossier noms]
+  (->> noms
+       (pmap (fn [nom]
+               (assoc (process/shell {:continue true
+                                      :dir dossier
+                                      :err :out
+                                      :out :string}
+                                     "specy"
+                                     "validate"
+                                     nom)
+                      :nom
+                      nom)))
+       (keep (fn [{:keys [exit nom out]}] (print out) (flush) (when-not (zero? exit) nom)))
+       doall))
 
 (defn lancer
   "Contrôle le socle de `dossier` ; sort en erreur si un contrôle échoue."
   [dossier]
   (let [fichiers (lire dossier)
-        refuses (doall (remove #(valide-par-specy? dossier %)
-                               (remove #{"README.md"} (keys fichiers))))
+        refuses (refuses-par-specy dossier (remove #{"README.md"} (keys fichiers)))
         trouvees (erreurs fichiers)
         signalees (dependances fichiers)
         prefixe (if (= "true" (System/getenv "GITHUB_ACTIONS")) "::warning::" "À revoir - ")]
