@@ -58,11 +58,12 @@
     :le "2026-12-23"
     :lu "6b8f306d7edd"}
    "REQ-CHD-019"
-   {:titre "Programmes d'exécution fixés et suivis"
+   {:titre "Programmes installés à la main sur une machine"
     :statut :sans-objet
-    :raison "Le socle ne s'exécute pas : ses outils sont ceux de sa chaîne, que vise REQ-CHD-012"
-    :le "2026-12-23"
-    :lu "b7c45b640560"}
+    :raison
+    "Le projet ne tourne sur aucune machine installée par l'organisation ; les versions des outils de sa chaîne relèvent de REQ-CHD-012"
+    :le "2026-12-26"
+    :lu "c6ee4939764d"}
    "REQ-COD-001"
    {:titre "Code sans historique des modifications"
     :statut :tenue

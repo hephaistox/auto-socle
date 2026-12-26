@@ -72,13 +72,16 @@ requirements "Chaîne d'intégration" scoped-to ChaineIntegration {
      d'écriture qu'à la tâche qui le déclare et qui en a besoin."
     priority must
 
-  REQ-CHD-019 "Programmes d'exécution fixés et suivis" : ubiquitous
-    depends-on REQ-CHD-012, REQ-MAJ-001, REQ-MAJ-004
+  REQ-CHD-019 "Programmes installés à la main sur une machine" : unwanted
+    depends-on REQ-MAJ-001, REQ-MAJ-004
     source "Constraint: Dépendances à jour ; Constraint: Sécurité"
-    :: "Un programme installé à la main sur la machine reçoit parfois des secrets et n'apparaît dans aucun contrôle.
-        Sans objet quand l'hébergeur le fournit"
-    "Le projet doit déclarer, à une version fixée dans son dépôt, chaque programme installé à part dont il a besoin pour
-     s'exécuter, et sa chaîne doit le tenir à jour et en chercher les failles comme pour ses autres dépendances."
+    :: "Un programme installé à la main sur une machine reçoit parfois des secrets et n'apparaît dans aucun contrôle :
+        son retard ne se voit nulle part. Sans objet pour un projet qui ne tourne que chez un hébergeur, dans le programme
+        de celui qui l'utilise, ou pas du tout ; les outils de la chaîne relèvent de REQ-CHD-012"
+    "Si le projet tourne sur une machine que l'organisation installe elle-même, alors il doit fixer dans son dépôt la
+     version de chaque programme installé à la main sur cette machine, le tenir à jour, en chercher les failles, et
+     refuser une version différente. Les programmes que le système d'exploitation fournit et met à jour ne sont pas
+     concernés."
     priority must
 }
 
