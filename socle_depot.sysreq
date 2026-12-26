@@ -20,19 +20,15 @@ requirements "Chaîne d'intégration" scoped-to ChaineIntegration {
   prd-source "organisation.prd"
 
   REQ-DPT-001 "Chaque changement vérifié" : event-driven
-    source "Constraint: Chaîne d'intégration reproductible"
-    :: "Un changement non vérifié casse le projet, et ceux qui en dépendent, sans que personne ne le voie"
-    "Quand un changement est poussé sur le dépôt du projet, sa chaîne d'intégration doit en vérifier le formatage,
-     le lint et tous les tests automatisés."
+    source "Constraint: Chaîne d'intégration reproductible ; décision d'Anthony Caumond du 2026-12-26"
+    :: "Un changement non vérifié casse le projet, et ceux qui en dépendent, sans que personne ne le voie. Une seule tâche,
+        la même sur le poste et dans la chaîne : un échec se reproduit sans pousser, et un contrôle ajouté ne manque ni
+        ici ni là. Un test long ne doit pas ralentir chaque livraison"
+    "Quand un changement est poussé sur le dépôt du projet, sa chaîne d'intégration doit en vérifier le formatage, le lint
+     et les tests automatisés, par une seule tâche du projet, qu'un développeur peut lancer à l'identique sur son poste. Un
+     test long peut en être sorti : la chaîne doit alors le nommer, et le lancer à part à chaque arrivée sur la branche
+     d'intégration et une fois par semaine, sans que la livraison ne l'attende."
     priority must
-
-  REQ-DPT-015 "Une seule tâche pour les contrôles" : ubiquitous
-    depends-on REQ-DPT-001
-    source "Constraint: Chaîne d'intégration reproductible"
-    :: "Un échec se reproduit sans pousser, et un contrôle ajouté ne manque ni sur le poste ni dans la chaîne"
-    "La chaîne d'intégration du projet doit lancer le formatage, le lint et les tests automatisés par une seule tâche du
-     projet, qu'un développeur peut lancer à l'identique sur son poste."
-    priority should
 
   REQ-CHD-011 "Téléchargements qui résistent aux refus passagers" : unwanted
     depends-on REQ-DPT-001

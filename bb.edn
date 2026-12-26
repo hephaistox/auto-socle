@@ -1,4 +1,4 @@
-{:deps {com.github.hephaistox/auto-build {:git/sha "5342d52dfee409973546eed70bebb95b52c6b602"}}
+{:deps {com.github.hephaistox/auto-build {:git/sha "baa0b386b44bb58972d7db1ee552d29b1964a7bf"}}
  ;; Un miroir de Maven Central, qui freine moins les robots, puis l'original en secours (REQ-CHD-011)
  :mvn/repos {"central" {:url "https://maven-central.storage-download.googleapis.com/maven2/"}
              "maven-central" {:url "https://repo1.maven.org/maven2/"}}
