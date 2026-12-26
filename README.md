@@ -62,9 +62,9 @@ Par exemple :
 
 | Terme                    | Application                      | Bibliothèque                                                                                          | Projet utilisé depuis son dépôt (outillage, spécifications, ce socle) | Service interne                                |
 |--------------------------|----------------------------------|-------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------|------------------------------------------------|
-| livrer                   | déployer en production           | publier une version finale                                                                            | faire arriver un commit sur `main`                                    | le mettre à jour là où il tourne               |
+| livrer                   | déployer en production           | publier une version                                                                                   | faire arriver un commit sur `main`                                    | le mettre à jour là où il tourne               |
 | sa branche d'intégration | `la`                             | `main`                                                                                                | `main`                                                                | `main`                                         |
-| son étape d'essai        | l'environnement la (REQ-CHD-007) | sa version candidate, éprouvée par ses consommateurs internes (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009) | la branche du changement, vérifiée par sa chaîne                      | un lancement sans effet de la version à livrer |
+| son étape d'essai        | l'environnement la (REQ-CHD-007) | sa version candidate, un commit de `main` éprouvé par ses consommateurs internes (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009) | la branche du changement, vérifiée par sa chaîne                      | un lancement sans effet de la version à livrer |
 
 Un projet qui s'utilise depuis son dépôt n'est ni déployé ni publié en versions, mais il est livré : il ne classe pas une
 exigence de livraison sans objet pour cette raison.

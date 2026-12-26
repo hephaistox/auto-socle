@@ -6,10 +6,10 @@
 // S'ajoute à socle_depot.sysreq. Une bibliothèque qui livre du code web adopte socle_bibliotheque_web.sysreq ;
 // une autre interface, socle_installee.sysreq ou socle_interface.sysreq (README.md). Le socle ne cite aucun projet.
 // Contextes : Conception d'une bibliothèque (BIB-001 à 005), Consommateurs et versions (BIB-006, 008 à 012).
-// Pour une bibliothèque, « livrer » (socle_depot.sysreq) c'est publier une version finale ; sa branche d'intégration
-// est la branche main ; son étape d'essai, sa version candidate, que ses consommateurs internes éprouvent
+// Pour une bibliothèque, « livrer » (socle_depot.sysreq) c'est publier une version ; sa branche d'intégration
+// est la branche main ; son étape d'essai, sa version candidate, un commit de main que ses consommateurs internes éprouvent
 // (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009).
-// L'ordre : rien de bloquant dans le dépôt, version candidate, validation par tous les consommateurs internes, version finale.
+// L'ordre : version candidate, validation par tous les consommateurs internes, rien de bloquant dans le dépôt, version.
 // Identifiant réservé, à ne pas attribuer : REQ-BIB-007.
 
 // -----------------------------------------------------------------------------
@@ -102,33 +102,34 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
     :: "Un consommateur oublié n'est attendu par personne (REQ-BIB-009), et rien ne le signale. Une application y
         compte comme une bibliothèque, et un dépôt privé comme un dépôt public"
     "La bibliothèque doit tenir la liste de tous ses consommateurs internes, et donner la raison de chacun de ceux que
-     sa version finale n'attend pas."
+     ses versions n'attendent pas."
     priority should
 
-  REQ-BIB-008 "Version candidate publiée seulement quand rien ne la bloque dans le dépôt" : unwanted
+  REQ-BIB-008 "Version publiée seulement quand rien ne la bloque dans le dépôt" : unwanted
     depends-on REQ-CHD-001, REQ-DPT-005
     source "Constraint: Versions éprouvées par les consommateurs"
-    :: "Une version candidate dit que le travail est terminé côté bibliothèque, et qu'il reste à l'éprouver. Une issue
-        qui décrit une évolution à venir ne la retient pas : seule la retient celle qui porte le label « bloquant »,
+    :: "Une version dit que le travail est terminé côté bibliothèque. Tout commit de sa branche d'intégration est une
+        version candidate, désignée par son identifiant, sans étiquette : on peut l'éprouver aussitôt. Une issue
+        qui décrit une évolution à venir ne retient pas la version : seule la retient celle qui porte le label « bloquant »,
         parce qu'elle décrit un défaut à corriger avant de publier. Sans ce label dans le dépôt, aucune issue ne pourrait
-        la retenir, et rien ne le dirait. Elle n'attend pas les consommateurs internes, dont la validation est demandée pour la version finale (REQ-BIB-009).
+        la retenir, et rien ne le dirait. La recherche de vulnérabilités ne la retient pas non plus (REQ-SEC-014).
         La chaîne ne voit que le dépôt distant ; ce qui reste sur un poste relève de REQ-DPT-005"
     "Si le dépôt distant de la bibliothèque a une branche autre que celles du projet, une issue ouverte qui porte
-     le label « bloquant », une pull request ouverte, ou un workflow dont la dernière exécution sur sa branche d'intégration n'a pas réussi, publication de
-     version exceptée, ou si le label « bloquant » n'existe pas dans ce dépôt, alors la version candidate de la bibliothèque ne doit pas être publiée."
+     le label « bloquant », une pull request ouverte, ou un workflow, publication de version et recherche de
+     vulnérabilités exceptées, dont la dernière exécution sur sa branche d'intégration n'a pas réussi, ou si le label
+     « bloquant » n'existe pas dans ce dépôt, alors la version de la bibliothèque ne doit pas être publiée."
     priority should
 
-  REQ-BIB-009 "Version finale publiée seulement quand tous les consommateurs internes ont validé sa version candidate" : unwanted
+  REQ-BIB-009 "Version publiée seulement quand tous les consommateurs internes ont validé son commit" : unwanted
     depends-on REQ-BIB-006, REQ-BIB-008, REQ-CHD-015
     source "Constraint: Versions éprouvées par les consommateurs"
-    :: "Les consommateurs externes suivent les versions publiées, pas main. La version finale est le commit de la
+    :: "Les consommateurs externes suivent les versions publiées, pas main. La version est le commit de la
         version candidate, sans modification : un commit arrivé depuis sur la branche d'intégration, que les
-        consommateurs internes épinglent à sa place, demande une nouvelle version candidate. Un consommateur se lit sur sa
+        consommateurs internes épinglent à sa place, est une autre version candidate. Un consommateur se lit sur sa
         branche main, qu'il soit une bibliothèque ou une application : pour une application, main est la production, et
         son environnement la ne suffit pas (REQ-LIV-010 de socle_depot.sysreq)"
-    "Si le commit à publier comme version finale n'est pas celui d'une version candidate publiée, ou si un
-     consommateur interne de la bibliothèque, application comprise, ne l'épingle pas sur sa branche main, avec des
-     contrôles réussis, alors la version finale de la bibliothèque ne doit pas être publiée."
+    "Si un consommateur interne de la bibliothèque, application comprise, n'épingle pas le commit à publier comme version
+     sur sa branche main, avec des contrôles réussis, alors cette version de la bibliothèque ne doit pas être publiée."
     priority should
 
   REQ-BIB-010 "Version égale à un commit validé" : unwanted
@@ -136,7 +137,7 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
     source "Constraint: Versions éprouvées par les consommateurs"
     :: "Ce qu'une version contient doit se retrouver exactement dans le dépôt, et avoir été vérifié : rien qui n'existe
         que sur un poste, rien qui n'ait pas réussi la chaîne"
-    "Si le commit à publier comme version, candidate ou finale, n'est pas sur la branche d'intégration du dépôt
+    "Si le commit à publier comme version n'est pas sur la branche d'intégration du dépôt
      distant de la bibliothèque, ou si la chaîne d'intégration n'a pas réussi sur lui, alors la version ne doit pas être
      publiée."
     priority must

@@ -116,19 +116,20 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
   REQ-CHD-003 "Contenu livré contrôlé" : unwanted
     depends-on REQ-CHD-001, REQ-LIV-003, REQ-SEC-014
     source "Constraint: Chaîne de livraison vérifiée"
-    :: "Vérifie mécaniquement REQ-LIV-003 et REQ-SEC-014 sur ce qui va réellement être livré, pas sur les sources,
-        avec les vulnérabilités publiées ce jour-là. Une application contrôle aussi ses fichiers déployés (REQ-CHD-014
+    :: "Vérifie mécaniquement REQ-LIV-003 et REQ-SEC-014 sur le contenu qui sera livré, avec les vulnérabilités publiées au
+        moment du contrôle. Le commit est contrôlé avant d'arriver sur la branche d'intégration, puis livré tel quel, sans
+        l'être de nouveau. Une application contrôle aussi ses fichiers déployés (REQ-CHD-014
         de socle_application.sysreq)"
-    "Si ce qui va être livré contient un outil ou une dépendance inutiles à l'exécution, ou une dépendance présentant
-     une vulnérabilité publiée de gravité critique ou haute, alors la chaîne du projet ne doit pas livrer cette
-     version."
+    "Si un commit contient un outil ou une dépendance livrés mais inutiles à l'exécution, ou une dépendance livrée présentant
+     une vulnérabilité publiée de gravité critique ou haute au moment de son contrôle, alors la chaîne du projet ne doit
+     pas l'accepter sur la branche d'intégration."
     priority must
 
   REQ-CHD-015 "Essai avant la livraison" : ubiquitous
     depends-on REQ-CHD-002
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Versions éprouvées par les consommateurs"
     :: "On n'expose à tous que ce qui a déjà servi quelque part. L'étape d'essai d'une application est son
-        environnement la (REQ-CHD-007) ; celle d'une bibliothèque, sa version candidate, que ses
+        environnement la (REQ-CHD-007) ; celle d'une bibliothèque, sa version candidate, un commit de sa branche d'intégration que ses
         consommateurs internes éprouvent (REQ-BIB-006, REQ-BIB-008, REQ-BIB-009)"
     "La chaîne du projet ne doit livrer qu'une version déjà éprouvée par son étape d'essai, sans modification depuis."
     priority should
@@ -166,11 +167,13 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Sécurité"
     :: "La plupart des failles exploitées viennent de bibliothèques connues et non mises à jour ; une bibliothèque
         vulnérable les transmet à tous ses consommateurs. Une dépendance rangée parmi les outils de développement, mais dont
-        le code arrive chez l'utilisateur, est livrée. Une alerte écartée après examen (elle ne s'applique pas, ou
+        le code arrive chez l'utilisateur, est livrée. Une faille publiée entre le contrôle du commit et sa livraison vaut
+        une faille publiée juste après : elle ne retient pas la livraison, elle est corrigée comme toute faille
+        nouvelle (REQ-MAJ-003). Une alerte écartée après examen (elle ne s'applique pas, ou
         n'a pas encore de correctif) est déclarée par le projet avec sa raison, et retirée dès que la dépendance est
         mise à jour"
     "Le projet ne doit être livré avec aucune dépendance, déclarée ou compilée dans un fichier qu'il livre, présentant
-     une vulnérabilité publiée de gravité critique ou haute."
+     une vulnérabilité de gravité critique ou haute déjà publiée au moment du contrôle de son commit."
     priority should
 
   REQ-EXP-002 "Licence des ressources livrées" : ubiquitous
@@ -369,11 +372,11 @@ requirements "Code et dépôt" scoped-to Code {
         n'est ni déployé ni publié. La nature se lit dans les fichiers adoptés : ceux d'une application, ceux d'une
         bibliothèque, ou socle_depot.sysreq seul pour un projet qui s'utilise depuis son dépôt (outillage,
         spécifications).
-        Livrer, c'est déployer une application en production, publier une version finale d'une bibliothèque, ou
+        Livrer, c'est déployer une application en production, publier une version d'une bibliothèque, ou
         fusionner un changement sur la branche d'intégration d'un projet qui s'utilise depuis son dépôt.
         Sa branche d'intégration, où arrivent les changements validés, est la pour une application, main sinon.
         Son étape d'essai, où une version sert avant d'être livrée, est l'environnement la d'une application, la
-        version candidate d'une bibliothèque, que ses consommateurs internes éprouvent, ou la branche du changement,
+        version candidate d'une bibliothèque, un commit de main que ses consommateurs internes éprouvent, ou la branche du changement,
         vérifiée par sa chaîne, d'un projet qui s'utilise depuis son dépôt.
         Un service interne, qui tourne pour les seuls exploitants, adopte socle_depot.sysreq seul : le livrer, c'est le
         mettre à jour là où il tourne ; sa branche d'intégration est main, et son étape d'essai un lancement sans effet

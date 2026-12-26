@@ -20,8 +20,8 @@
     :statut :sans-objet
     :raison
     "Le socle ne livre que des modèles et des textes : ni outil ni dépendance n'en fait partie"
-    :le "2026-12-23"
-    :lu "ddb1bac47a56"}
+    :le "2026-12-26"
+    :lu "8fd683e4c257"}
    "REQ-CHD-011"
    {:titre "Téléchargements qui résistent aux refus passagers"
     :statut :tenue
@@ -41,8 +41,8 @@
     :statut :tenue
     :preuve
     "Protection de main : le changement est vérifié sur sa branche, à jour de main, et y arrive tel quel"
-    :le "2026-12-23"
-    :lu "b9fe6d0c5f66"}
+    :le "2026-12-26"
+    :lu "0b89558cbd60"}
    "REQ-CHD-016"
    {:titre "Droits minimaux de la chaîne"
     :statut :tenue
@@ -144,9 +144,9 @@
    {:titre "Termes du socle lus selon la nature du projet"
     :statut :tenue
     :preuve
-    "Relecture du 2026-12-23 : specs/socle.edn n'adopte que socle_depot.sysreq, et aucune exigence n'y est sans objet faute de livraison"
-    :le "2026-12-23"
-    :lu "c4c194ff12f4"}
+    "Relecture du 2026-12-26 : specs/socle.edn n'adopte que socle_depot.sysreq, et aucune exigence n'y est sans objet faute de livraison"
+    :le "2026-12-26"
+    :lu "a8795f99afc3"}
    "REQ-DPT-011" {:titre "Ni test ni autre environnement livré"
                   :statut :tenue
                   :preuve
@@ -323,8 +323,8 @@
     :statut :sans-objet
     :raison
     "Le socle ne livre que des modèles et des textes : aucune dépendance n'en fait partie, même compilée"
-    :le "2026-12-24"
-    :lu "cdd3b3af54fa"}
+    :le "2026-12-26"
+    :lu "0fb700d5c789"}
    "REQ-STR-001"
    {:titre "Tests par propriété pour ce qui vaut pour toute entrée"
     :statut :tenue
