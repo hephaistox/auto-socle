@@ -180,7 +180,8 @@ La chaîne du socle tient ses outils à jour sans intervention :
 - chaque matin, une faille dont le correctif est publié lance `bb deps --security`, qui adopte la version corrigée sans
   attendre 7 jours. Celle d'une étape tierce, qu'aucun robot ne peut changer, ouvre l'issue « Étapes tierces de la
   chaîne à corriger », avec la ligne à écrire ;
-- `bb deps-check` refuse vers `main` un auto-build qui n'est pas sur son dernier commit : `bb deps` le remet à jour.
+- `bb deps-check` signale un auto-build en retard, et le refuse vers `main` s'il lui manque un commit arrivé depuis plus
+  de 7 jours, ou un commit imposé (REQ-MAJ-009, REQ-MAJ-011) : `bb deps` le remet sur le dernier.
   Un specy en retard n'est qu'un avertissement ;
 - `main` avance sur une mise à jour une fois ses contrôles réussis, par les workflows « Dependencies » et
   « Dependabot merge ».

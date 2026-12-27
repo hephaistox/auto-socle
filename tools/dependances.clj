@@ -31,8 +31,9 @@
                 (str/replace message "\n" " "))))
 
 (defn controler
-  "auto-build est épinglé sur le dernier commit de son `main`, et pas pris en local : sort en erreur vers `main`, le
-  signale sans échouer vers une autre branche (REQ-MAJ-009). La branche visée est le premier des `args`, sinon celle
+  "auto-build n'est pas pris en local, et il ne lui manque ni un commit arrivé sur son `main` depuis plus de 7 jours, ni
+  un commit imposé : sort en erreur vers `main`, le signale sans échouer vers une autre branche (REQ-MAJ-009,
+  REQ-MAJ-011). Un retard plus court est toujours signalé sans échouer. La branche visée est le premier des `args`, sinon celle
   que donne auto-build. Un specy en retard est toujours signalé sans échouer."
   [args]
   (some-> (retard-specy (slurp versions) (tool-versions/latest-fetcher))

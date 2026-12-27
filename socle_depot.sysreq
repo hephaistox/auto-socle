@@ -398,10 +398,24 @@ requirements "Mises à jour des dépendances" scoped-to MisesAJourDesDependances
     depends-on REQ-MAJ-001
     source "Constraint: Dépendances à jour ; Constraint: Versions éprouvées par les consommateurs"
     :: "On travaille sur une branche à soi sans être bloqué, une dépendance interne épinglée sur un commit donné ou
-        prise en local ; c'est l'arrivée sur la branche d'intégration qui exige des dépendances internes à jour"
+        prise en local ; c'est l'arrivée sur la branche d'intégration qui exige des dépendances internes à jour. Le délai
+        de 7 jours laisse passer la mise à jour de la semaine (REQ-MAJ-002) : exiger le tout dernier commit refusait un
+        changement sans défaut, parce qu'une dépendance avait avancé pendant sa livraison. Il court depuis l'arrivée du
+        plus ancien commit manquant, pour qu'une dépendance qui avance chaque jour ne le repousse pas sans fin"
     "Tant que la branche visée par un changement n'est pas la branche d'intégration du projet, sa chaîne doit signaler
      sans échouer une dépendance interne en retard ou prise en local ; vers la branche d'intégration, elle doit
-     échouer."
+     échouer pour une dépendance prise en local, ou à laquelle manque un commit arrivé depuis plus de 7 jours sur la
+     branche principale de son dépôt, et signaler sans échouer un retard plus court."
+    priority must
+
+  REQ-MAJ-011 "Commit d'une dépendance interne imposé sans délai" : unwanted
+    depends-on REQ-MAJ-009
+    source "Constraint: Dépendances à jour ; Constraint: Sécurité"
+    :: "Une faille corrigée ou un outil qui se trompe n'attend pas 7 jours. Celui qui livre la dépendance le décide, une
+        fois pour tous les projets ; le message du commit dit ce qu'il corrige. Un commit plus récent, qui le contient,
+        convient aussi. Un projet peut toujours prendre le dernier commit de lui-même (REQ-MAJ-001)"
+    "Si une dépendance interne ne contient pas un commit que son dépôt déclare imposé, alors la chaîne du projet doit
+     échouer vers la branche d'intégration, sans attendre le délai de REQ-MAJ-009, et afficher ce commit."
     priority must
 }
 

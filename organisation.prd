@@ -385,7 +385,8 @@ product "Politiques de l'organisation" {
   constraint "Dépendances à jour" {
     statement "Chaque projet tient ses dépendances à jour, par petites mises à jour régulières plutôt que par rattrapage :
                chaque semaine, et aussitôt pour un correctif de sécurité ; une version externe n'est adoptée que quelques
-               jours après sa publication. Une mise à jour est fusionnée sans relecture sur la branche
+               jours après sa publication, et un projet a quelques jours pour prendre un commit d'une dépendance interne,
+               sauf s'il est imposé. Une mise à jour est fusionnée sans relecture sur la branche
                d'intégration du projet, seulement après avoir passé les contrôles de la chaîne, qu'elle ne peut pas
                modifier, puis livrée comme tout autre changement. Le projet ne déclare que les dépendances qu'il utilise"
     source technical
