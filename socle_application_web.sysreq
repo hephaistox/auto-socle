@@ -268,11 +268,14 @@ requirements "Langues, adresses et pages communes" scoped-to LanguesEtAdresses {
     depends-on REQ-LAN-001
     source "Constraint: Indexabilité naturelle"
     :: "Un outil doit recevoir le bon statut, un humain une explication, et un moteur ne rien indexer. Méthode refusée : un
-        envoi (POST) à une page qui se lit seulement ; format refusé : du JSON demandé à une page qui n'existe qu'en HTML.
+        envoi (POST) à une page qui se lit seulement ; format refusé : du CSV demandé à une adresse qui répond en HTML ou en
+        JSON, au choix du client. Une adresse qui n'a qu'un format, comme une page d'un site statique, peut l'envoyer
+        quel que soit le format demandé : la norme HTTP le permet (RFC 9110, 15.5.7), et un refus pourrait écarter des robots.
         Les données reçues, elles, sont validées et converties selon REQ-SEC-004 de socle_application.sysreq"
-    "Si une requête HTTP demande à une adresse une méthode qu'elle n'accepte pas, ou un format qu'elle ne sait pas
-     produire, alors l'application doit répondre avec le statut 405 pour la méthode, 406 pour le format, et une courte page
-     d'erreur, exclue de l'indexation, qui explique le refus dans la langue de REQ-LAN-001."
+    "Si une requête HTTP demande à une adresse une méthode qu'elle n'accepte pas, ou, à une adresse qui sert plusieurs
+     formats, un format qu'elle ne sait pas produire, alors l'application doit répondre avec le statut 405 pour la méthode,
+     406 pour le format, et une courte page d'erreur, exclue de l'indexation, qui explique le refus dans la langue de
+     REQ-LAN-001."
     priority should
 
   REQ-LAN-009 "Éléments communs à toutes les pages" : ubiquitous
