@@ -100,12 +100,15 @@ Dans son propre `.sysreq`, le projet n'écrit que :
      qui la surveillent, avec ce qu'ils vérifient (REQ-EXP-013), silence toléré du
      service de surveillance et ses limites de débit (REQ-EXP-010, REQ-EXP-011), liste des exploitants
      (REQ-SEC-020), limites de reprise des appels (REQ-EXP-006), durée de conservation de chaque type de donnée reçue
-     sans compte (REQ-EXP-014), valeurs des informations légales ;
+     sans compte (REQ-EXP-014) ;
    - application web : pages principales (REQ-SOB-005), seuils des erreurs dans le navigateur (REQ-JRW-005), limites
      des envois de formulaire (REQ-SWB-018), durée entre deux accusés de réception à une même adresse (REQ-SWB-019),
      langues proposées et langue par défaut (REQ-LAN-001) ;
    - application avec comptes : fournisseurs d'identité et types d'e-mails facultatifs (REQ-CPT-012, REQ-CPT-023) ;
 2. ses dérogations, chacune par une exigence qui nomme l'exigence du socle et en donne la raison.
+
+Les valeurs des informations légales (identité de l'éditeur, hébergeur…) n'y figurent pas : c'est du contenu propre à
+chaque application, pas des exigences (`socle_application.sysreq`, REQ-LEG-002).
 
 Une bibliothèque qui livre du code web adopte `socle_bibliotheque_web.sysreq` : elle reçoit ainsi les exigences des
 bibliothèques, de toute interface et de tout code web, et REQ-SWB-021 pour un composant monté par une application.
