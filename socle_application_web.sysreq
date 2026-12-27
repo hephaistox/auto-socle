@@ -495,8 +495,9 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
         et le vérifie selon REQ-SWB-021 de socle_bibliotheque_web.sysreq. L'application, elle, n'élargit pas sa politique pour
         lui"
     "L'application doit n'intégrer un composant construit par un autre projet que sous la forme de fichiers servis
-     depuis ses propres origines, copiés à une version nommée, et dont ce projet vérifie par ses tests le respect
-     de sa politique de sécurité du contenu et de ses exigences d'accessibilité et d'affichage."
+     depuis ses propres origines, copiés à une version nommée ou, sans les modifier, du dépôt de ce projet par la
+     commande de copie de l'organisation, et dont ce projet vérifie par ses tests le respect de sa politique de sécurité
+     du contenu et de ses exigences d'accessibilité et d'affichage."
     priority must
 }
 

@@ -20,9 +20,12 @@ requirements "Composants livrés" scoped-to ComposantsLivres {
         bibliothèque) devient une partie de ses pages : ses défauts sont les siens. Il s'impose donc les règles de
         l'application qui l'accueille (socle_interface.sysreq, ce fichier) et les vérifie par ses propres tests, en
         chargeant ses fichiers sous la politique de sécurité du contenu de REQ-SWB-005 : une violation se découvre chez
-        lui, pas après l'intégration. L'application l'intègre selon REQ-SWB-020"
+        lui, pas après l'intégration. L'application l'intègre selon REQ-SWB-020. La copie suffit entre projets de
+        l'organisation : une commande commune la fait, depuis l'application ou pour plusieurs projets à la fois, et une
+        correction se fait une seule fois, dans la bibliothèque. Une version nommée n'y ajouterait qu'une étape"
     "La bibliothèque doit livrer chaque composant web destiné à être monté par une application en fichiers prêts à
-     servir, publiés à une version nommée téléchargeable sans jeton, qui fonctionnent sous la politique de sécurité du
-     contenu de REQ-SWB-005, et le vérifier par ses tests sous cette politique."
+     servir, publiés à une version nommée téléchargeable sans jeton ou copiés tels quels de son dépôt par la commande de
+     copie de l'organisation, qui fonctionnent sous la politique de sécurité du contenu de REQ-SWB-005, et le vérifier
+     par ses tests sous cette politique."
     priority must
 }
