@@ -28,7 +28,7 @@
    "REQ-CHD-003" {:titre "Contenu livré contrôlé"
                   :statut :sans-objet
                   :avis {:verdict :accord
-                         :le "2026-12-26"
+                         :le "2026-12-27"
                          :lu "96f42175acf3"}
                   :raison
                   "Le projet ne livre ni dépendance ni outil : ceux de sa chaîne restent à part"
@@ -41,7 +41,7 @@
     "Miroir de Maven Central, l'original en secours, dans bb.edn et deps.edn (test chaine-test/miroir-de-maven-central) ; cache des dépendances (.github/actions/outils) ; essais répétés (.github/essayer.sh, commit_validation.yml)"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-27"
            :lu "2a5a2f60d550"}
     :raison
     "Les téléchargements de la chaîne sont réessayés après un délai croissant, et les dépendances gardées en cache d'un passage à l'autre ; bb.edn déclare un miroir de Maven Central, l'original en secours"
@@ -119,7 +119,7 @@
     :statut :sans-objet
     :le "2026-12-24"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-27"
            :lu "514f8fdf8721"}
     :detail
     "Le socle ne dépend d'aucun projet de l'organisation : deps.edn n'en déclare aucun ; auto-build, dans bb.edn, est l'outillage qui le contrôle et le livre"
@@ -144,7 +144,7 @@
     "À chaque envoi sur une branche de travail, quels que soient les fichiers touchés, commit_validation.yml ne lance que bb gha, la même tâche que sur le poste : formatage, lint et tests automatisés ; aucun test long n'en est sorti"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-27"
            :lu "6bcd9bbadfea"}
     :raison
     "À chaque envoi sur une branche de travail, quels que soient les fichiers touchés, commit_validation.yml ne lance que bb gha, la même tâche que sur le poste : formatage, lint et tests automatisés ; aucun test long n'en est sorti"
