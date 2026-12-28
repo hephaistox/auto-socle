@@ -631,7 +631,9 @@ requirements "Code et dépôt" scoped-to Code {
   REQ-DPT-005 "Dépôt propre en fin de travail" : event-driven
     source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
     :: "Une modification non commitée se perd, une branche morte trompe sur ce qui est vivant. Les branches du projet sont
-        sa branche d'intégration et celles qu'il publie (gh-pages)"
+        sa branche d'intégration et celles qu'il publie (gh-pages). Écart admis sans issue ni raison, par exception à
+        REQ-DPT-004 et REQ-DPT-017 : l'état du dépôt change à chaque travail, et le contrôle de fin de travail le
+        montre déjà"
     "Quand un travail est déclaré terminé, le dépôt du projet ne doit avoir aucune modification non commitée, aucun
      fichier non suivi, aucune remise de côté (stash), aucun commit non poussé, ni aucune branche autre que celles du
      projet, en local comme sur le dépôt distant."
