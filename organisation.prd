@@ -278,6 +278,7 @@ product "Politiques de l'organisation" {
     threatens "FEAT-903"
   }
 
+  // avis : accord 2026-12-27 8f1bb10b26d9
   constraint "RGPD" {
     statement "Les données personnelles des utilisateurs sont traitées conformément au RGPD : accès réservé à leur titulaire,
                minimisation, durée limitée, droits d'accès, à la portabilité et à l'effacement"

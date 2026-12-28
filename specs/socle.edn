@@ -8,7 +8,7 @@
     "Protection de main : un commit à jour et vérifié, administrateurs compris ; documentation.yml publie depuis main seulement"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-28"
            :lu "f15f57ec9581"}
     :raison
     "Bibliothèque ou outil : livrer, c'est amener sur main un commit vérifié, dont les autres projets dépendent dès lors, que ce soit écrit dans leur deps.edn ou non. GitHub y refuse un commit que « Commit validation » n'a pas vérifié"
@@ -77,7 +77,7 @@
     "Réglage du dépôt : jeton en lecture par défaut ; chaque tâche qui écrit déclare ses droits dans .github/workflows"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-27"
            :lu "881e2053ec66"}
     :raison
     "Le réglage du dépôt donne au jeton de la chaîne la lecture seule par défaut ; les workflows déclarent les droits de leurs tâches"
@@ -119,7 +119,7 @@
     :statut :sans-objet
     :le "2026-12-24"
     :avis {:verdict :accord
-           :le "2026-12-27"
+           :le "2026-12-28"
            :lu "514f8fdf8721"}
     :detail
     "Le socle ne dépend d'aucun projet de l'organisation : deps.edn n'en déclare aucun ; auto-build, dans bb.edn, est l'outillage qui le contrôle et le livre"
@@ -234,7 +234,7 @@
     "Protection de main : ni suppression ni réécriture, contrôle « socle » exigé, administrateurs compris"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-28"
            :lu "f0795abeb1a1"}
     :raison
     "Livré dès l'arrivée sur main : GitHub y refuse la suppression, la réécriture de l'historique et un commit que la chaîne n'a pas vérifié, administrateurs compris"
@@ -279,8 +279,8 @@
     :preuve "bb tidy"
     :le "2026-12-28"
     :avis {:verdict :accord
-           :le "2026-12-26"
-           :lu "830e474eaa96"}
+           :le "2026-12-28"
+           :lu "bf5de0b70008"}
     :raison
     "bb tidy, lancé en fin de travail, échoue tant qu'il reste une issue qui n'est pas en attente, une pull request, une règle à classer ou un écart"
     :lu "d54964bafa95"}
@@ -333,7 +333,7 @@
    "REQ-EXP-002" {:titre "Licence des ressources livrées"
                   :statut :sans-objet
                   :avis {:verdict :accord
-                         :le "2026-12-26"
+                         :le "2026-12-28"
                          :lu "f546a41b7e88"}
                   :raison "Le projet ne livre aucun fichier d'image, d'icône, de police ni de son"
                   :le "2026-12-26"
@@ -345,7 +345,7 @@
     "bb resources, dans bb gha, avec README.md comme liste ; test chaine-test/ressources-listees"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-28"
            :lu "d7a5a61295a7"}
     :raison
     "Pour chaque image, police ou son livré, on sait d'où il vient et de quel droit on l'utilise : bb resources, dans bb gha, échoue quand un fichier n'est pas dans la liste qui le dit"
@@ -395,7 +395,7 @@
     :preuve "documentation.yml ; test documentation-test/completer"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-27"
            :lu "1b8f6e7613c2"}
     :raison
     "À chaque livraison, la chaîne publie les spécifications sur GitHub Pages, en pages lisibles sans outil, avec la documentation du projet"
@@ -407,7 +407,7 @@
     "documentation.yml : bb docs lit tools/ avec codox, source-uri vers le commit (deps.edn)"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-27"
            :lu "1b1ba1f91725"}
     :raison
     "À chaque livraison, la chaîne publie la documentation tirée du code par codox, à côté des spécifications, avec un lien vers chaque source"
@@ -553,7 +553,7 @@
     "bb deps-check main, dans bb gha : check-pins et check-local-deps d'auto-build ; tests maintenance-test/lateness-test et maintenance-test/check-pins-test d'auto-build"
     :le "2026-12-27"
     :avis {:verdict :accord
-           :le "2026-12-27"
+           :le "2026-12-28"
            :lu "2848d0f0c096"}
     :raison
     "Vers main, bb deps-check échoue pour une dépendance interne prise en local, ou à laquelle manque un commit arrivé depuis plus de 7 jours, et avertit d'un retard plus court ; vers une autre branche, il signale sans échouer"
@@ -577,7 +577,7 @@
     "bb deps-check main, dans bb gha : check-pins d'auto-build ; tests maintenance-test/lateness-test et git-test/late-pin-test d'auto-build"
     :le "2026-12-27"
     :avis {:verdict :accord
-           :le "2026-12-27"
+           :le "2026-12-28"
            :lu "11be97ea7c26"}
     :raison
     "bb la --impose l'écrit dans le message du commit ; bb deps-check échoue aussitôt vers main s'il manque, et affiche ce commit et son titre"
@@ -588,7 +588,7 @@
     :preuve "Recherche de secrets et protection des envois de GitHub, actives sur le dépôt"
     :le "2026-12-23"
     :avis {:verdict :accord
-           :le "2026-12-26"
+           :le "2026-12-27"
            :lu "de150fba7159"}
     :raison
     "Aucun secret dans le dépôt ni dans ce qui est livré, et un secret reconnu est refusé avant d'arriver sur GitHub : par bb la, et par GitHub quand le dépôt est public"
