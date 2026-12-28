@@ -803,6 +803,18 @@ requirements "Chaîne de déploiement" scoped-to ChaineDeDeploiement {
      délai qu'elle fixe."
     priority must
 
+  REQ-CHD-020 "La éteinte une fois en production" : event-driven
+    depends-on REQ-CHD-017, REQ-TST-001
+    source "Constraint: Chaîne de déploiement vérifiée ; décision d'Anthony Caumond du 2026-12-28"
+    :: "Une fois en production, la sert le même commit et ne sert plus à personne, mais continue de consommer et d'être
+        facturée. Un déploiement en échec la laisse allumée, pour reprendre ; un autre commit arrivé entre-temps peut être
+        en cours d'essai. Seule l'application s'éteint, pas sa base. L'arrêt se fait d'où la mise en production est
+        lancée : l'accès à l'hébergeur qu'il demande n'est pas donné à un dépôt. Un déploiement sur la la rallume
+        (REQ-TST-001)"
+    "Quand la production est constatée en service et en bonne santé sur le commit livré (REQ-CHD-017), la chaîne de
+     déploiement doit éteindre l'environnement la, sauf s'il a reçu un autre commit depuis."
+    priority must
+
   REQ-CHD-013 "Réglages tenus hors du dépôt vérifiés" : unwanted
     depends-on REQ-CHD-007
     source "Constraint: Chaîne de déploiement vérifiée"
