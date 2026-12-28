@@ -52,9 +52,13 @@ requirements "Sobriété" scoped-to Sobriete {
     :: "Version vérifiable de « ne pas tout mettre dans un seul fichier » : chaque page ne charge que son code ;
         mesurable avec l'outil de couverture du navigateur. Se mesure sur ce que la production sert, une fois le JavaScript
         compilé et minifié : la version de développement, bien plus lourde, ne dit rien de ce que charge un visiteur. Un
-        code servi sans être compilé ni minifié se mesure tel quel"
+        code servi sans être compilé ni minifié se mesure tel quel. Un style du mode sombre, du téléphone ou de
+        l'impression sert à qui affiche la page ainsi : le compter comme inutile parce que la mesure se fait en clair, sur
+        un ordinateur, pousserait à les retirer"
     "Le projet doit utiliser, sur chaque page où son code web est chargé, au moins 70 % du code JavaScript et CSS
-     qu'il y fait charger, mesuré sur la version de production, JavaScript compilé et minifié."
+     qu'il y fait charger, mesuré sur la version de production, JavaScript compilé et minifié, une règle de style
+     comptant comme utilisée dès qu'elle s'applique dans l'un des affichages de la page : en clair ou en sombre, que ce
+     mode vienne de l'appareil ou du choix du visiteur, à chaque largeur prévue ou à l'impression."
     priority should
 }
 
