@@ -639,11 +639,15 @@ requirements "Code et dépôt" scoped-to Code {
 
   REQ-DPT-013 "Rien en attente de décision en fin de travail" : event-driven
     depends-on REQ-DPT-004
-    source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
+    source "AC-912-01, AC-912-02, AC-912-03 ; Constraint: Dépôt propre"
     :: "Ce qui reste en cours s'oublie : une issue ou une pull request ouverte attend une décision, une exigence du socle
-        non classée ou en écart est un travail qui reste"
-    "Quand un travail est déclaré terminé, le projet ne doit avoir aucune issue ni pull request ouverte, ni aucune
-     exigence du socle à classer ou en écart."
+        non classée ou en écart est un travail qui reste. Une issue qui attend une personne ou un
+        événement hors du projet ne retient pas le travail : le label « en attente » le dit, posé par décision du
+        mainteneur, et un commentaire dit ce qu'elle attend et de qui. Elle reste ouverte et affichée, pour ne pas être
+        oubliée. Une issue « bloquant » retient toujours"
+    "Quand un travail est déclaré terminé, le projet ne doit avoir aucune pull request ouverte, aucune issue ouverte
+     sauf celles qui portent le label « en attente », sans le label « bloquant », et disent ce qu'elles attendent et de
+     qui, ni aucune exigence du socle à classer ou en écart."
     priority should
 
   REQ-DPT-014 "Chaîne verte en fin de travail" : event-driven

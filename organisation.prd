@@ -252,7 +252,9 @@ product "Politiques de l'organisation" {
                      commit non poussé, branche autre que celles du projet en local ou sur le dépôt distant, issue ou pull
                      request ouverte, dernière exécution d'un workflow sur la branche d'intégration qui n'a pas réussi,
                      exigence du socle à classer ou en écart"
-          AC-912-02 "Le dépôt n'est déclaré propre que s'il n'y a rien de tout cela"
+          AC-912-02 "Le dépôt n'est déclaré propre que s'il n'y a rien de tout cela, hors les issues en attente"
+          AC-912-03 "Une issue que j'ai mise en attente d'une personne ou d'un événement hors du projet est affichée à
+                     part, avec sa dernière activité, sans que le dépôt cesse d'être propre"
         }
       }
       US-913 "En tant que mainteneur, je veux partir de ce que les bibliothèques de l'organisation proposent, afin de ne pas
