@@ -110,10 +110,9 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
     depends-on REQ-MAJ-001, REQ-CHD-002
     source "Constraint: Versions éprouvées par les consommateurs"
     :: "Les tests d'un consommateur éprouvent l'usage réel de la bibliothèque, au-delà des tests de celle-ci. Le nouvel
-        épinglage peut arriver sur la branche d'intégration du consommateur avant la fin de ses contrôles : c'est là
-        qu'ils s'exécutent, et rien n'en est livré avant leur réussite (REQ-CHD-002). Un échec ne reste pas : le
-        consommateur s'adapte, ou reprend l'épinglage précédent. Outil : bb propagate du monorepo, dont l'option --check
-        attend ces contrôles"
+        épinglage est contrôlé sur une branche à part ; la branche d'intégration du consommateur n'avance sur ce commit
+        qu'une fois ses contrôles réussis (REQ-LIV-010 de socle_depot.sysreq). En cas d'échec, le consommateur garde donc
+        l'épinglage précédent jusqu'à son adaptation. Outil : bb propagate du monorepo"
     "Si les contrôles d'un consommateur interne n'ont pas réussi sur le nouveau commit de la bibliothèque qu'il épingle,
      alors ce consommateur ne doit pas livrer ce commit, et, s'ils ont échoué, il doit s'y adapter ou revenir à son
      épinglage précédent."

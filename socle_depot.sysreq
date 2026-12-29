@@ -109,8 +109,8 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     depends-on REQ-CHD-001
     source "Constraint: Chaîne de livraison vérifiée"
     :: "La stratégie de test est celle du bloc « Stratégie de test » ; la chaîne garantit qu'elle est appliquée. Ne vise
-        que la livraison : l'étape d'essai, qui sert à essayer, peut recevoir une version dont les tests ne sont pas
-        terminés (un hébergeur qui déploie la dès qu'elle est poussée) ; elle n'en livre que ce qui les a réussis"
+        que la livraison ; l'étape d'essai ne reçoit, elle aussi, qu'une version validée : la branche d'intégration
+        n'avance que sur un commit dont les contrôles ont réussi (REQ-LIV-010)"
     "Si un test automatisé du projet échoue, ou n'est pas encore terminé, sur une version, alors sa chaîne ne doit pas
      livrer cette version."
     priority must
@@ -144,7 +144,9 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
     source "Constraint: Chaîne de livraison vérifiée"
     :: "La page « Du commit local à la production », publiée avec la documentation de l'organisation, dit pour chaque
         nature de projet les étapes d'un commit, qui les fait, les commandes, les accords demandés et ce qui se passe en
-        cas d'échec. Elle fait foi : si une autre exigence du socle la contredit, c'est cette exigence qui est à corriger.
+        cas d'échec. Elle fait foi : si une autre exigence la contredit, du socle, de l'outillage commun ou d'un projet,
+        c'est cette exigence qui est à corriger. La page change sans que ce texte change : le registre du projet garde
+        l'empreinte de ses règles, pour que la comparaison soit refaite.
         Un projet que la page ne range nulle part y est à ajouter"
     "Le projet doit livrer selon le parcours que la page « Du commit local à la production » décrit pour sa nature : mêmes
      étapes, dans le même ordre, avec les mêmes commandes et les mêmes accords."
