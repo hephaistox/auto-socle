@@ -8,7 +8,7 @@
     "Protection de main : un commit à jour et vérifié, administrateurs compris ; documentation.yml publie depuis main seulement"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-28"
+           :le "2026-12-29"
            :lu "f15f57ec9581"}
     :raison
     "Bibliothèque ou outil : livrer, c'est amener sur main un commit vérifié, dont les autres projets dépendent dès lors, que ce soit écrit dans leur deps.edn ou non. GitHub y refuse un commit que « Commit validation » n'a pas vérifié"
@@ -18,13 +18,13 @@
     :statut :tenue
     :preuve
     "Protection de main : le contrôle « socle » de commit_validation.yml, exigé avant que main avance"
-    :le "2026-12-26"
+    :le "2026-12-29"
     :avis {:verdict :accord
-           :le "2026-12-26"
-           :lu "021321e784b1"}
+           :le "2026-12-29"
+           :lu "a00556d36453"}
     :raison
     "La chaîne ne livre qu'un commit dont tous les contrôles ont réussi ; si l'un d'eux échoue, manque ou n'est pas terminé, elle s'arrête"
-    :lu "d2f2a204e566"}
+    :lu "70ce4d7b9b8e"}
    "REQ-CHD-003" {:titre "Contenu livré contrôlé"
                   :statut :sans-objet
                   :avis {:verdict :accord
@@ -234,7 +234,7 @@
     "Protection de main : ni suppression ni réécriture, contrôle « socle » exigé, administrateurs compris"
     :le "2026-12-26"
     :avis {:verdict :accord
-           :le "2026-12-28"
+           :le "2026-12-29"
            :lu "f0795abeb1a1"}
     :raison
     "Livré dès l'arrivée sur main : GitHub y refuse la suppression, la réécriture de l'historique et un commit que la chaîne n'a pas vérifié, administrateurs compris"
@@ -279,7 +279,7 @@
     :preuve "bb tidy"
     :le "2026-12-28"
     :avis {:verdict :accord
-           :le "2026-12-28"
+           :le "2026-12-29"
            :lu "bf5de0b70008"}
     :raison
     "bb tidy, lancé en fin de travail, échoue tant qu'il reste une issue qui n'est pas en attente, une pull request, une règle à classer ou un écart"
@@ -444,14 +444,18 @@
    {:titre "Parcours de livraison commun"
     :statut :tenue
     :preuve
-    "Relecture du 2026-12-24, parcours « Outillage » : bb la ({:kind :tool} dans bb.edn) pousse une branche, attend « Commit validation » et « Vulnerabilities », puis avance main sur le même commit ; la protection de main refuse un commit non validé ; documentation.yml publie ensuite"
-    :le "2026-12-24"
+    "Relecture du 2026-12-24, parcours « Outillage » : bb la ({:kind :tool} dans bb.edn) pousse une branche, attend « Commit validation » et « Vulnerabilities », puis avance main sur le même commit ; la protection de main refuse un commit non validé ; documentation.yml publie ensuite ; comparé de nouveau le 2026-12-29 aux règles de la page : mêmes commandes et mêmes contrôles sur GitHub"
+    :le "2026-12-29"
+    :lu "6dca66f26a08"
     :avis {:verdict :accord
-           :le "2026-12-28"
-           :lu "e7afade65e69"}
+           :le "2026-12-29"
+           :lu "7a5e9b480b18"}
+    :document
+    {:url
+     "https://raw.githubusercontent.com/hephaistox/monorepo/main/docs/codox/livraison-exigences.md"
+     :lu "e2ad40f217cb"}
     :raison
-    "Le projet suit les étapes que la page décrit pour sa nature, avec les commandes communes d'auto-build"
-    :lu "2f87c9377b7a"}
+    "Le projet suit les étapes que la page décrit pour sa nature, avec les commandes communes d'auto-build"}
    "REQ-MAJ-001"
    {:titre "Mise à jour des dépendances"
     :statut :tenue
