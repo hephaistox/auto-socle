@@ -14,8 +14,11 @@
   (System/exit (or (socle-registry/check level1-header "." ".") 0)))
 
 (defn a-classer
-  "Affiche les exigences à classer de la copie de travail, avec leur texte et l'entrée à écrire."
+  "Affiche les exigences à classer de la copie de travail, avec leur texte et l'entrée à écrire. Avec des options, comme
+  `--opinions <fichier>` qui inscrit les avis d'une relecture, c'est la tâche d'auto-build."
   []
+  (when (seq *command-line-args*)
+    (System/exit (or (socle-registry/pending level1-header "." {:name "socle"}) 0)))
   (let [{:keys [adopte]
          :as registre}
         (socle-registry/read-registry ".")
