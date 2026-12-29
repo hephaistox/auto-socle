@@ -255,6 +255,7 @@ product "Politiques de l'organisation" {
           AC-912-02 "Le dépôt n'est déclaré propre que s'il n'y a rien de tout cela, hors les issues en attente"
           AC-912-03 "Une issue que j'ai mise en attente d'une personne ou d'un événement hors du projet est affichée à
                      part, avec sa dernière activité, sans que le dépôt cesse d'être propre"
+          AC-912-04 "Une issue dont le travail est livré se ferme seule, sans que j'aie à y revenir"
         }
       }
       US-913 "En tant que mainteneur, je veux partir de ce que les bibliothèques de l'organisation proposent, afin de ne pas

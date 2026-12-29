@@ -654,6 +654,17 @@ requirements "Code et dépôt" scoped-to Code {
      qui, ni aucune exigence du socle à classer ou en écart."
     priority should
 
+  REQ-DPT-019 "Issue fermée par la livraison de son travail" : event-driven
+    depends-on REQ-DPT-013
+    source "AC-912-04 ; Constraint: Dépôt propre"
+    :: "Fermée à la main, une issue l'est trop tôt, avant que son travail soit livré, ou jamais. Nommée par un mot-clé que
+        le dépôt distant reconnaît (« Closes #12 » sur GitHub, une ligne par issue), elle se ferme seule quand le commit
+        atteint la branche d'intégration, qui est la branche par défaut du dépôt. Une issue traitée en partie est
+        citée sans ce mot-clé"
+    "Quand un commit termine le travail d'une issue, son message doit la nommer de façon que sa livraison sur la branche
+     d'intégration la ferme."
+    priority should
+
   REQ-DPT-014 "Chaîne verte en fin de travail" : event-driven
     depends-on REQ-DPT-001
     source "AC-912-01, AC-912-02 ; Constraint: Dépôt propre"
