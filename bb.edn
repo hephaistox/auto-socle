@@ -12,22 +12,18 @@
       :task (do (shell "bb format") (shell "bb lint") (shell "bb test"))}
   deps
   {:doc
-   "Met à jour auto-build, les bibliothèques de deps.edn, les outils de la chaîne et specy ; --security : la version qui corrige une faille n'attend pas 7 jours"
+   "Met à jour auto-build, les bibliothèques et les outils (publiés depuis 7 jours, sauf --security)"
    :requires ([auto-build.echo :refer [level1-header]]
               [auto-build.tasks.maintenance :as maintenance])
    :task (System/exit (maintenance/upgrade level1-header
                                            "."
                                            (boolean (some #{"--security"} *command-line-args*))))}
-  deps-check
-  {:doc
-   "auto-build à jour, exigé vers main après 7 jours ou pour un commit imposé, et chaque exigence du socle traitée dans specs/socle.edn, sur le dernier commit"
-   :requires ([dependances] [registre])
-   :task (do (dependances/controler *command-line-args*) (registre/controler))}
-  docs
-  {:doc
-   "Écrit la documentation dans target/site, que la chaîne publie : le code par codox, les modèles en Markdown"
-   :requires ([documentation])
-   :task (documentation/publier)}
+  deps-check {:doc "auto-build à jour, et chaque exigence du socle traitée dans specs/socle.edn"
+              :requires ([dependances] [registre])
+              :task (do (dependances/controler *command-line-args*) (registre/controler))}
+  docs {:doc "Écrit la documentation dans target/site : le code par codox, les modèles en Markdown"
+        :requires ([documentation])
+        :task (documentation/publier)}
   format
   {:doc "Met en forme le code et les données"
    :task
@@ -59,11 +55,10 @@
    "Version : `bb prod 1.2.3` pose une étiquette sur le commit courant, déjà sur main, vérifié et essayé"
    :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.ship :as ship])
    :task (System/exit (ship/promote level1-header "." parcours))}
-  resources
-  {:doc
-   "Refuse une image, une police ou un son qui n'est pas dans la liste de README.md, avec sa provenance et sa licence"
-   :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.resources :as resources])
-   :task (System/exit (resources/resources level1-header "." {:lists ["README.md"]}))}
+  resources {:doc "Refuse une image, une police ou un son absent de la liste de README.md"
+             :requires ([auto-build.echo :refer [level1-header]]
+                        [auto-build.tasks.resources :as resources])
+             :task (System/exit (resources/resources level1-header "." {:lists ["README.md"]}))}
   socle {:doc "Exigences à classer dans specs/socle.edn, avec leur texte et l'entrée à écrire"
          :requires ([registre])
          :task (registre/a-classer)}
@@ -75,7 +70,7 @@
                 (when (pos? (+ fail error)) (System/exit 1)))}
   tidy
   {:doc
-   "Travail terminé : rien de non commité ni non poussé, ni branche, issue ou PR en trop, et conformité au socle"
+   "Travail terminé : tout commité et poussé, ni branche, issue ou PR en trop, conforme au socle"
    :requires ([auto-build.tasks.tidy :as tidy] [auto-build.echo :refer [level1-header]])
    :task (System/exit (or (tidy/tidy level1-header "." "main" []) 0))}
   verifier
