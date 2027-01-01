@@ -568,6 +568,25 @@ requirements "Code et dépôt" scoped-to Code {
      et le dépôt doit donner le nom du fichier lu, ses clés et où obtenir leurs valeurs, sans aucune valeur secrète."
     priority must
 
+  REQ-DPT-021 "Serveurs d'un poste propres à chaque clone" : optional
+    source "Constraint: Testabilité ; Constraint: Structure commune"
+    :: "Plusieurs travaux avancent en même temps, chacun dans son clone : avec un port fixe ou une base partagée, l'un
+        arrête l'autre ou change ses données. Dans le clone, les données partent avec lui : elles doivent donc se refaire
+        depuis le dépôt, et n'ont rien d'unique. Un service extérieur qui n'accepte que des adresses déclarées, comme un
+        fournisseur d'identité, en fait déclarer plusieurs"
+    "Là où une commande du projet lance un serveur ou une base de données sur un poste, le projet doit en garder les données
+     dans le clone, savoir les refaire depuis le dépôt, et utiliser des ports qu'aucun autre clone n'occupe."
+    priority must
+
+  REQ-DPT-022 "Rien ne tourne après la commande" : event-driven
+    source "Constraint: Dépôt propre ; Constraint: Sobriété numérique"
+    :: "Serveur, base de données, navigateur d'un audit : ce qui reste occupe la mémoire et les ports, et fait échouer la
+        commande suivante sans dire pourquoi. Un arrêt brutal ne laisse rien faire à la commande : c'est au lancement
+        suivant d'arrêter ce qu'elle a laissé"
+    "Quand une commande du projet se termine, même interrompue ou en échec, elle doit avoir arrêté tous les programmes
+     qu'elle a lancés."
+    priority must
+
   REQ-DPT-003 "Dépendances utilisées seulement" : ubiquitous
     source "Constraint: Dépendances à jour ; Constraint: Sécurité"
     :: "Une dépendance inutile coûte des mises à jour, des alertes et de la surface d'attaque sans rien apporter"
