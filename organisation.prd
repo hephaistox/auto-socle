@@ -365,6 +365,12 @@ product "Politiques de l'organisation" {
     source organizational
   }
 
+  constraint "Specs acceptées avant le développement" {
+    statement "Une fonctionnalité n'est développée qu'une fois ses specs lues et acceptées par le mainteneur : une
+               mauvaise compréhension se corrige dans une phrase, avant d'être dans le code"
+    source organizational
+  }
+
   constraint "Chaîne de déploiement vérifiée" {
     statement "En plus de la chaîne de livraison, la chaîne de déploiement de chaque application vérifie à chaque
                version ses fichiers déployés, son accessibilité, sa sobriété et ses liens, passe par l'environnement la
