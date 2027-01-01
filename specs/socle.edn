@@ -621,6 +621,9 @@
    "REQ-SEC-025"
    {:titre "Réglages d'un poste gardés hors du clone"
     :statut :sans-objet
+    :avis {:verdict :accord
+           :le "2027-01-01"
+           :lu "3d1d71e45eac"}
     :raison
     "Le projet ne lit sur un poste ni secret ni réglage propre à ce poste : ses tâches n'ont besoin d'aucun fichier ignoré par git"
     :le "2027-01-01"
