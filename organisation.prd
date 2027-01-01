@@ -365,6 +365,7 @@ product "Politiques de l'organisation" {
     source organizational
   }
 
+  // avis : accord 2027-01-01 0ae8d422dff0
   constraint "Specs acceptées avant le développement" {
     statement "Une fonctionnalité n'est développée qu'une fois ses specs lues et acceptées par le mainteneur : une
                mauvaise compréhension se corrige dans une phrase, avant d'être dans le code"
