@@ -556,6 +556,7 @@ requirements "Code et dépôt" scoped-to Code {
      un contrôle automatique doit refuser l'envoi d'un secret reconnu avant qu'il arrive dans son dépôt."
     priority must
 
+  // avis : accord 2027-01-01 0138377ca4d9
   REQ-SEC-025 "Réglages d'un poste gardés hors du clone" : optional
     depends-on REQ-SEC-012
     source "Constraint: Sécurité ; Constraint: Dépôt propre"
