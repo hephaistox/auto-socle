@@ -621,6 +621,7 @@ requirements "Code et dépôt" scoped-to Code {
      l'issue qui le suit, alors sa chaîne d'intégration doit échouer."
     priority must
 
+  // avis : accord 2027-01-01 39741d4340b6
   REQ-DPT-020 "Specs livrées une fois acceptées" : unwanted
     depends-on REQ-CHD-002
     source "Constraint: Specs acceptées avant le développement"
