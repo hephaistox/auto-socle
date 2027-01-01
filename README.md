@@ -2,6 +2,7 @@
 
 [![Commit validation](https://github.com/hephaistox/auto-socle/actions/workflows/commit_validation.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/commit_validation.yml)
 [![Vulnerabilities](https://github.com/hephaistox/auto-socle/actions/workflows/vulnerabilities.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/vulnerabilities.yml)
+[![Release](https://github.com/hephaistox/auto-socle/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/release.yml)
 [![Dependencies](https://github.com/hephaistox/auto-socle/actions/workflows/dependencies.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/dependencies.yml)
 [![Documentation](https://github.com/hephaistox/auto-socle/actions/workflows/documentation.yml/badge.svg?branch=main)](https://github.com/hephaistox/auto-socle/actions/workflows/documentation.yml)
 

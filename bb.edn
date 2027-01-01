@@ -10,6 +10,9 @@
            :checks ["Commit validation" "Vulnerabilities"]})
   bp {:doc "Tests rapides avant de pousser, lancés par la"
       :task (do (shell "bb format") (shell "bb lint") (shell "bb test"))}
+  deploy {:doc "Pose une version : lancé par le seul workflow Release, que `bb prod` déclenche"
+          :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.deploy :as deploy])
+          :task (System/exit (deploy/deploy level1-header "." "main" (current-task)))}
   deps
   {:doc
    "Met à jour auto-build, les bibliothèques et les outils (publiés depuis 7 jours, sauf --security)"
@@ -52,7 +55,7 @@
    :task (do (shell "bb docs") (shell "open target/site/index.html"))}
   prod
   {:doc
-   "Version : `bb prod 1.2.3` pose une étiquette sur le commit courant, déjà sur main, vérifié et essayé"
+   "Version : `bb prod 1.2.3` fait publier par la chaîne le commit courant, déjà sur main, vérifié et essayé"
    :requires ([auto-build.echo :refer [level1-header]] [auto-build.tasks.ship :as ship])
    :task (System/exit (ship/promote level1-header "." parcours))}
   resources {:doc "Refuse une image, une police ou un son absent de la liste de README.md"
