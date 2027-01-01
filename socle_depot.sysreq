@@ -105,6 +105,7 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
      gestion de versions."
     priority must
 
+  // avis : accord 2027-01-01 878a3d637123
   REQ-CHD-021 "Livraison demandée par une commande, faite par la chaîne" : ubiquitous
     depends-on REQ-CHD-001
     source "Constraint: Chaîne de livraison vérifiée ; auto-build#119"

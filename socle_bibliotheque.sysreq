@@ -127,6 +127,7 @@ requirements "Consommateurs et versions" scoped-to VersionsBibliotheque {
      ses versions n'attendent pas."
     priority should
 
+  // avis : accord 2027-01-01 16434e6c20fe
   REQ-BIB-008 "Version publiée seulement quand rien ne la bloque dans le dépôt" : unwanted
     depends-on REQ-CHD-001, REQ-DPT-005
     source "Constraint: Versions éprouvées par les consommateurs"
