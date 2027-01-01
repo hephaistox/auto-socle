@@ -621,6 +621,19 @@ requirements "Code et dépôt" scoped-to Code {
      l'issue qui le suit, alors sa chaîne d'intégration doit échouer."
     priority must
 
+  REQ-DPT-020 "Specs livrées une fois acceptées" : unwanted
+    depends-on REQ-CHD-002
+    source "Constraint: Specs acceptées avant le développement"
+    :: "Accepter une idée n'est pas accepter le texte qui la décrit : l'accord porte sur le texte lu, sa raison comprise, et
+        un texte modifié depuis se relit. Il est noté avec l'empreinte de ce texte, au-dessus de l'élément, ou, pour un
+        retrait, dans le message du commit qui le retire. Les specs sont les fichiers .prd, .sysreq, .arch et .domain.
+        Un élément déjà livré et inchangé n'est pas à relire, et un commit qui ne touche pas aux specs n'est pas retenu :
+        une mise à jour de dépendances, une correction. La chaîne ne voit pas une fonctionnalité ajoutée sans specs, ni
+        du code écrit avant l'accord : elle empêche seulement de livrer des specs non acceptées"
+    "Si un commit ajoute, modifie ou retire un élément des specs du projet sans que le mainteneur ait accepté cet ajout, ce
+     texte exact ou ce retrait, alors la chaîne du projet ne doit pas l'accepter sur la branche d'intégration."
+    priority must
+
   REQ-DPT-009 "Branche d'intégration protégée" : unwanted
     depends-on REQ-CHD-002
     source "Constraint: Chaîne de livraison vérifiée ; Constraint: Chaîne d'intégration reproductible"
