@@ -105,6 +105,18 @@ requirements "Chaîne de livraison" scoped-to ChaineLivraison {
      gestion de versions."
     priority must
 
+  REQ-CHD-021 "Livraison demandée par une commande, faite par la chaîne" : ubiquitous
+    depends-on REQ-CHD-001
+    source "Constraint: Chaîne de livraison vérifiée ; auto-build#119"
+    :: "Ce qu'un poste fait lui-même s'arrête avec lui, dépend de ses accès et ne laisse pas de trace : un poste éteint
+        pendant une mise en production a laissé l'environnement la allumé. Demandée à la chaîne, la même action se lance
+        aussi d'ailleurs que du poste. Faire avancer la branche d'intégration sur un commit que la chaîne a déjà accepté
+        n'est pas visé, ni écrire la documentation sur le poste pour la lire. Un service interne, livré là où il tourne
+        (REQ-DPT-010), ne l'est que pour ses versions"
+    "Une commande du projet lancée hors de sa chaîne ne doit ni déployer le projet, ni en publier une version ou la
+     documentation, ni arrêter un de ses environnements : elle doit le demander à la chaîne et en suivre le résultat."
+    priority must
+
   REQ-CHD-002 "Tests réussis avant de livrer" : unwanted
     depends-on REQ-CHD-001
     source "Constraint: Chaîne de livraison vérifiée"
