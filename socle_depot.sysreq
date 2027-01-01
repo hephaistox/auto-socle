@@ -568,6 +568,7 @@ requirements "Code et dépôt" scoped-to Code {
      et le dépôt doit donner le nom du fichier lu, ses clés et où obtenir leurs valeurs, sans aucune valeur secrète."
     priority must
 
+  // avis : accord 2027-01-01 391ceae17506
   REQ-DPT-021 "Serveurs d'un poste propres à chaque clone" : optional
     source "Constraint: Testabilité ; Constraint: Structure commune"
     :: "Plusieurs travaux avancent en même temps, chacun dans son clone : avec un port fixe ou une base partagée, l'un
@@ -578,6 +579,7 @@ requirements "Code et dépôt" scoped-to Code {
      dans le clone, savoir les refaire depuis le dépôt, et utiliser des ports qu'aucun autre clone n'occupe."
     priority must
 
+  // avis : accord 2027-01-01 f3875362f693
   REQ-DPT-022 "Rien ne tourne après la commande" : event-driven
     source "Constraint: Dépôt propre ; Constraint: Sobriété numérique"
     :: "Serveur, base de données, navigateur d'un audit : ce qui reste occupe la mémoire et les ports, et fait échouer la
