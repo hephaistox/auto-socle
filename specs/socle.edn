@@ -107,11 +107,14 @@
     :statut :ecart
     :issue 59
     :le "2027-01-01"
+    :lu "878a3d637123"
+    :avis {:verdict :accord
+           :le "2027-01-01"
+           :lu "63a645c93dd6"}
     :detail
     "Le workflow Release est en place, mais l'auto-build épinglé pose encore l'étiquette depuis le poste ; la documentation est déjà publiée par documentation.yml"
     :raison
-    "Déployer, publier une version et publier la documentation se font dans la chaîne ; une commande du poste ne fait que le demander et en suivre le résultat"
-    :lu "878a3d637123"}
+    "Déployer, publier une version et publier la documentation se font dans la chaîne ; une commande du poste ne fait que le demander et en suivre le résultat"}
    "REQ-COD-001"
    {:titre "Code sans historique des modifications"
     :statut :tenue
