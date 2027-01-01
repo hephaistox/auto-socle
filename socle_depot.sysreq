@@ -556,6 +556,17 @@ requirements "Code et dépôt" scoped-to Code {
      un contrôle automatique doit refuser l'envoi d'un secret reconnu avant qu'il arrive dans son dépôt."
     priority must
 
+  REQ-SEC-025 "Réglages d'un poste gardés hors du clone" : optional
+    depends-on REQ-SEC-012
+    source "Constraint: Sécurité ; Constraint: Dépôt propre"
+    :: "Un secret absent du dépôt (REQ-SEC-012) n'est que sur un poste, dans un fichier ignoré par git, comme .env. Un clone
+        se supprime et se refait à tout moment : s'il en tient le seul exemplaire, le supprimer le perd, et chaque
+        nouveau clone oblige à le refaire. Les clés nommées sans leurs valeurs permettent de le reconstituer. L'endroit
+        où l'original est gardé, qui peut le lire et sa sauvegarde relèvent du poste, pas du projet"
+    "Là où le projet lit sur un poste un secret ou un réglage propre à ce poste, l'original doit être gardé hors du clone,
+     et le dépôt doit donner le nom du fichier lu, ses clés et où obtenir leurs valeurs, sans aucune valeur secrète."
+    priority must
+
   REQ-DPT-003 "Dépendances utilisées seulement" : ubiquitous
     source "Constraint: Dépendances à jour ; Constraint: Sécurité"
     :: "Une dépendance inutile coûte des mises à jour, des alertes et de la surface d'attaque sans rien apporter"
