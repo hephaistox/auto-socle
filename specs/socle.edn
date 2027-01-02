@@ -149,6 +149,13 @@
     "Aucun projet n'est placé avant le socle : aucune fonction écrite ici ne relève d'une bibliothèque qui le précède (REQ-COD-002)"
     :raison "Aucune fonction écrite sur place ne relève d'une bibliothèque placée avant le projet"
     :lu "638070d39d9a"}
+   "REQ-COD-004"
+   {:titre "Domaine métier indépendant de la technique"
+    :statut :sans-objet
+    :le "2027-01-02"
+    :raison
+    "Le projet n'a pas de domaine métier : il livre des règles et un modèle de compte, pas de code qui les applique"
+    :lu "f4f412529a93"}
    "REQ-DPT-001"
    {:titre "Chaque changement vérifié"
     :statut :tenue
@@ -207,7 +214,7 @@
    {:titre "Fichiers livrés sans donnée personnelle cachée"
     :statut :tenue
     :preuve
-    "Aucun fichier d'image, d'icône, de vidéo, de police ni de son livré ne contient de donnée personnelle cachée : ni position, ni appareil, ni nom d'une autre personne que l'auteur"
+    "Relecture du 2027-01-02 des fichiers suivis par git : aucune image, icône, vidéo, police ni son"
     :le "2026-12-26"
     :avis {:verdict :accord
            :le "2026-12-26"

@@ -472,7 +472,8 @@ requirements "Code et dépôt" scoped-to Code {
     :: "Exemples visés : « ajouté le… », « avant, on… », « remplace l'ancienne fonction », journal en tête de fichier,
         code mis en commentaire, noms comme « nouveauCalcul » ou « calculV2 ». Ne sont pas visés : le numéro de version
         d'une interface ou d'un format que le projet doit encore accepter (REQ-CMP-003, REQ-CMP-004), ni les scripts de
-        migration d'une base. Vaut aussi pour les modèles (.prd, .sysreq, .domain, .arch)"
+        migration d'une base, ni, dans la raison d'une règle, un fait passé qui dit pourquoi elle existe (un
+        incident, une mesure, un essai). Vaut aussi pour les modèles (.prd, .sysreq, .domain, .arch)"
     "Le projet ne doit contenir, dans son code source et dans ses commentaires, aucun élément qui décrit l'historique
      de ses modifications."
     priority must
