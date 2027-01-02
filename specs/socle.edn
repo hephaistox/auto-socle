@@ -125,7 +125,7 @@
            :lu "11788b90b753"}
     :raison
     "Le code et ses commentaires disent ce qui est, jamais ce qui a changé : l'historique est dans git"
-    :lu "bc96822f00fb"}
+    :lu "edd2186c3636"}
    "REQ-COD-002"
    {:titre "Bibliothèques de l'organisation d'abord"
     :statut :sans-objet
@@ -152,10 +152,13 @@
    "REQ-COD-004"
    {:titre "Domaine métier indépendant de la technique"
     :statut :sans-objet
+    :avis {:verdict :accord
+           :le "2027-01-02"
+           :lu "bc5bd4bc8567"}
     :raison
     "Le projet n'a pas de domaine métier : il livre des règles et un modèle de compte, pas de code qui les applique"
     :le "2027-01-02"
-    :lu "f4f412529a93" :avis {:verdict :accord, :le "2027-01-02", :lu "bc5bd4bc8567"}}
+    :lu "f4f412529a93"}
    "REQ-DPT-001"
    {:titre "Chaque changement vérifié"
     :statut :tenue
@@ -375,7 +378,9 @@
     :lu "39741d4340b6"}
    "REQ-DPT-021" {:titre "Serveurs d'un poste propres à chaque clone"
                   :statut :sans-objet
-                  :avis {:verdict :accord, :le "2027-01-02", :lu "a8ad9654129c"}
+                  :avis {:verdict :accord
+                         :le "2027-01-02"
+                         :lu "a8ad9654129c"}
                   :raison
                   "Aucune commande du projet ne lance de serveur ni de base de données sur un poste"
                   :le "2027-01-01"
@@ -386,7 +391,9 @@
     :preuve
     "Les tâches ne lancent que des programmes courts, par shell, qui finissent seuls et s'arrêtent avec bb (tools/documentation.clj, tools/verifier.clj) ; `bb local` ouvre un fichier, sans serveur"
     :le "2027-01-01"
-    :avis {:verdict :accord, :le "2027-01-02", :lu "16d8f4864a76"}
+    :avis {:verdict :accord
+           :le "2027-01-02"
+           :lu "16d8f4864a76"}
     :raison
     "Une commande finie, interrompue ou en échec ne laisse tourner aucun programme qu'elle a lancé ; après un arrêt brutal, le lancement suivant arrête ce qui reste"
     :lu "f3875362f693"}
@@ -395,10 +402,13 @@
     :statut :tenue
     :preuve
     "Relecture du 2027-01-02 : les raisons écrites ou modifiées dans specs/socle.edn depuis l'arrivée de la règle ; les autres, déjà acceptées, ne sont pas à réécrire"
+    :le "2027-01-02"
+    :avis {:verdict :accord
+           :le "2027-01-02"
+           :lu "cba1de59efae"}
     :raison
     "Chaque raison écrite ou modifiée dans le registre est une phrase complète, avec des exemples concrets, qui dit ce que fait le projet et le relie à l'exigence : le mainteneur peut en juger sans ouvrir le code"
-    :le "2027-01-02"
-    :lu "766ac6f01586" :avis {:verdict :accord, :le "2027-01-02", :lu "cba1de59efae"}}
+    :lu "766ac6f01586"}
    "REQ-EXP-002" {:titre "Licence des ressources livrées"
                   :statut :sans-objet
                   :avis {:verdict :accord
@@ -530,7 +540,9 @@
     :statut :tenue
     :preuve "bb deps, lancé par dependencies.yml"
     :le "2026-12-26"
-    :avis {:verdict :accord, :le "2027-01-02", :lu "139a950915d7"}
+    :avis {:verdict :accord
+           :le "2027-01-02"
+           :lu "139a950915d7"}
     :raison
     "La chaîne lance bb deps, qui passe chaque dépendance et chaque outil à sa dernière version admise, et les dépendances internes au dernier commit de leur main ; Dependabot fait de même pour npm et les étapes tierces"
     :lu "5a3e419f741d"}
@@ -676,7 +688,9 @@
    "REQ-SEC-025"
    {:titre "Réglages d'un poste gardés hors du clone"
     :statut :sans-objet
-    :avis {:verdict :accord, :le "2027-01-02", :lu "3d1d71e45eac"}
+    :avis {:verdict :accord
+           :le "2027-01-02"
+           :lu "3d1d71e45eac"}
     :raison
     "Le projet ne lit sur un poste ni secret ni réglage propre à ce poste : ses tâches n'ont besoin d'aucun fichier ignoré par git"
     :le "2027-01-01"
