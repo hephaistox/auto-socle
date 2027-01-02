@@ -506,6 +506,7 @@ requirements "Code et dépôt" scoped-to Code {
      bibliothèque la porter."
     priority must
 
+  // avis : accord 2027-01-02 f4f412529a93
   REQ-COD-004 "Domaine métier indépendant de la technique" : optional
     source "Constraint: Domaine métier d'abord ; auto-socle#51 ; décision d'Anthony Caumond du 2026-12-30"
     :: "Les règles métier sont ce que le projet a de propre. Pliées à une table, à une API ou à un écran, elles se
