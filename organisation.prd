@@ -435,6 +435,7 @@ product "Politiques de l'organisation" {
     source organizational
   }
 
+  // avis : accord 2027-01-02 cdaf4f431397
   constraint "Domaine métier d'abord" {
     statement "Dans chaque projet qui a un domaine métier, ce domaine fait foi : la base de données, les échanges, les écrans et
                les bibliothèques s'y adaptent, jamais l'inverse"
