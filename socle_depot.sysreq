@@ -506,6 +506,16 @@ requirements "Code et dépôt" scoped-to Code {
      bibliothèque la porter."
     priority must
 
+  REQ-COD-004 "Domaine métier indépendant de la technique" : optional
+    source "Constraint: Domaine métier d'abord ; auto-socle#51 ; décision d'Anthony Caumond du 2026-12-30"
+    :: "Les règles métier sont ce que le projet a de propre. Pliées à une table, à une API ou à un écran, elles se
+        dispersent, se contredisent, et changent pour des raisons techniques. Quand le domaine et une partie technique ne
+        s'accordent pas, c'est la partie technique qui change ; changer le domaine est une décision métier, écrite dans ses
+        specs. Un test peut lire de quels espaces de noms dépend le code du domaine"
+    "Là où un projet a un domaine métier, le code de ce domaine ne doit dépendre ni de la base de données, ni du réseau, ni de
+     l'affichage, et le reste du projet doit en reprendre les noms, les règles et les refus, sans les contredire ni en ajouter."
+    priority must
+
   REQ-DPT-007 "Même structure de dossiers dans chaque projet" : ubiquitous
     source "Constraint: Structure commune"
     :: "On retrouve un fichier sans connaître le projet, et l'on sait en lisant son chemin s'il est livré, sauf dans

@@ -435,6 +435,12 @@ product "Politiques de l'organisation" {
     source organizational
   }
 
+  constraint "Domaine métier d'abord" {
+    statement "Dans chaque projet qui a un domaine métier, ce domaine fait foi : la base de données, les échanges, les écrans et
+               les bibliothèques s'y adaptent, jamais l'inverse"
+    source organizational
+  }
+
   constraint "Dépôt propre" {
     statement "Un travail terminé ne laisse rien en cours dans le dépôt : tout est commité, poussé et intégré, rien
                n'attend une décision, le projet est conforme au socle, et la chaîne est verte"
