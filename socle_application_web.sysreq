@@ -481,7 +481,8 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
     source "Constraint: Sécurité"
     :: "Un formulaire qui écrit à l'adresse qu'on lui donne peut servir à écrire à quelqu'un d'autre : un texte
         choisi par l'attaquant, ou des dizaines de messages vers la même boîte. Le texte fixe ne transporte rien
-        de l'envoi, le plafond par adresse empêche l'inondation"
+        de l'envoi, le plafond par adresse empêche l'inondation. Le lien de connexion, envoyé lui aussi à une adresse saisie, a ses
+        propres règles (REQ-CPT-007 et REQ-CPT-018 de socle_comptes.sysreq) : celle-ci ne s'y applique pas"
     "Si un formulaire accessible sans compte envoie un e-mail à une adresse saisie par son utilisateur, alors
      l'application doit n'y mettre qu'un texte fixe, sans rien recopier de l'envoi, et ne pas écrire à une même
      adresse plus d'une fois sur la durée qu'elle fixe."
