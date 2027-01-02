@@ -467,6 +467,7 @@ requirements "Code et dépôt" scoped-to Code {
      service interne."
     priority must
 
+  // avis : accord 2027-01-02 edd2186c3636
   REQ-COD-001 "Code sans historique des modifications" : ubiquitous
     source "Constraint: Code sans historique"
     :: "Exemples visés : « ajouté le… », « avant, on… », « remplace l'ancienne fonction », journal en tête de fichier,
@@ -651,6 +652,7 @@ requirements "Code et dépôt" scoped-to Code {
      un réglage ou un fichier qui existe et la montre, ou à défaut la date d'une relecture et ce qu'elle a couvert."
     priority must
 
+  // avis : accord 2027-01-02 766ac6f01586
   REQ-DPT-023 "Raison compréhensible seule" : event-driven
     depends-on REQ-DPT-004
     source "AC-911-01 ; Constraint: Conformité au socle"
