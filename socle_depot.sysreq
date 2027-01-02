@@ -651,6 +651,17 @@ requirements "Code et dépôt" scoped-to Code {
      un réglage ou un fichier qui existe et la montre, ou à défaut la date d'une relecture et ce qu'elle a couvert."
     priority must
 
+  REQ-DPT-023 "Raison compréhensible seule" : event-driven
+    depends-on REQ-DPT-004
+    source "AC-911-01 ; Constraint: Conformité au socle"
+    :: "Le mainteneur lit les raisons de tous les projets à la suite, sans ouvrir leur code. Une raison trop condensée ne lui
+        permet pas de juger. Par exemple, « l'accès à la base décide encore de consentements » ne dit ni de quelle base de
+        données il s'agit, ni quel est le rapport avec la règle. Une raison déjà acceptée n'est pas à réécrire"
+    "Quand une raison est écrite ou modifiée dans le registre de conformité du projet, elle doit être une phrase complète
+     qui dit ce que fait le projet, avec des exemples concrets si elle emploie un terme général, et qui le relie à ce que
+     l'exigence demande."
+    priority must
+
   REQ-DPT-016 "Socle cité, jamais copié" : ubiquitous
     depends-on REQ-DPT-004
     source "Constraint: Conformité au socle"
