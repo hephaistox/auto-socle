@@ -104,17 +104,13 @@
     :lu "c6ee4939764d"}
    "REQ-CHD-021"
    {:titre "Livraison demandée par une commande, faite par la chaîne"
-    :statut :ecart
-    :issue 59
-    :le "2027-01-01"
-    :lu "878a3d637123"
-    :avis {:verdict :accord
-           :le "2027-01-01"
-           :lu "63a645c93dd6"}
-    :detail
-    "Le workflow Release est en place, mais l'auto-build épinglé pose encore l'étiquette depuis le poste ; la documentation est déjà publiée par documentation.yml"
+    :statut :tenue
+    :preuve
+    "`bb prod` lance le workflow Release et le suit ; `bb deploy` refuse de publier hors de la chaîne (auto-build:REQ-PUB-010) ; documentation.yml publie la documentation"
     :raison
-    "Déployer, publier une version et publier la documentation se font dans la chaîne ; une commande du poste ne fait que le demander et en suivre le résultat"}
+    "Déployer, publier une version et publier la documentation se font dans la chaîne ; une commande du poste ne fait que le demander et en suivre le résultat"
+    :le "2027-01-02"
+    :lu "878a3d637123"}
    "REQ-COD-001"
    {:titre "Code sans historique des modifications"
     :statut :tenue
@@ -502,8 +498,8 @@
    {:titre "Parcours de livraison commun"
     :statut :tenue
     :preuve
-    "Relecture du 2026-12-24, parcours « Outillage » : bb la ({:kind :tool} dans bb.edn) pousse une branche, attend « Commit validation » et « Vulnerabilities », puis avance main sur le même commit ; la protection de main refuse un commit non validé ; documentation.yml publie ensuite ; comparé de nouveau le 2026-12-29 aux règles de la page : mêmes commandes et mêmes contrôles sur GitHub"
-    :le "2026-12-29"
+    "Relecture du 2026-12-24, parcours « Outillage » : bb la ({:kind :tool} dans bb.edn) pousse une branche, attend « Commit validation » et « Vulnerabilities », puis avance main sur le même commit ; la protection de main refuse un commit non validé ; documentation.yml publie ensuite ; comparé de nouveau le 2026-12-29 aux règles de la page : mêmes commandes et mêmes contrôles sur GitHub ; comparé de nouveau le 2027-01-02 : bb prod fait publier la version par le workflow Release, et le label « bloquant » existe"
+    :le "2027-01-02"
     :lu "6dca66f26a08"
     :avis {:verdict :accord
            :le "2026-12-29"
@@ -511,7 +507,7 @@
     :document
     {:url
      "https://raw.githubusercontent.com/hephaistox/monorepo/main/docs/codox/livraison-exigences.md"
-     :lu "35a2503f4bb1"}
+     :lu "f1d2146d6e69"}
     :raison
     "Le projet suit les étapes que la page décrit pour sa nature, avec les commandes communes d'auto-build"}
    "REQ-MAJ-001"
