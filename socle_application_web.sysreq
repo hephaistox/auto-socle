@@ -476,6 +476,7 @@ requirements "Sécurité web" scoped-to SecuriteWeb {
      essai, de plus en plus longtemps, puis dire à l'utilisateur que l'envoi a échoué, en gardant sa saisie et en indiquant un autre moyen de joindre l'organisation."
     priority should
 
+  // avis : accord 2027-01-02 08fc87815d08
   REQ-SWB-019 "Accusé de réception d'un formulaire public" : unwanted
     depends-on REQ-SWB-017
     source "Constraint: Sécurité"
